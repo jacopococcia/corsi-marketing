@@ -10,15 +10,36 @@ import { z } from 'zod';
 import { createServer as createViteServer } from 'vite';
 import { SITE_CONFIG } from './src/config/siteConfig';
 import { SEED_BOOKS, SEED_CATEGORIES, SEED_COURSES, SEED_IMPORT_LOGS, SEED_TAGS } from './src/data/seedCatalog';
-import type { AnalyticsSummary, Book, Category, Course, ImportLog, Tag } from './src/types/models';
+import type {
+  AnalyticsSummary,
+  Book,
+  Category,
+  Course,
+  CourseSource,
+  ImportLog,
+  Tag,
+  WeeklySyncConfig,
+  WeeklySyncStatus,
+  WeeklySyncSummary,
+} from './src/types/models';
 import { buildAmazonAffiliateUrl, buildCourseAffiliateUrl } from './src/utils/affiliate';
 import { deduplicateCourses, normalizePrice, parseDurationHours, sanitizePlainText, slugify } from './src/utils/catalog';
+import {
+  ALLOWED_DIGITAL_MARKETING_TOPICS,
+  buildPersuasiveItalianDescription,
+  computeNextWeeklyRun,
+  DEFAULT_WEEKLY_SYNC_CONFIG,
+  evaluateDigitalMarketingRelevance,
+  extractCourseMetadataFromHtml,
+  isWeeklySyncDue,
+} from './src/utils/courseDiscovery';
 
 const PORT = Number(process.env.PORT) || 3000;
 const DATA_DIR = path.resolve(process.cwd(), 'data');
 const CATALOG_FILE = path.join(DATA_DIR, 'catalog.json');
 const ADMIN_FILE = path.join(DATA_DIR, 'admin.json');
 const ANALYTICS_FILE = path.join(DATA_DIR, 'analytics.json');
+const SCHEDULER_FILE = path.join(DATA_DIR, 'scheduler.json');
 
 interface PersistedCatalog {
   categories: Category[];
@@ -81,7 +102,30 @@ function loadCatalog(): PersistedCatalog {
     newsletterCount: 0,
   };
   const loaded = readJsonFile<PersistedCatalog>(CATALOG_FILE, fallback);
-  if (!fs.existsSync(CATALOG_FILE)) {
+  let dirty = !fs.existsSync(CATALOG_FILE);
+
+  // Merge any newly curated SEED_BOOKS (matched by ASIN or ID) into existing catalog.json
+  // without touching existing courses (including weekly-synced courses).
+  const existingAsins = new Set(loaded.books.map((b) => b.asin.toUpperCase()));
+  const existingIds = new Set(loaded.books.map((b) => b.id));
+  const missingSeedBooks = SEED_BOOKS.filter(
+    (seedBook) => !existingAsins.has(seedBook.asin.toUpperCase()) && !existingIds.has(seedBook.id)
+  );
+  if (missingSeedBooks.length > 0) {
+    loaded.books = [...loaded.books, ...missingSeedBooks];
+    const seedAmazonLog = SEED_IMPORT_LOGS.find((l) => l.id === 'log-import-amazon-it-01');
+    if (seedAmazonLog) {
+      const idx = loaded.importLogs.findIndex((l) => l.id === 'log-import-amazon-it-01');
+      if (idx >= 0) {
+        loaded.importLogs[idx] = { ...seedAmazonLog };
+      } else {
+        loaded.importLogs.push({ ...seedAmazonLog });
+      }
+    }
+    dirty = true;
+  }
+
+  if (dirty) {
     writeJsonFile(CATALOG_FILE, loaded);
   }
   return loaded;
@@ -98,8 +142,44 @@ function loadAnalytics(): AnalyticsStore {
   });
 }
 
+interface PersistedSchedulerState {
+  config: WeeklySyncConfig;
+  lastRunAt: string | null;
+  lastSummary: WeeklySyncSummary | null;
+}
+
+function loadSchedulerState(): PersistedSchedulerState {
+  const nowIso = new Date().toISOString();
+  const fallback: PersistedSchedulerState = {
+    config: { ...DEFAULT_WEEKLY_SYNC_CONFIG },
+    lastRunAt: nowIso,
+    lastSummary: null,
+  };
+  const loaded = readJsonFile<PersistedSchedulerState>(SCHEDULER_FILE, fallback);
+  if (!fs.existsSync(SCHEDULER_FILE)) {
+    writeJsonFile(SCHEDULER_FILE, loaded);
+  }
+  return loaded;
+}
+
 let catalogState: PersistedCatalog = loadCatalog();
 let analyticsState: AnalyticsStore = loadAnalytics();
+let schedulerState: PersistedSchedulerState = loadSchedulerState();
+let isWeeklySyncRunning = false;
+
+function getWeeklySyncStatus(): WeeklySyncStatus {
+  const nextRunAt = schedulerState.config.enabled
+    ? computeNextWeeklyRun(schedulerState.lastRunAt, schedulerState.config.intervalDays)
+    : null;
+  return {
+    config: schedulerState.config,
+    isRunning: isWeeklySyncRunning,
+    lastRunAt: schedulerState.lastRunAt,
+    nextRunAt,
+    lastSummary: schedulerState.lastSummary,
+    allowedTopics: ALLOWED_DIGITAL_MARKETING_TOPICS,
+  };
+}
 
 // --- Security Helpers ---
 
@@ -271,6 +351,306 @@ async function checkRobotsAllowed(targetUrl: URL): Promise<{ allowed: boolean; n
       note: 'Impossibile verificare robots.txt della fonte in questo ambiente: usa l’importazione manuale strutturata.',
     };
   }
+}
+
+async function fetchAllowedText(
+  rawUrl: string,
+  maxBytes = 600_000
+): Promise<{ ok: boolean; status: number; text: string; finalUrl: string }> {
+  const targetUrl = await assertAllowedPublicUrl(rawUrl);
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 8000);
+  try {
+    const response = await fetch(targetUrl.toString(), {
+      headers: {
+        'User-Agent': 'DigitalAcademyHubBot/1.0 (+editorial-catalog-checker)',
+        Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9',
+      },
+      signal: controller.signal,
+    });
+    const text = (await response.text()).slice(0, maxBytes);
+    return { ok: response.ok, status: response.status, text, finalUrl: response.url || targetUrl.toString() };
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+function normalizeUrlKey(rawUrl: string): string {
+  try {
+    const u = new URL(rawUrl);
+    return `${u.hostname.replace(/^www\./, '').toLowerCase()}${u.pathname.replace(/\/+$/, '').toLowerCase()}`;
+  } catch {
+    return rawUrl.trim().toLowerCase();
+  }
+}
+
+async function runWeeklyCourseSync(
+  trigger: 'scheduled' | 'manual' | 'cron-webhook'
+): Promise<WeeklySyncSummary> {
+  if (isWeeklySyncRunning) {
+    throw new Error('Una sincronizzazione settimanale è già in corso. Attendi il completamento.');
+  }
+  isWeeklySyncRunning = true;
+  const startedAt = new Date().toISOString();
+  const addedCourses: WeeklySyncSummary['addedCourses'] = [];
+  const notes: string[] = [];
+  let inspectedUrls = 0;
+  let skippedDuplicates = 0;
+  let excludedOffTopic = 0;
+  let failedChecks = 0;
+
+  try {
+    const existingUrlKeys = new Set(catalogState.courses.map((c) => normalizeUrlKey(c.originalUrl)));
+    const existingSlugs = new Set(catalogState.courses.map((c) => c.slug.toLowerCase()));
+    const enabledSources: CourseSource[] =
+      schedulerState.config.sources.length > 0
+        ? schedulerState.config.sources
+        : ['corsi-it', 'lezione-online'];
+    const maxNewTotal = Math.min(12, Math.max(1, schedulerState.config.maxNewPerRun || 4));
+    const perSourceLimit = Math.max(1, Math.ceil(maxNewTotal / enabledSources.length));
+
+    for (const source of enabledSources) {
+      if (addedCourses.length >= maxNewTotal) break;
+
+      const sitemapUrl =
+        source === 'corsi-it'
+          ? 'https://www.corsi.it/courses_sitemap.xml'
+          : 'https://www.lezione-online.it/wp-sitemap-posts-product-1.xml';
+
+      try {
+        const parsedSitemapUrl = await assertAllowedPublicUrl(sitemapUrl);
+        const robots = await checkRobotsAllowed(parsedSitemapUrl);
+        if (!robots.allowed) {
+          notes.push(`${source}: saltato per regola robots.txt (${robots.note}).`);
+          continue;
+        }
+
+        const sitemapRes = await fetchAllowedText(sitemapUrl, 1_500_000);
+        if (!sitemapRes.ok) {
+          failedChecks += 1;
+          notes.push(`${source}: sitemap non raggiungibile (HTTP ${sitemapRes.status}).`);
+          continue;
+        }
+
+        const rawLocs = [...sitemapRes.text.matchAll(/<loc>([^<]+)<\/loc>/gi)].map((m) => m[1].trim());
+        const candidates: string[] = [];
+
+        for (const loc of rawLocs) {
+          // Convert Lezione Online WooCommerce /prodotto/<slug>/ to public course page /corso/<slug>/
+          const normalizedLoc =
+            source === 'lezione-online'
+              ? loc.replace('/prodotto/', '/corso/')
+              : loc;
+
+          const urlKey = normalizeUrlKey(normalizedLoc);
+          if (existingUrlKeys.has(urlKey)) {
+            skippedDuplicates += 1;
+            continue;
+          }
+
+          const preCheck = evaluateDigitalMarketingRelevance({ url: normalizedLoc });
+          if (!preCheck.relevant) {
+            excludedOffTopic += 1;
+            continue;
+          }
+
+          candidates.push(normalizedLoc);
+        }
+
+        let addedFromSource = 0;
+        let fetchedFromSource = 0;
+        const maxFetchesPerSource = Math.max(6, perSourceLimit * 3);
+
+        for (const candidateUrl of candidates) {
+          if (addedCourses.length >= maxNewTotal || addedFromSource >= perSourceLimit) break;
+          if (fetchedFromSource >= maxFetchesPerSource) break;
+          fetchedFromSource += 1;
+          inspectedUrls += 1;
+
+          try {
+            const pageRes = await fetchAllowedText(candidateUrl, 600_000);
+            if (!pageRes.ok) {
+              failedChecks += 1;
+              continue;
+            }
+            // Reject pages that redirected away from a public /corso/ URL (e.g., /login or archived courses)
+            try {
+              const finalParsed = new URL(pageRes.finalUrl);
+              if (!finalParsed.pathname.toLowerCase().includes('/corso/')) {
+                failedChecks += 1;
+                continue;
+              }
+            } catch {
+              failedChecks += 1;
+              continue;
+            }
+
+            const extracted = extractCourseMetadataFromHtml(source, candidateUrl, pageRes.text);
+            if (!extracted || !extracted.imageUrl) {
+              failedChecks += 1;
+              continue;
+            }
+
+            // Strict second-stage topic validation on actual title & description
+            const topicCheck = evaluateDigitalMarketingRelevance({
+              url: candidateUrl,
+              title: extracted.title,
+              description: extracted.originalDescription,
+            });
+            if (!topicCheck.relevant) {
+              excludedOffTopic += 1;
+              continue;
+            }
+
+            const affiliate = buildCourseAffiliateUrl(candidateUrl, source);
+            if (!affiliate.valid || !affiliate.affiliateUrl) {
+              failedChecks += 1;
+              continue;
+            }
+
+            const baseSlug = slugify(extracted.title);
+            const finalSlug = existingSlugs.has(baseSlug)
+              ? `${baseSlug}-${source === 'corsi-it' ? 'corsi' : 'lo'}`
+              : baseSlug;
+            if (existingSlugs.has(finalSlug)) {
+              skippedDuplicates += 1;
+              continue;
+            }
+
+            const sourceName = source === 'corsi-it' ? 'Corsi.it' : 'Lezione Online';
+            const rewrittenDescription = buildPersuasiveItalianDescription({
+              title: extracted.title,
+              originalDescription: extracted.originalDescription,
+              sourceName,
+              matchedTopics: topicCheck.matchedTopics,
+              instructor: extracted.instructor,
+              duration: extracted.duration,
+            });
+
+            const nowIso = new Date().toISOString();
+            const newCourse: Course = {
+              id: `${source === 'corsi-it' ? 'corsi' : 'lo'}-sync-${crypto.randomUUID().slice(0, 8)}`,
+              title: extracted.title,
+              slug: finalSlug,
+              source,
+              sourceName,
+              originalUrl: affiliate.originalUrl,
+              affiliateUrl: affiliate.affiliateUrl,
+              imageUrl: extracted.imageUrl,
+              videoUrl:
+                source === 'corsi-it'
+                  ? extracted.hasCorsiPreviewPlayer
+                    ? `/api/courses/${finalSlug}/preview-video`
+                    : null
+                  : extracted.embedVideoUrl,
+              originalDescription: extracted.originalDescription,
+              rewrittenDescription,
+              price: extracted.price,
+              previousPrice: null,
+              currency: 'EUR',
+              duration: extracted.duration,
+              durationHours: extracted.durationHours,
+              level: extracted.level,
+              format: extracted.format,
+              language: 'Italiano',
+              instructor: extracted.instructor,
+              certificate: true,
+              rating: extracted.rating,
+              reviewCount: extracted.reviewCount,
+              syllabus:
+                extracted.syllabus.length > 0
+                  ? extracted.syllabus
+                  : [`Fondamenti operativi di ${topicCheck.matchedTopics[0] ?? 'Digital Marketing'}`],
+              learningObjectives: [
+                `Applicare un metodo pratico e replicabile nell’ambito ${topicCheck.matchedTopics[0] ?? 'Digital Marketing'}`,
+                'Trasformare concetti operativi in attività misurabili sui propri canali digitali',
+              ],
+              targetAudience: [
+                'Professionisti, freelance e marketer che vogliono aggiornare le proprie competenze digitali',
+                'Imprenditori e team interessati a migliorare la presenza online',
+              ],
+              categoryIds: topicCheck.categoryIds,
+              subcategoryIds: topicCheck.subcategoryIds,
+              tags: topicCheck.tags,
+              badges: ['Nuovo'],
+              isFeatured: false,
+              isRecommended: false,
+              isActive: true,
+              isDemo: false,
+              clickCount: 0,
+              lastCheckedAt: nowIso,
+              createdAt: nowIso,
+              updatedAt: nowIso,
+            };
+
+            catalogState.courses = deduplicateCourses([newCourse, ...catalogState.courses]);
+            existingUrlKeys.add(normalizeUrlKey(affiliate.originalUrl));
+            existingSlugs.add(finalSlug);
+            addedFromSource += 1;
+            addedCourses.push({
+              id: newCourse.id,
+              title: newCourse.title,
+              slug: newCourse.slug,
+              source,
+              affiliateUrl: newCourse.affiliateUrl,
+            });
+          } catch {
+            failedChecks += 1;
+          }
+
+          // Polite crawl delay between remote page fetches
+          await new Promise((resolve) => setTimeout(resolve, 350));
+        }
+
+        notes.push(
+          `${sourceNameLabel(source)}: ${addedFromSource} nuovi corsi aggiunti (${candidates.length} candidati tematici rilevati).`
+        );
+      } catch (err) {
+        failedChecks += 1;
+        notes.push(`${source}: errore durante la verifica (${err instanceof Error ? err.message : 'rete'}).`);
+      }
+    }
+
+    const completedAt = new Date().toISOString();
+    const summary: WeeklySyncSummary = {
+      runAt: completedAt,
+      trigger,
+      inspectedUrls,
+      addedCourses,
+      skippedDuplicates,
+      excludedOffTopic,
+      failedChecks,
+      notes,
+    };
+
+    const log: ImportLog = {
+      id: `log-weekly-${crypto.randomUUID().slice(0, 8)}`,
+      source: 'corsi-it',
+      mode: 'weekly-sync',
+      startedAt,
+      completedAt,
+      importedItems: addedCourses.length,
+      updatedItems: 0,
+      skippedItems: skippedDuplicates + excludedOffTopic,
+      failedItems: failedChecks,
+      errors: [],
+    };
+
+    catalogState.importLogs.unshift(log);
+    catalogState.importLogs = catalogState.importLogs.slice(0, 50);
+    schedulerState.lastRunAt = completedAt;
+    schedulerState.lastSummary = summary;
+
+    writeJsonFile(CATALOG_FILE, catalogState);
+    writeJsonFile(SCHEDULER_FILE, schedulerState);
+    return summary;
+  } finally {
+    isWeeklySyncRunning = false;
+  }
+}
+
+function sourceNameLabel(source: CourseSource): string {
+  return source === 'corsi-it' ? 'Corsi.it' : 'Lezione Online';
 }
 
 // --- Zod Validation Schemas ---
@@ -630,7 +1010,67 @@ async function startServer() {
       categories: catalogState.categories,
       importLogs: catalogState.importLogs,
       analytics,
+      scheduler: getWeeklySyncStatus(),
     });
+  });
+
+  // --- Weekly Automatic Course Sync Controls (Admin + Optional Secured Cron Webhook) ---
+  app.get('/api/admin/scheduler', requireAdmin, (_req, res) => {
+    res.json({ status: getWeeklySyncStatus() });
+  });
+
+  app.patch('/api/admin/scheduler', requireAdmin, (req, res) => {
+    const schema = z.object({
+      enabled: z.boolean().optional(),
+      intervalDays: z.number().int().min(1).max(30).optional(),
+      maxNewPerRun: z.number().int().min(1).max(12).optional(),
+      sources: z.array(z.enum(['corsi-it', 'lezione-online'])).min(1).max(2).optional(),
+    });
+    const parsed = schema.safeParse(req.body);
+    if (!parsed.success) {
+      res.status(400).json({ error: parsed.error.issues[0]?.message ?? 'Configurazione schedulazione non valida.' });
+      return;
+    }
+    schedulerState.config = {
+      ...schedulerState.config,
+      ...parsed.data,
+    };
+    writeJsonFile(SCHEDULER_FILE, schedulerState);
+    res.json({ status: getWeeklySyncStatus() });
+  });
+
+  app.post('/api/admin/scheduler/run', requireAdmin, scrapeLimiter, async (_req, res) => {
+    try {
+      const summary = await runWeeklyCourseSync('manual');
+      res.json({ summary, status: getWeeklySyncStatus() });
+    } catch (err) {
+      res.status(409).json({
+        error: err instanceof Error ? err.message : 'Impossibile avviare la sincronizzazione settimanale.',
+      });
+    }
+  });
+
+  // Optional external weekly scheduler trigger (e.g., Cloud Scheduler) authenticated via CRON_SECRET
+  app.post('/api/cron/weekly-sync', scrapeLimiter, async (req, res) => {
+    const configuredSecret = process.env.CRON_SECRET?.trim();
+    if (!configuredSecret) {
+      res.status(503).json({ error: 'CRON_SECRET non configurato sul server.' });
+      return;
+    }
+    const authHeader = req.headers.authorization || '';
+    const bearer = authHeader.match(/^Bearer\s+(.+)$/i)?.[1] ?? '';
+    if (!bearer || !verifyEnvPassword(bearer, configuredSecret)) {
+      res.status(401).json({ error: 'Token cron non autorizzato.' });
+      return;
+    }
+    try {
+      const summary = await runWeeklyCourseSync('cron-webhook');
+      res.json({ ok: true, summary, status: getWeeklySyncStatus() });
+    } catch (err) {
+      res.status(409).json({
+        error: err instanceof Error ? err.message : 'Sincronizzazione già in corso.',
+      });
+    }
   });
 
   app.post('/api/admin/courses', requireAdmin, (req, res) => {
@@ -992,6 +1432,17 @@ async function startServer() {
   app.listen(PORT, '0.0.0.0', () => {
     console.log(`${SITE_CONFIG.name} server attivo su http://localhost:${PORT}`);
   });
+
+  // Periodic background check: triggers automatic weekly course discovery when 7+ days have elapsed
+  const maybeRunScheduledSync = () => {
+    if (!isWeeklySyncRunning && isWeeklySyncDue(schedulerState.config, schedulerState.lastRunAt)) {
+      void runWeeklyCourseSync('scheduled').catch((err) => {
+        console.error('Errore controllo settimanale corsi:', err);
+      });
+    }
+  };
+  setTimeout(maybeRunScheduledSync, 20_000).unref();
+  setInterval(maybeRunScheduledSync, 6 * 60 * 60 * 1000).unref();
 }
 
 startServer().catch((err) => {

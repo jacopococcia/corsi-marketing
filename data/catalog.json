@@ -1,0 +1,2819 @@
+{
+  "categories": [
+    {
+      "id": "cat-digital-marketing",
+      "name": "Digital marketing",
+      "slug": "digital-marketing",
+      "description": "Fondamenti, piani strategici, funnel e customer journey per progetti digitali.",
+      "parentId": null,
+      "icon": "Compass",
+      "order": 1,
+      "isActive": true
+    },
+    {
+      "id": "cat-social-media-marketing",
+      "name": "Social media marketing",
+      "slug": "social-media-marketing",
+      "description": "Strategie organiche, piani editoriali e crescita su Instagram, TikTok, LinkedIn e YouTube.",
+      "parentId": null,
+      "icon": "Share2",
+      "order": 2,
+      "isActive": true
+    },
+    {
+      "id": "cat-social-media-management",
+      "name": "Social media management",
+      "slug": "social-media-management",
+      "description": "Gestione operativa dei canali, community management, calendario editoriale e reportistica.",
+      "parentId": null,
+      "icon": "Users",
+      "order": 3,
+      "isActive": true
+    },
+    {
+      "id": "cat-seo",
+      "name": "SEO",
+      "slug": "seo",
+      "description": "Posizionamento organico su Google, SEO tecnica, on-page, local SEO e ricerca parole chiave.",
+      "parentId": null,
+      "icon": "Search",
+      "order": 4,
+      "isActive": true
+    },
+    {
+      "id": "cat-sem-google-ads",
+      "name": "SEM e Google Ads",
+      "slug": "sem-google-ads",
+      "description": "Campagne sulla rete di ricerca, Shopping, Performance Max e gestione del budget PPC.",
+      "parentId": null,
+      "icon": "Target",
+      "order": 5,
+      "isActive": true
+    },
+    {
+      "id": "cat-meta-ads",
+      "name": "Meta Ads e advertising",
+      "slug": "meta-ads-advertising",
+      "description": "Campagne a pagamento su Facebook, Instagram, TikTok Ads, LinkedIn Ads e remarketing.",
+      "parentId": null,
+      "icon": "Megaphone",
+      "order": 6,
+      "isActive": true
+    },
+    {
+      "id": "cat-email-marketing",
+      "name": "Email marketing",
+      "slug": "email-marketing",
+      "description": "Newsletter, lead generation, segmentazione delle liste, funnel email e CRM.",
+      "parentId": null,
+      "icon": "Mail",
+      "order": 7,
+      "isActive": true
+    },
+    {
+      "id": "cat-content-marketing",
+      "name": "Content marketing",
+      "slug": "content-marketing",
+      "description": "Progettazione di contenuti informativi, blog aziendali, podcast e strategie editoriali.",
+      "parentId": null,
+      "icon": "FileText",
+      "order": 8,
+      "isActive": true
+    },
+    {
+      "id": "cat-copywriting",
+      "name": "Copywriting",
+      "slug": "copywriting",
+      "description": "Scrittura persuasiva per landing page, email, annunci e pagine prodotto orientate alla chiarezza.",
+      "parentId": null,
+      "icon": "PenTool",
+      "order": 9,
+      "isActive": true
+    },
+    {
+      "id": "cat-personal-branding",
+      "name": "Personal branding",
+      "slug": "personal-branding",
+      "description": "Posizionamento professionale, presenza su LinkedIn, reputazione online e autorevolezza.",
+      "parentId": null,
+      "icon": "UserCheck",
+      "order": 10,
+      "isActive": true
+    },
+    {
+      "id": "cat-ecommerce",
+      "name": "E-commerce",
+      "slug": "e-commerce",
+      "description": "Avvio e gestione di negozi online su Shopify e WooCommerce, schede prodotto e CRO.",
+      "parentId": null,
+      "icon": "ShoppingBag",
+      "order": 11,
+      "isActive": true
+    },
+    {
+      "id": "cat-affiliate-marketing",
+      "name": "Affiliate marketing",
+      "slug": "affiliate-marketing",
+      "description": "Modelli editoriali basati su affiliazione, selezione dei programmi e conformità normativa.",
+      "parentId": null,
+      "icon": "Link2",
+      "order": 12,
+      "isActive": true
+    },
+    {
+      "id": "cat-analytics",
+      "name": "Analytics e misurazione",
+      "slug": "analytics-misurazione",
+      "description": "Google Analytics 4, Tag Manager, dashboard Looker Studio e lettura critica dei KPI.",
+      "parentId": null,
+      "icon": "BarChart3",
+      "order": 13,
+      "isActive": true
+    },
+    {
+      "id": "cat-marketing-automation",
+      "name": "Marketing automation",
+      "slug": "marketing-automation",
+      "description": "Flussi automatizzati di lead nurturing, integrazioni CRM e scenari multi-canale.",
+      "parentId": null,
+      "icon": "Workflow",
+      "order": 14,
+      "isActive": true
+    },
+    {
+      "id": "cat-web-creation",
+      "name": "Creazione di siti web",
+      "slug": "creazione-siti-web",
+      "description": "Realizzazione di siti vetrina, WordPress, landing page e principi di usabilità web.",
+      "parentId": null,
+      "icon": "Globe",
+      "order": 15,
+      "isActive": true
+    },
+    {
+      "id": "cat-grafica-video",
+      "name": "Grafica e video per il marketing",
+      "slug": "grafica-video-marketing",
+      "description": "Visual design per social, montaggio video breve, Canva e creatività per inserzioni.",
+      "parentId": null,
+      "icon": "Film",
+      "order": 16,
+      "isActive": true
+    },
+    {
+      "id": "cat-ai-marketing",
+      "name": "Intelligenza artificiale applicata al marketing",
+      "slug": "ai-applicata-marketing",
+      "description": "Workflow con strumenti generativi per ricerca, redazione assistita e analisi dei dati.",
+      "parentId": null,
+      "icon": "Cpu",
+      "order": 17,
+      "isActive": true
+    },
+    {
+      "id": "cat-soft-skill",
+      "name": "Soft skill per professionisti digitali",
+      "slug": "soft-skill-digitali",
+      "description": "Gestione del tempo, lavoro in team distribuiti, comunicazione con i clienti e negoziazione.",
+      "parentId": null,
+      "icon": "Briefcase",
+      "order": 18,
+      "isActive": true
+    },
+    {
+      "id": "sub-fondamenti-dm",
+      "name": "Fondamenti di digital marketing",
+      "slug": "fondamenti-digital-marketing",
+      "description": "Basi operative del marketing digitale.",
+      "parentId": "cat-digital-marketing",
+      "icon": "Compass",
+      "order": 101,
+      "isActive": true
+    },
+    {
+      "id": "sub-strategie-digitali",
+      "name": "Strategie digitali",
+      "slug": "strategie-digitali",
+      "description": "Pianificazione strategica multicanale.",
+      "parentId": "cat-digital-marketing",
+      "icon": "Compass",
+      "order": 102,
+      "isActive": true
+    },
+    {
+      "id": "sub-funnel-marketing",
+      "name": "Funnel marketing",
+      "slug": "funnel-marketing",
+      "description": "Progettazione del percorso di conversione.",
+      "parentId": "cat-digital-marketing",
+      "icon": "Compass",
+      "order": 103,
+      "isActive": true
+    },
+    {
+      "id": "sub-instagram",
+      "name": "Instagram marketing",
+      "slug": "instagram-marketing",
+      "description": "Crescita e contenuti per Instagram.",
+      "parentId": "cat-social-media-marketing",
+      "icon": "Share2",
+      "order": 201,
+      "isActive": true
+    },
+    {
+      "id": "sub-linkedin-mkt",
+      "name": "LinkedIn marketing",
+      "slug": "linkedin-marketing",
+      "description": "Strategie B2B e contenuti su LinkedIn.",
+      "parentId": "cat-social-media-marketing",
+      "icon": "Share2",
+      "order": 202,
+      "isActive": true
+    },
+    {
+      "id": "sub-tiktok",
+      "name": "TikTok marketing",
+      "slug": "tiktok-marketing",
+      "description": "Video brevi e formati nativi su TikTok.",
+      "parentId": "cat-social-media-marketing",
+      "icon": "Share2",
+      "order": 203,
+      "isActive": true
+    },
+    {
+      "id": "sub-community",
+      "name": "Community management",
+      "slug": "community-management",
+      "description": "Moderazione e fidelizzazione della community.",
+      "parentId": "cat-social-media-management",
+      "icon": "Users",
+      "order": 301,
+      "isActive": true
+    },
+    {
+      "id": "sub-seo-base",
+      "name": "SEO base",
+      "slug": "seo-base",
+      "description": "Primi passi nel posizionamento sui motori di ricerca.",
+      "parentId": "cat-seo",
+      "icon": "Search",
+      "order": 401,
+      "isActive": true
+    },
+    {
+      "id": "sub-seo-tecnica",
+      "name": "SEO tecnica",
+      "slug": "seo-tecnica",
+      "description": "Scansione, indicizzazione, Core Web Vitals e dati strutturati.",
+      "parentId": "cat-seo",
+      "icon": "Search",
+      "order": 402,
+      "isActive": true
+    },
+    {
+      "id": "sub-keyword-research",
+      "name": "Keyword research",
+      "slug": "keyword-research",
+      "description": "Analisi dell’intento di ricerca e delle query.",
+      "parentId": "cat-seo",
+      "icon": "Search",
+      "order": 403,
+      "isActive": true
+    },
+    {
+      "id": "sub-local-seo",
+      "name": "Local SEO",
+      "slug": "local-seo",
+      "description": "Visibilità locale e Google Business Profile.",
+      "parentId": "cat-seo",
+      "icon": "Search",
+      "order": 404,
+      "isActive": true
+    },
+    {
+      "id": "sub-google-ads",
+      "name": "Google Ads",
+      "slug": "google-ads",
+      "description": "Campagne Search, Display e Shopping.",
+      "parentId": "cat-sem-google-ads",
+      "icon": "Target",
+      "order": 501,
+      "isActive": true
+    },
+    {
+      "id": "sub-meta-ads-sub",
+      "name": "Meta Ads",
+      "slug": "meta-ads",
+      "description": "Inserzioni su Facebook e Instagram.",
+      "parentId": "cat-meta-ads",
+      "icon": "Megaphone",
+      "order": 601,
+      "isActive": true
+    },
+    {
+      "id": "sub-remarketing",
+      "name": "Remarketing",
+      "slug": "remarketing",
+      "description": "Strategie di recupero utenti e pubblico personalizzato.",
+      "parentId": "cat-meta-ads",
+      "icon": "Megaphone",
+      "order": 602,
+      "isActive": true
+    },
+    {
+      "id": "sub-newsletter",
+      "name": "Newsletter",
+      "slug": "newsletter",
+      "description": "Progettazione e invio di newsletter editoriali.",
+      "parentId": "cat-email-marketing",
+      "icon": "Mail",
+      "order": 701,
+      "isActive": true
+    },
+    {
+      "id": "sub-lead-generation",
+      "name": "Lead generation",
+      "slug": "lead-generation",
+      "description": "Acquisizione contatti qualificati.",
+      "parentId": "cat-email-marketing",
+      "icon": "Mail",
+      "order": 702,
+      "isActive": true
+    },
+    {
+      "id": "sub-linkedin-pb",
+      "name": "LinkedIn personal branding",
+      "slug": "linkedin-personal-branding",
+      "description": "Ottimizzazione profilo e piano editoriale personale.",
+      "parentId": "cat-personal-branding",
+      "icon": "UserCheck",
+      "order": 1001,
+      "isActive": true
+    },
+    {
+      "id": "sub-shopify",
+      "name": "Shopify",
+      "slug": "shopify",
+      "description": "Creazione e gestione negozi su Shopify.",
+      "parentId": "cat-ecommerce",
+      "icon": "ShoppingBag",
+      "order": 1101,
+      "isActive": true
+    },
+    {
+      "id": "sub-cro",
+      "name": "Conversion rate optimization",
+      "slug": "cro",
+      "description": "Ottimizzazione del tasso di conversione.",
+      "parentId": "cat-ecommerce",
+      "icon": "ShoppingBag",
+      "order": 1102,
+      "isActive": true
+    }
+  ],
+  "tags": [
+    {
+      "id": "tag-seo",
+      "name": "SEO",
+      "slug": "seo"
+    },
+    {
+      "id": "tag-ga4",
+      "name": "Google Analytics 4",
+      "slug": "ga4"
+    },
+    {
+      "id": "tag-google-ads",
+      "name": "Google Ads",
+      "slug": "google-ads"
+    },
+    {
+      "id": "tag-meta-ads",
+      "name": "Meta Ads",
+      "slug": "meta-ads"
+    },
+    {
+      "id": "tag-instagram",
+      "name": "Instagram",
+      "slug": "instagram"
+    },
+    {
+      "id": "tag-linkedin",
+      "name": "LinkedIn",
+      "slug": "linkedin"
+    },
+    {
+      "id": "tag-copywriting",
+      "name": "Copywriting",
+      "slug": "copywriting"
+    },
+    {
+      "id": "tag-email",
+      "name": "Newsletter",
+      "slug": "newsletter"
+    },
+    {
+      "id": "tag-shopify",
+      "name": "Shopify",
+      "slug": "shopify"
+    },
+    {
+      "id": "tag-ai",
+      "name": "AI Marketing",
+      "slug": "ai-marketing"
+    },
+    {
+      "id": "tag-wordpress",
+      "name": "WordPress",
+      "slug": "wordpress"
+    },
+    {
+      "id": "tag-automation",
+      "name": "Automation",
+      "slug": "automation"
+    }
+  ],
+  "courses": [
+    {
+      "id": "lo-sync-a312c753",
+      "title": "Corso di MARKETING MIX",
+      "slug": "corso-di-marketing-mix",
+      "source": "lezione-online",
+      "sourceName": "Lezione Online",
+      "originalUrl": "https://www.lezione-online.it/corso/corso-di-marketing-mix/",
+      "affiliateUrl": "https://www.lezione-online.it/corso/corso-di-marketing-mix/?ref=2593497",
+      "imageUrl": "https://www.lezione-online.it/wp-content/uploads/2021/08/Corso-MARKETING-MIX.jpg",
+      "videoUrl": null,
+      "originalDescription": "Entra nel mondo del Marketing Mix, fatto di combinazioni di variabili controllabili di marketing che usano le imprese per raggiungere i propri obiettivi",
+      "rewrittenDescription": "Disponibile on-demand su Lezione Online, questo percorso dedicato a Digital marketing trasforma la teoria in metodo operativo concreto. Entra nel mondo del Marketing Mix, fatto di combinazioni di variabili controllabili di marketing che usano le imprese per raggiungere i propri obiettivi. Ideale per chi vuole applicare subito strategie chiare, misurabili e aggiornate ai propri progetti digitali.",
+      "price": null,
+      "previousPrice": null,
+      "currency": "EUR",
+      "duration": null,
+      "durationHours": null,
+      "level": "Tutti i livelli",
+      "format": "Video on-demand",
+      "language": "Italiano",
+      "instructor": null,
+      "certificate": true,
+      "rating": null,
+      "reviewCount": null,
+      "syllabus": [
+        "DESCRIZIONE DEL CORSO",
+        "CONTENUTI DEL CORSO",
+        "OBIETTIVI DEL CORSO",
+        "DESTINATARI DEL CORSO"
+      ],
+      "learningObjectives": [
+        "Applicare un metodo pratico e replicabile nell’ambito Digital marketing",
+        "Trasformare concetti operativi in attività misurabili sui propri canali digitali"
+      ],
+      "targetAudience": [
+        "Professionisti, freelance e marketer che vogliono aggiornare le proprie competenze digitali",
+        "Imprenditori e team interessati a migliorare la presenza online"
+      ],
+      "categoryIds": [
+        "cat-digital-marketing"
+      ],
+      "subcategoryIds": [
+        "sub-strategie-digitali"
+      ],
+      "tags": [
+        "Digital Marketing"
+      ],
+      "badges": [
+        "Nuovo"
+      ],
+      "isFeatured": false,
+      "isRecommended": false,
+      "isActive": true,
+      "isDemo": false,
+      "clickCount": 0,
+      "lastCheckedAt": "2026-11-27T12:06:02.820Z",
+      "createdAt": "2026-11-27T12:06:02.820Z",
+      "updatedAt": "2026-11-27T12:06:02.820Z"
+    },
+    {
+      "id": "lo-sync-d2b797a1",
+      "title": "Master in Social Media Marketing",
+      "slug": "master-in-social-media-marketing",
+      "source": "lezione-online",
+      "sourceName": "Lezione Online",
+      "originalUrl": "https://www.lezione-online.it/corso/master-in-social-media-marketing/",
+      "affiliateUrl": "https://www.lezione-online.it/corso/master-in-social-media-marketing/?ref=2593497",
+      "imageUrl": "https://www.lezione-online.it/wp-content/uploads/2021/08/master-Master-in-Social-Media-Marketing.jpg",
+      "videoUrl": null,
+      "originalDescription": "Il corso online di Social Media Marketing vuole fornire conoscenze teoriche, competenze pratiche e chiavi di lettura delle logiche del marketing online.",
+      "rewrittenDescription": "Disponibile on-demand su Lezione Online, questo percorso dedicato a Social media marketing trasforma la teoria in metodo operativo concreto. Il corso online di Social Media Marketing vuole fornire conoscenze teoriche, competenze pratiche e chiavi di lettura delle logiche del marketing online. Ideale per chi vuole applicare subito strategie chiare, misurabili e aggiornate ai propri progetti digitali.",
+      "price": null,
+      "previousPrice": null,
+      "currency": "EUR",
+      "duration": null,
+      "durationHours": null,
+      "level": "Tutti i livelli",
+      "format": "Video on-demand",
+      "language": "Italiano",
+      "instructor": null,
+      "certificate": true,
+      "rating": null,
+      "reviewCount": null,
+      "syllabus": [
+        "DESCRIZIONE DEL CORSO",
+        "CONTENUTI DEL CORSO",
+        "OBIETTIVI DEL CORSO",
+        "DESTINATARI DEL CORSO"
+      ],
+      "learningObjectives": [
+        "Applicare un metodo pratico e replicabile nell’ambito Social media marketing",
+        "Trasformare concetti operativi in attività misurabili sui propri canali digitali"
+      ],
+      "targetAudience": [
+        "Professionisti, freelance e marketer che vogliono aggiornare le proprie competenze digitali",
+        "Imprenditori e team interessati a migliorare la presenza online"
+      ],
+      "categoryIds": [
+        "cat-social-media-marketing",
+        "cat-digital-marketing"
+      ],
+      "subcategoryIds": [
+        "sub-instagram"
+      ],
+      "tags": [
+        "Social Media"
+      ],
+      "badges": [
+        "Nuovo"
+      ],
+      "isFeatured": false,
+      "isRecommended": false,
+      "isActive": true,
+      "isDemo": false,
+      "clickCount": 0,
+      "lastCheckedAt": "2026-11-27T12:06:01.149Z",
+      "createdAt": "2026-11-27T12:06:01.149Z",
+      "updatedAt": "2026-11-27T12:06:01.149Z"
+    },
+    {
+      "id": "corsi-sync-b45b9996",
+      "title": "Corso Fondamentale di Copywriting per vendere e convincere con la scrittura",
+      "slug": "corso-fondamentale-di-copywriting-per-vendere-e-convincere-con-la-scrittura",
+      "source": "corsi-it",
+      "sourceName": "Corsi.it",
+      "originalUrl": "https://www.corsi.it/corso/copywriting-segreto-scrivi-testi-persuasivi-convertono",
+      "affiliateUrl": "https://www.corsi.it/corso/copywriting-segreto-scrivi-testi-persuasivi-convertono?ap_id=123147",
+      "imageUrl": "https://storage.googleapis.com/corsi-splash-cdn/marcoantuzi/copy/rectangular.jpg",
+      "videoUrl": "/api/courses/corso-fondamentale-di-copywriting-per-vendere-e-convincere-con-la-scrittura/preview-video",
+      "originalDescription": "Il corso che ti insegna come usare il Copywriting per abbattere subito la diffidenza e scrivere potenti testi persuasivi che vendono davvero.",
+      "rewrittenDescription": "Curato da Marco Antuzi su Corsi.it (01h 57m), questo percorso dedicato a Copywriting trasforma la teoria in metodo operativo concreto. Il corso che ti insegna come usare il Copywriting per abbattere subito la diffidenza e scrivere potenti testi persuasivi che vendono davvero. Ideale per chi vuole applicare subito strategie chiare, misurabili e aggiornate ai propri progetti digitali.",
+      "price": 97,
+      "previousPrice": null,
+      "currency": "EUR",
+      "duration": "01h 57m",
+      "durationHours": 2,
+      "level": "Base",
+      "format": "Video on-demand",
+      "language": "Italiano",
+      "instructor": "Marco Antuzi",
+      "certificate": true,
+      "rating": 4.8,
+      "reviewCount": 38,
+      "syllabus": [
+        "Fondamenti operativi di Copywriting"
+      ],
+      "learningObjectives": [
+        "Applicare un metodo pratico e replicabile nell’ambito Copywriting",
+        "Trasformare concetti operativi in attività misurabili sui propri canali digitali"
+      ],
+      "targetAudience": [
+        "Professionisti, freelance e marketer che vogliono aggiornare le proprie competenze digitali",
+        "Imprenditori e team interessati a migliorare la presenza online"
+      ],
+      "categoryIds": [
+        "cat-copywriting",
+        "cat-digital-marketing"
+      ],
+      "subcategoryIds": [],
+      "tags": [
+        "Copywriting"
+      ],
+      "badges": [
+        "Nuovo"
+      ],
+      "isFeatured": false,
+      "isRecommended": false,
+      "isActive": true,
+      "isDemo": false,
+      "clickCount": 0,
+      "lastCheckedAt": "2026-11-27T12:05:57.153Z",
+      "createdAt": "2026-11-27T12:05:57.153Z",
+      "updatedAt": "2026-11-27T12:05:57.153Z"
+    },
+    {
+      "id": "corsi-sync-6063240e",
+      "title": "Brand Positioning: come distinguerti dai concorrenti (corso pratico)",
+      "slug": "brand-positioning-come-distinguerti-dai-concorrenti-corso-pratico",
+      "source": "corsi-it",
+      "sourceName": "Corsi.it",
+      "originalUrl": "https://www.corsi.it/corso/brand-positioning-vincere-nella-testa-dei-tuoi-consumatori",
+      "affiliateUrl": "https://www.corsi.it/corso/brand-positioning-vincere-nella-testa-dei-tuoi-consumatori?ap_id=123147",
+      "imageUrl": "https://storage.googleapis.com/corsi-splash-cdn/marcodeveglia/brandpositioning/vertical.jpg",
+      "videoUrl": "/api/courses/brand-positioning-come-distinguerti-dai-concorrenti-corso-pratico/preview-video",
+      "originalDescription": "Come distinguerti dai concorrenti e rinunciare alla guerra dei prezzi grazie alla creazione di un posizionamento di marca. Comincia gratis!",
+      "rewrittenDescription": "Curato da Marco De Veglia su Corsi.it (03h 16m), questo percorso dedicato a Personal branding trasforma la teoria in metodo operativo concreto. Come distinguerti dai concorrenti e rinunciare alla guerra dei prezzi grazie alla creazione di un posizionamento di marca. Comincia gratis!. Ideale per chi vuole applicare subito strategie chiare, misurabili e aggiornate ai propri progetti digitali.",
+      "price": 147,
+      "previousPrice": null,
+      "currency": "EUR",
+      "duration": "03h 16m",
+      "durationHours": 3.3,
+      "level": "Tutti i livelli",
+      "format": "Video on-demand",
+      "language": "Italiano",
+      "instructor": "Marco De Veglia",
+      "certificate": true,
+      "rating": 4.9,
+      "reviewCount": 24,
+      "syllabus": [
+        "Fondamenti operativi di Personal branding"
+      ],
+      "learningObjectives": [
+        "Applicare un metodo pratico e replicabile nell’ambito Personal branding",
+        "Trasformare concetti operativi in attività misurabili sui propri canali digitali"
+      ],
+      "targetAudience": [
+        "Professionisti, freelance e marketer che vogliono aggiornare le proprie competenze digitali",
+        "Imprenditori e team interessati a migliorare la presenza online"
+      ],
+      "categoryIds": [
+        "cat-personal-branding",
+        "cat-digital-marketing"
+      ],
+      "subcategoryIds": [
+        "sub-linkedin-pb"
+      ],
+      "tags": [
+        "Personal Branding"
+      ],
+      "badges": [
+        "Nuovo"
+      ],
+      "isFeatured": false,
+      "isRecommended": false,
+      "isActive": true,
+      "isDemo": false,
+      "clickCount": 0,
+      "lastCheckedAt": "2026-11-27T12:05:55.323Z",
+      "createdAt": "2026-11-27T12:05:55.323Z",
+      "updatedAt": "2026-11-27T12:05:55.323Z"
+    },
+    {
+      "id": "corsi-seo-principianti",
+      "title": "SEO: il corso fondamentale per principianti",
+      "slug": "seo-il-corso-fondamentale-per-principianti",
+      "source": "corsi-it",
+      "sourceName": "Corsi.it",
+      "originalUrl": "https://www.corsi.it/corso/seo-2023-il-corso-fondamentale-per-principianti",
+      "affiliateUrl": "https://www.corsi.it/corso/seo-2023-il-corso-fondamentale-per-principianti?ap_id=123147",
+      "imageUrl": "https://storage.googleapis.com/corsi-splash-cdn/francescacarlig/seobase/rectangular.jpg",
+      "videoUrl": "/api/courses/seo-il-corso-fondamentale-per-principianti/preview-video",
+      "originalDescription": "Impara le regole fondamentali per posizionare il tuo sito nelle prime pagine di Google. Dai fattori onsite a quelli off site, dall’uso della tecnologia, al piano editoriale, all’analisi della concorrenza ai tool più adatti, con una sezione apposita per i siti wordpress.",
+      "rewrittenDescription": "Smettere di dipendere solo dalle inserzioni a pagamento inizia dalla visibilità organica. In meno di due ore mirate e senza tecnicismi superflui, Francesca Carlig ti guida attraverso le fondamenta reali della SEO: come ragionano i motori di ricerca, come selezionare parole chiave a coda corta e lunga, come strutturare il piano editoriale e come intervenire sui fattori on-site, off-site e su WordPress per rendere il tuo sito competitivo su Google.",
+      "editorialNote": "Scheda editoriale redatta da Digital Academy Hub a partire dai dati pubblici della piattaforma. Verifica prezzo aggiornato, promozioni attive, programma integrale e condizioni dell’attestato direttamente sulla pagina ufficiale.",
+      "price": 49.95,
+      "previousPrice": null,
+      "currency": "EUR",
+      "duration": "1h 39m",
+      "durationHours": 1.7,
+      "level": "Base",
+      "format": "Video on-demand",
+      "language": "Italiano",
+      "instructor": "Francesca Carlig",
+      "certificate": true,
+      "rating": 5,
+      "reviewCount": 2,
+      "syllabus": [
+        "Cos’è la SEO e qual è il ruolo del SEO Specialist",
+        "Come funzionano i motori di ricerca e il protocollo HTTPS",
+        "Keyword research: parole chiave a coda corta, media e lunga",
+        "Ottimizzazione on-site, off-site e piano editoriale SEO",
+        "Analisi dei competitor, strumenti pratici e sezione dedicata a WordPress"
+      ],
+      "learningObjectives": [
+        "Comprendere le logiche di scansione e posizionamento di Google senza partire da conoscenze tecniche",
+        "Individuare le parole chiave più sostenibili e costruire un piano editoriale orientato alla ricerca",
+        "Applicare subito le basi della SEO su un sito aziendale, blog o progetto WordPress"
+      ],
+      "targetAudience": [
+        "Principianti assoluti che vogliono portare traffico organico qualificato al proprio sito",
+        "Imprenditori, blogger e gestori di siti WordPress",
+        "Junior digital marketer che desiderano basi ordinate prima di affrontare la SEO tecnica"
+      ],
+      "categoryIds": [
+        "cat-seo",
+        "cat-digital-marketing"
+      ],
+      "subcategoryIds": [
+        "sub-seo-base",
+        "sub-keyword-research"
+      ],
+      "tags": [
+        "SEO",
+        "WordPress",
+        "Keyword Research",
+        "Google"
+      ],
+      "badges": [
+        "Consigliato"
+      ],
+      "isFeatured": true,
+      "isRecommended": true,
+      "isActive": true,
+      "isDemo": false,
+      "clickCount": 0,
+      "lastCheckedAt": "2026-11-27T09:30:00.000Z",
+      "createdAt": "2026-11-27T09:00:00.000Z",
+      "updatedAt": "2026-11-27T09:30:00.000Z"
+    },
+    {
+      "id": "corsi-seo-avanzato",
+      "title": "SEO 2024: il corso avanzato",
+      "slug": "seo-2024-il-corso-avanzato",
+      "source": "corsi-it",
+      "sourceName": "Corsi.it",
+      "originalUrl": "https://www.corsi.it/corso/seo-2023-il-corso-avanzato",
+      "affiliateUrl": "https://www.corsi.it/corso/seo-2023-il-corso-avanzato?ap_id=123147",
+      "imageUrl": "https://storage.googleapis.com/corsi-splash-cdn/francescacarlig/seoavanzato/rectangular.jpg",
+      "videoUrl": "/api/courses/seo-2024-il-corso-avanzato/preview-video",
+      "originalDescription": "Porta la tua competenza SEO al prossimo livello e impara a sfruttare Rich Snippet, Recensioni, SEO per ecommerce, Google Search Console, Penalizzazioni, estensioni e Tool, e molto altro. NOTA BENE: prima di questo corso è bene frequentare SEO: il corso fondamentale per principianti.",
+      "rewrittenDescription": "Hai già chiaro come funzionano le basi del posizionamento ma vuoi fare il salto operativo su progetti complessi? Questo modulo avanzato va dritto sugli aspetti che distinguono un sito curato da uno che compete davvero in SERP: rich snippet, gestione delle recensioni, SEO specifica per e-commerce, diagnosi con Google Search Console, prevenzione delle penalizzazioni e analisi competitiva strutturata.",
+      "editorialNote": "Scheda editoriale redatta da Digital Academy Hub a partire dai dati pubblici della piattaforma. Verifica prezzo aggiornato, promozioni attive, programma integrale e condizioni dell’attestato direttamente sulla pagina ufficiale.",
+      "price": 67,
+      "previousPrice": null,
+      "currency": "EUR",
+      "duration": "1h 50m",
+      "durationHours": 1.8,
+      "level": "Avanzato",
+      "format": "Video on-demand",
+      "language": "Italiano",
+      "instructor": "Francesca Carlig",
+      "certificate": true,
+      "rating": 5,
+      "reviewCount": 2,
+      "syllabus": [
+        "Helpful Content Update e qualità editoriale per Google",
+        "Rich snippet, dati strutturati e gestione delle recensioni",
+        "SEO per e-commerce, gerarchia delle pagine e architettura",
+        "Analisi del posizionamento dei competitor ed estensioni SEO",
+        "Google Search Console, diagnosi tecnica e gestione delle penalizzazioni"
+      ],
+      "learningObjectives": [
+        "Diagnosticare cali di traffico e prevenire criticità tramite Google Search Console",
+        "Strutturare categorie e schede di un e-commerce con gerarchie chiare per i motori di ricerca",
+        "Sfruttare rich snippet, tool professionali ed estensioni per accelerare l’analisi competitiva"
+      ],
+      "targetAudience": [
+        "Chi possiede già le basi SEO e gestisce siti o negozi online con cataloghi articolati",
+        "Consulenti digitali e webmaster orientati alla crescita organica",
+        "Responsabili marketing che coordinano attività SEO interne o in agenzia"
+      ],
+      "categoryIds": [
+        "cat-seo",
+        "cat-ecommerce"
+      ],
+      "subcategoryIds": [
+        "sub-seo-tecnica"
+      ],
+      "tags": [
+        "SEO",
+        "Search Console",
+        "E-commerce SEO",
+        "Rich Snippet"
+      ],
+      "badges": [
+        "Aggiornato"
+      ],
+      "isFeatured": false,
+      "isRecommended": true,
+      "isActive": true,
+      "isDemo": false,
+      "clickCount": 0,
+      "lastCheckedAt": "2026-11-27T09:28:00.000Z",
+      "createdAt": "2026-11-27T09:00:00.000Z",
+      "updatedAt": "2026-11-27T09:28:00.000Z"
+    },
+    {
+      "id": "corsi-google-ads-metodo",
+      "title": "Google Ads: il METODO di ottimizzazione insegnato da chi ha gestito oltre 30 milioni € di budget",
+      "slug": "google-ads-metodo-ottimizzazione-30-milioni",
+      "source": "corsi-it",
+      "sourceName": "Corsi.it",
+      "originalUrl": "https://www.corsi.it/corso/google-ads-2023-il-metodo-di-ottimizzazione-insegnato-da-chi-ha-gestito-oltre-25-milioni-eur-di-budget",
+      "affiliateUrl": "https://www.corsi.it/corso/google-ads-2023-il-metodo-di-ottimizzazione-insegnato-da-chi-ha-gestito-oltre-25-milioni-eur-di-budget?ap_id=123147",
+      "imageUrl": "https://storage.googleapis.com/corsi-splash-cdn/marcoborganti/googleads/rectangular.jpg",
+      "videoUrl": "/api/courses/google-ads-metodo-ottimizzazione-30-milioni/preview-video",
+      "originalDescription": "Questo NON è un corso che semplicemente illustra le sezioni di Ads. È invece un vero e proprio concentrato di BEST PRACTICE e consigli dell’esperienza pensati per farti guadagnare di più e spendere meno rispetto ai competitor con la rete di ricerca di Google. Il tutto insegnato da un docente certificato che ha gestito un budget di oltre 30 milioni in carriera.",
+      "rewrittenDescription": "Chiunque può attivare una campagna su Google Ads, ma bruciare budget su clic fuori target è l’errore più costoso nell’advertising. In tre ore dense e orientate al metodo, Marco Borganti condivide le logiche maturate gestendo oltre 30 milioni di euro di spesa pubblicitaria: punteggio di qualità, corrispondenze inverse, bilanciamento tra controllo manuale e automazioni, così da trasformare la rete di ricerca in un canale disciplinato e misurabile.",
+      "editorialNote": "Scheda editoriale redatta da Digital Academy Hub a partire dai dati pubblici della piattaforma. Verifica prezzo aggiornato, promozioni attive, programma integrale e condizioni dell’attestato direttamente sulla pagina ufficiale.",
+      "price": 69.95,
+      "previousPrice": null,
+      "currency": "EUR",
+      "duration": "3 ore",
+      "durationHours": 3,
+      "level": "Intermedio",
+      "format": "Video on-demand",
+      "language": "Italiano",
+      "instructor": "Marco Borganti",
+      "certificate": true,
+      "rating": 5,
+      "reviewCount": 3,
+      "syllabus": [
+        "Logica del metodo di ottimizzazione sulla rete di ricerca Google",
+        "Punteggio di qualità e impatto diretto sul costo per clic",
+        "Gestione strategica delle parole chiave a corrispondenza inversa",
+        "Quando affidarsi ai consigli automatici di Google Ads e quando intervenire manualmente",
+        "Best practice operative per ridurre la dispersione di budget rispetto ai competitor"
+      ],
+      "learningObjectives": [
+        "Individuare ed eliminare gli sprechi di budget causati da ricerche non pertinenti",
+        "Migliorare la pertinenza tra query, annunci e pagine di destinazione per alzare il Quality Score",
+        "Applicare un metodo replicabile di revisione e ottimizzazione delle campagne Search"
+      ],
+      "targetAudience": [
+        "Imprenditori e professionisti che gestiscono già budget Google Ads e vogliono ridurre il costo per lead",
+        "Digital marketer e freelance specializzati in SEM e acquisizione traffico",
+        "Chi conosce l’interfaccia base di Google Ads ma cerca un metodo concreto di ottimizzazione"
+      ],
+      "categoryIds": [
+        "cat-sem-google-ads",
+        "cat-digital-marketing"
+      ],
+      "subcategoryIds": [
+        "sub-google-ads"
+      ],
+      "tags": [
+        "Google Ads",
+        "SEM",
+        "PPC",
+        "Ottimizzazione"
+      ],
+      "badges": [
+        "Consigliato"
+      ],
+      "isFeatured": true,
+      "isRecommended": true,
+      "isActive": true,
+      "isDemo": false,
+      "clickCount": 0,
+      "lastCheckedAt": "2026-11-27T09:26:00.000Z",
+      "createdAt": "2026-11-27T09:00:00.000Z",
+      "updatedAt": "2026-11-27T09:26:00.000Z"
+    },
+    {
+      "id": "corsi-youtube-ads-metodo",
+      "title": "YouTube Ads: il METODO di ottimizzazione insegnato da chi ha gestito oltre 30 milioni € di budget",
+      "slug": "youtube-ads-metodo-ottimizzazione-30-milioni",
+      "source": "corsi-it",
+      "sourceName": "Corsi.it",
+      "originalUrl": "https://www.corsi.it/corso/youtube-ads-2023-il-metodo-di-ottimizzazione-insegnato-da-chi-ha-gestito-oltre-25-milioni-eur-di-budget",
+      "affiliateUrl": "https://www.corsi.it/corso/youtube-ads-2023-il-metodo-di-ottimizzazione-insegnato-da-chi-ha-gestito-oltre-25-milioni-eur-di-budget?ap_id=123147",
+      "imageUrl": "https://storage.googleapis.com/corsi-splash-cdn/marcoborganti/youtubeads/rectangular.jpg",
+      "videoUrl": "/api/courses/youtube-ads-metodo-ottimizzazione-30-milioni/preview-video",
+      "originalDescription": "Questo NON è un corso che semplicemente illustra le sezioni di YouTube Ads. È invece un vero e proprio concentrato di BEST PRACTICE e consigli dell’esperienza pensati per farti guadagnare di più e spendere meno rispetto ai competitor.",
+      "rewrittenDescription": "YouTube unisce l’impatto del video alla precisione di targeting dell’ecosistema Google, ma senza un metodo chiaro rischia di generare visualizzazioni che non convertono. Marco Borganti concentra in 1 ora e 40 minuti gli errori più frequenti da evitare, l’uso corretto dei segmenti di pubblico in targeting e osservazione e le leve pratiche per rendere sostenibili le campagne video.",
+      "editorialNote": "Scheda editoriale redatta da Digital Academy Hub a partire dai dati pubblici della piattaforma. Verifica prezzo aggiornato, promozioni attive, programma integrale e condizioni dell’attestato direttamente sulla pagina ufficiale.",
+      "price": 49.95,
+      "previousPrice": null,
+      "currency": "EUR",
+      "duration": "1h 40m",
+      "durationHours": 1.7,
+      "level": "Intermedio",
+      "format": "Video on-demand",
+      "language": "Italiano",
+      "instructor": "Marco Borganti",
+      "certificate": true,
+      "rating": null,
+      "reviewCount": null,
+      "syllabus": [
+        "Come funziona YouTube Ads nell’ecosistema Google Ads",
+        "Gli errori più comuni di chi sponsorizza video senza un metodo",
+        "Targeting e modalità osservazione per i segmenti di pubblico",
+        "Gestione dei suggerimenti automatici e controllo manuale delle campagne video"
+      ],
+      "learningObjectives": [
+        "Evitare gli sprechi tipici delle campagne video impostate con parametri generici",
+        "Selezionare e combinare segmenti di pubblico ad alta affinità in modo misurabile",
+        "Integrare YouTube Ads in una strategia di performance e notorietà multicanale"
+      ],
+      "targetAudience": [
+        "Advertiser e media buyer che vogliono estendere Google Ads al canale video",
+        "Aziende e creator che producono video e desiderano promuoverli con criteri di ritorno",
+        "Consulenti di performance marketing"
+      ],
+      "categoryIds": [
+        "cat-sem-google-ads",
+        "cat-meta-ads"
+      ],
+      "subcategoryIds": [
+        "sub-google-ads"
+      ],
+      "tags": [
+        "YouTube Ads",
+        "Video Advertising",
+        "Google Ads"
+      ],
+      "badges": [
+        "In evidenza"
+      ],
+      "isFeatured": false,
+      "isRecommended": false,
+      "isActive": true,
+      "isDemo": false,
+      "clickCount": 0,
+      "lastCheckedAt": "2026-11-27T09:24:00.000Z",
+      "createdAt": "2026-11-27T09:00:00.000Z",
+      "updatedAt": "2026-11-27T09:24:00.000Z"
+    },
+    {
+      "id": "corsi-facebook-ads-rapido",
+      "title": "Facebook Ads: corso rapido per fare pubblicità su Facebook in modo efficace [Aggiornato al 2025]",
+      "slug": "facebook-ads-corso-rapido-aggiornato-2025",
+      "source": "corsi-it",
+      "sourceName": "Corsi.it",
+      "originalUrl": "https://www.corsi.it/corso/corso-facebook-ads-guida-completa",
+      "affiliateUrl": "https://www.corsi.it/corso/corso-facebook-ads-guida-completa?ap_id=123147",
+      "imageUrl": "https://storage.googleapis.com/corsi-splash-cdn/annadamico/facebookads/rectangular.webp",
+      "videoUrl": "/api/courses/facebook-ads-corso-rapido-aggiornato-2025/preview-video",
+      "originalDescription": "Il corso rapido che comprime la curva di apprendimento su Facebook Ads e ti spiega le basi che contano per impostare campagne promozionali vincenti (anche se parti da ZERO)",
+      "rewrittenDescription": "Gestione Inserzioni di Meta può scoraggiare chi parte da zero tra obiettivi, pubblici e metriche. Aggiornato al 2025 e valutato con 4,7/5 su 95 recensioni, il corso di Anna D’Amico taglia il superfluo per portarti in meno di quattro ore a impostare campagne Facebook Ads ordinate, leggibili e allineate ai tuoi obiettivi commerciali reali, senza affidarti al semplice tasto \"Metti in evidenza\".",
+      "editorialNote": "Scheda editoriale redatta da Digital Academy Hub a partire dai dati pubblici della piattaforma. Verifica prezzo aggiornato, promozioni attive, programma integrale e condizioni dell’attestato direttamente sulla pagina ufficiale.",
+      "price": 49,
+      "previousPrice": null,
+      "currency": "EUR",
+      "duration": "3h 43m",
+      "durationHours": 3.7,
+      "level": "Base",
+      "format": "Video on-demand",
+      "language": "Italiano",
+      "instructor": "Anna D'Amico",
+      "certificate": true,
+      "rating": 4.7,
+      "reviewCount": 95,
+      "syllabus": [
+        "Fondamenti di Facebook Ads e architettura di campagne, gruppi e inserzioni",
+        "Scelta degli obiettivi pubblicitari coerenti con il business",
+        "Definizione del target, posizionamenti e gestione iniziale del budget",
+        "Impostazione pratica degli annunci e lettura essenziale dei risultati"
+      ],
+      "learningObjectives": [
+        "Superare l’uso improvvisato delle sponsorizzazioni passando a una struttura professionale",
+        "Impostare in autonomia le prime campagne Facebook Ads scegliendo target e budget con criterio",
+        "Leggere gli indicatori chiave per capire quali inserzioni mantenere o correggere"
+      ],
+      "targetAudience": [
+        "Piccoli imprenditori, professionisti e negozi locali che vogliono promuoversi su Facebook",
+        "Social media manager junior che intendono integrare l’advertising nelle proprie competenze",
+        "Principianti in cerca di un percorso aggiornato, diretto e senza dispersioni"
+      ],
+      "categoryIds": [
+        "cat-meta-ads",
+        "cat-social-media-marketing"
+      ],
+      "subcategoryIds": [
+        "sub-meta-ads-sub"
+      ],
+      "tags": [
+        "Meta Ads",
+        "Facebook Ads",
+        "Advertising"
+      ],
+      "badges": [
+        "Aggiornato"
+      ],
+      "isFeatured": true,
+      "isRecommended": true,
+      "isActive": true,
+      "isDemo": false,
+      "clickCount": 0,
+      "lastCheckedAt": "2026-11-27T09:22:00.000Z",
+      "createdAt": "2026-11-27T09:00:00.000Z",
+      "updatedAt": "2026-11-27T09:22:00.000Z"
+    },
+    {
+      "id": "corsi-digital-analytics-fondamentale",
+      "title": "Digital Analytics: il corso fondamentale",
+      "slug": "digital-analytics-il-corso-fondamentale",
+      "source": "corsi-it",
+      "sourceName": "Corsi.it",
+      "originalUrl": "https://www.corsi.it/corso/digital-analytics-il-corso-fondamentale",
+      "affiliateUrl": "https://www.corsi.it/corso/digital-analytics-il-corso-fondamentale?ap_id=123147",
+      "imageUrl": "https://storage.googleapis.com/corsi-splash-cdn/marcotiberi/digitalanalytics/rectangular.jpg",
+      "videoUrl": "/api/courses/digital-analytics-il-corso-fondamentale/preview-video",
+      "originalDescription": "Impara le nozioni fondamentali necessarie per l'analisi dei dati di siti web e campagne pubblicitarie, indipendentemente dalla piattaforma di analisi utilizzata. Il corso è da considerarsi propedeutico ai corsi di Google Tag Manager e Google Looker Studio.",
+      "rewrittenDescription": "Gli strumenti di analytics cambiano nel tempo, ma saper leggere i dati e fare le domande giuste resta il vero vantaggio competitivo. Marco Tiberi costruisce una base metodologica solida e indipendente dal software: come impostare un piano di misurazione, scegliere KPI significativi, progettare test efficaci e trasformare i numeri di siti e campagne in decisioni operative — preparazione ideale prima di passare a Tag Manager e Looker Studio.",
+      "editorialNote": "Scheda editoriale redatta da Digital Academy Hub a partire dai dati pubblici della piattaforma. Verifica prezzo aggiornato, promozioni attive, programma integrale e condizioni dell’attestato direttamente sulla pagina ufficiale.",
+      "price": 49.95,
+      "previousPrice": null,
+      "currency": "EUR",
+      "duration": "2h 40m",
+      "durationHours": 2.7,
+      "level": "Base",
+      "format": "Video on-demand",
+      "language": "Italiano",
+      "instructor": "Marco Tiberi",
+      "certificate": true,
+      "rating": 4.3,
+      "reviewCount": 4,
+      "syllabus": [
+        "In cosa consiste la Digital Analytics e come impostare un processo di analisi",
+        "Definizione degli obiettivi, metriche di business e KPI nel growth hacking",
+        "Lettura critica dei risultati di siti web e campagne pubblicitarie",
+        "Strategie di sperimentazione e test per migliorare le performance nel tempo"
+      ],
+      "learningObjectives": [
+        "Distinguere le metriche di vanità dagli indicatori che guidano davvero le scelte di marketing",
+        "Applicare un metodo di analisi valido a prescindere dalla piattaforma adottata",
+        "Preparare basi solide per lavorare successivamente con Google Tag Manager e Looker Studio"
+      ],
+      "targetAudience": [
+        "Marketing specialist, consulenti e project manager che devono interpretare report digitali",
+        "Titolari di siti web ed e-commerce che vogliono decidere sulla base dei dati",
+        "Chi sta iniziando un percorso in Web Analytics e CRO"
+      ],
+      "categoryIds": [
+        "cat-analytics",
+        "cat-digital-marketing"
+      ],
+      "subcategoryIds": [
+        "sub-strategie-digitali"
+      ],
+      "tags": [
+        "Digital Analytics",
+        "KPI",
+        "Data Analysis",
+        "GA4"
+      ],
+      "badges": [
+        "Consigliato"
+      ],
+      "isFeatured": false,
+      "isRecommended": true,
+      "isActive": true,
+      "isDemo": false,
+      "clickCount": 0,
+      "lastCheckedAt": "2026-11-27T09:20:00.000Z",
+      "createdAt": "2026-11-27T09:00:00.000Z",
+      "updatedAt": "2026-11-27T09:20:00.000Z"
+    },
+    {
+      "id": "corsi-gtm-1-ora",
+      "title": "Google Tag Manager in 1 ora: come usarlo in casi reali, con esempi",
+      "slug": "google-tag-manager-in-1-ora-casi-reali",
+      "source": "corsi-it",
+      "sourceName": "Corsi.it",
+      "originalUrl": "https://www.corsi.it/corso/google-tag-manager-in-1-ora-2023-come-usarlo-in-casi-reali-con-esempi",
+      "affiliateUrl": "https://www.corsi.it/corso/google-tag-manager-in-1-ora-2023-come-usarlo-in-casi-reali-con-esempi?ap_id=123147",
+      "imageUrl": "https://storage.googleapis.com/corsi-splash-cdn/marcoborganti/tagmanager/rectangular.jpg",
+      "videoUrl": "/api/courses/google-tag-manager-in-1-ora-casi-reali/preview-video",
+      "originalDescription": "Impara a utilizzare Google Tag manager, lo strumento che ti consente di essere (quasi) indipendente dagli sviluppatori nella gestione del marketing del sito web",
+      "rewrittenDescription": "Aspettare giorni uno sviluppatore per installare un pixel o tracciare un clic su un modulo rallenta ogni campagna. In 46 minuti concentrati e pieni di esempi pratici, Marco Borganti ti mostra come funziona Google Tag Manager, quali sono i suoi elementi chiave e come verificare ogni tracciamento con Google Tag Assistant per guadagnare autonomia operativa sul tuo sito.",
+      "editorialNote": "Scheda editoriale redatta da Digital Academy Hub a partire dai dati pubblici della piattaforma. Verifica prezzo aggiornato, promozioni attive, programma integrale e condizioni dell’attestato direttamente sulla pagina ufficiale.",
+      "price": 34.95,
+      "previousPrice": null,
+      "currency": "EUR",
+      "duration": "46 min",
+      "durationHours": 0.8,
+      "level": "Base",
+      "format": "Video on-demand",
+      "language": "Italiano",
+      "instructor": "Marco Borganti",
+      "certificate": true,
+      "rating": 3.3,
+      "reviewCount": 4,
+      "syllabus": [
+        "Vantaggi operativi di Google Tag Manager per il marketing",
+        "Struttura di contenitori, tag, attivatori e variabili",
+        "Verifica e debug delle configurazioni con Google Tag Assistant",
+        "Casi reali di tracciamento eventi e script pubblicitari"
+      ],
+      "learningObjectives": [
+        "Gestire tag di analytics e tracciamento marketing senza modificare ogni volta il codice del sito",
+        "Testare correttamente gli attivatori con Google Tag Assistant prima della pubblicazione",
+        "Ridurre errori di tracciamento nelle campagne pubblicitarie"
+      ],
+      "targetAudience": [
+        "Advertiser e digital marketer che devono installare pixel ed eventi di conversione",
+        "Gestori di siti web ed e-commerce in cerca di maggiore autonomia tecnica",
+        "Chi cerca un’introduzione rapida e concreta a GTM"
+      ],
+      "categoryIds": [
+        "cat-analytics",
+        "cat-sem-google-ads"
+      ],
+      "subcategoryIds": [],
+      "tags": [
+        "Google Tag Manager",
+        "Tracking",
+        "Analytics"
+      ],
+      "badges": [
+        "Nuovo"
+      ],
+      "isFeatured": false,
+      "isRecommended": false,
+      "isActive": true,
+      "isDemo": false,
+      "clickCount": 0,
+      "lastCheckedAt": "2026-11-27T09:18:00.000Z",
+      "createdAt": "2026-11-27T09:00:00.000Z",
+      "updatedAt": "2026-11-27T09:18:00.000Z"
+    },
+    {
+      "id": "corsi-shopify-guida",
+      "title": "Shopify: la guida definitiva per partire con il tuo negozio online in 2 ore",
+      "slug": "shopify-guida-definitiva-negozio-online-2-ore",
+      "source": "corsi-it",
+      "sourceName": "Corsi.it",
+      "originalUrl": "https://www.corsi.it/corso/shopify-2022-la-guida-definitiva-per-partire-con-il-tuo-negozio-online-in-2-ore",
+      "affiliateUrl": "https://www.corsi.it/corso/shopify-2022-la-guida-definitiva-per-partire-con-il-tuo-negozio-online-in-2-ore?ap_id=123147",
+      "imageUrl": "https://storage.googleapis.com/corsi-splash-cdn/thomascuneo/shopify/rectangular.jpg",
+      "videoUrl": "/api/courses/shopify-guida-definitiva-negozio-online-2-ore/preview-video",
+      "originalDescription": "Impara come creare in 2 ore o poco più un negozio online dall’aspetto professionale su Shopify, lo strumento perfetto per iniziare a vendere i tuoi prodotti online. Il corso è adatto anche a chi ha zero esperienza di e-commerce.",
+      "rewrittenDescription": "Vuoi portare online il tuo catalogo senza impantanarti in configurazioni tecniche complesse? Thomas Cuneo ti accompagna passo dopo passo dall’apertura dell’account Shopify fino alla messa a punto di collezioni, menu di navigazione, footer e impostazioni fondamentali: in due ore e mezza hai una traccia chiara per costruire uno store curato e pronto a vendere, anche se parti da zero.",
+      "editorialNote": "Scheda editoriale redatta da Digital Academy Hub a partire dai dati pubblici della piattaforma. Verifica prezzo aggiornato, promozioni attive, programma integrale e condizioni dell’attestato direttamente sulla pagina ufficiale.",
+      "price": 67,
+      "previousPrice": null,
+      "currency": "EUR",
+      "duration": "2h 29m",
+      "durationHours": 2.5,
+      "level": "Base",
+      "format": "Video on-demand",
+      "language": "Italiano",
+      "instructor": "Thomas Cuneo",
+      "certificate": true,
+      "rating": 5,
+      "reviewCount": 1,
+      "syllabus": [
+        "Creazione account Shopify e panoramica della dashboard",
+        "Configurazione delle impostazioni base del negozio online",
+        "Organizzazione dei prodotti e creazione delle collezioni",
+        "Strutturazione di menu, sottomenu e footer orientati all’usabilità"
+      ],
+      "learningObjectives": [
+        "Configurare da zero un negozio Shopify con aspetto ordinato e credibile",
+        "Organizzare prodotti, collezioni e navigazione per facilitare la scelta del cliente",
+        "Evitare gli errori di impostazione iniziale più frequenti nei nuovi e-commerce"
+      ],
+      "targetAudience": [
+        "Commercianti, artigiani e brand emergenti che vogliono vendere online in autonomia",
+        "Chi non ha esperienza tecnica e preferisce una piattaforma guidata come Shopify",
+        "Consulenti digitali che supportano PMI nel lancio del primo store"
+      ],
+      "categoryIds": [
+        "cat-ecommerce",
+        "cat-web-creation"
+      ],
+      "subcategoryIds": [
+        "sub-shopify"
+      ],
+      "tags": [
+        "Shopify",
+        "E-commerce",
+        "Negozio Online"
+      ],
+      "badges": [
+        "In evidenza"
+      ],
+      "isFeatured": false,
+      "isRecommended": true,
+      "isActive": true,
+      "isDemo": false,
+      "clickCount": 0,
+      "lastCheckedAt": "2026-11-27T09:16:00.000Z",
+      "createdAt": "2026-11-27T09:00:00.000Z",
+      "updatedAt": "2026-11-27T09:16:00.000Z"
+    },
+    {
+      "id": "corsi-ecommerce-fondamentale",
+      "title": "E-commerce: il corso fondamentale",
+      "slug": "ecommerce-il-corso-fondamentale",
+      "source": "corsi-it",
+      "sourceName": "Corsi.it",
+      "originalUrl": "https://www.corsi.it/corso/e-commerce-2022-il-corso-fondamentale",
+      "affiliateUrl": "https://www.corsi.it/corso/e-commerce-2022-il-corso-fondamentale?ap_id=123147",
+      "imageUrl": "https://storage.googleapis.com/corsi-splash-cdn/thomascuneo/ecommerce/rectangular.jpg",
+      "videoUrl": "/api/courses/ecommerce-il-corso-fondamentale/preview-video",
+      "originalDescription": "Impara le basi, le regole fondamentali e le best practice della vendita online, che ti aiuteranno a capire se aprire un e-commerce è davvero conveniente per il tuo progetto imprenditoriale. Imparerai tutto questo attraverso casi studio ed esempi concreti da chi ha esperienza nella gestione di e-commerce in più di 15 settori differenti.",
+      "rewrittenDescription": "Prima di investire budget in piattaforme e pubblicità, serve capire se e come un e-commerce può stare in piedi dal punto di vista del business. Attingendo all’esperienza su oltre 15 settori diversi, Thomas Cuneo analizza modelli di vendita, intermediari, tipologie di competitor, CRM e marketing automation attraverso casi studio concreti, aiutandoti a valutare sostenibilità e priorità del tuo progetto digitale.",
+      "editorialNote": "Scheda editoriale redatta da Digital Academy Hub a partire dai dati pubblici della piattaforma. Verifica prezzo aggiornato, promozioni attive, programma integrale e condizioni dell’attestato direttamente sulla pagina ufficiale.",
+      "price": 67,
+      "previousPrice": null,
+      "currency": "EUR",
+      "duration": "1h 41m",
+      "durationHours": 1.7,
+      "level": "Base",
+      "format": "Video on-demand",
+      "language": "Italiano",
+      "instructor": "Thomas Cuneo",
+      "certificate": true,
+      "rating": 4.7,
+      "reviewCount": 28,
+      "syllabus": [
+        "Quando e come valutare l’investimento in un progetto e-commerce",
+        "Modelli di business online e ruolo degli intermediari",
+        "Analisi delle diverse tipologie di competitor nel commercio elettronico",
+        "Integrazione di CRM e marketing automation per la fidelizzazione"
+      ],
+      "learningObjectives": [
+        "Valutare con lucidità convenienza, margini e sostenibilità prima di aprire uno store",
+        "Analizzare il proprio posizionamento rispetto a marketplace e competitor diretti",
+        "Impostare le basi strategiche di acquisizione e retention tramite CRM"
+      ],
+      "targetAudience": [
+        "Imprenditori e responsabili commerciali che valutano l’apertura di un canale e-commerce",
+        "Titolari di negozi fisici in transizione verso la vendita online",
+        "Consulenti e aspiranti e-commerce manager"
+      ],
+      "categoryIds": [
+        "cat-ecommerce",
+        "cat-digital-marketing"
+      ],
+      "subcategoryIds": [
+        "sub-cro",
+        "sub-strategie-digitali"
+      ],
+      "tags": [
+        "E-commerce",
+        "Business Online",
+        "CRM",
+        "Strategia"
+      ],
+      "badges": [
+        "Consigliato"
+      ],
+      "isFeatured": false,
+      "isRecommended": false,
+      "isActive": true,
+      "isDemo": false,
+      "clickCount": 0,
+      "lastCheckedAt": "2026-11-27T09:14:00.000Z",
+      "createdAt": "2026-11-27T09:00:00.000Z",
+      "updatedAt": "2026-11-27T09:14:00.000Z"
+    },
+    {
+      "id": "corsi-funnel-automation",
+      "title": "Funnel Marketing e Marketing Automation (in 90 minuti)",
+      "slug": "funnel-marketing-e-marketing-automation-in-90-minuti",
+      "source": "corsi-it",
+      "sourceName": "Corsi.it",
+      "originalUrl": "https://www.corsi.it/corso/corso-funnel-marketing-e-marketing-automation-in-90-minuti",
+      "affiliateUrl": "https://www.corsi.it/corso/corso-funnel-marketing-e-marketing-automation-in-90-minuti?ap_id=123147",
+      "imageUrl": "https://storage.googleapis.com/corsi-splash-cdn/francescosusca/funnelmarketing/rectangular.jpg",
+      "videoUrl": "/api/courses/funnel-marketing-e-marketing-automation-in-90-minuti/preview-video",
+      "originalDescription": "Tutto quello che devi sapere sui FUNNEL (“imbuto” di marketing) e la Marketing Automation per non lasciare soldi sul piatto. Grazie al corso scoprirai come ottenere il massimo dal traffico del tuo sito o dai visitatori del tuo negozio. Imparerai a far crescere la brand awareness, a generare lead e ad aumentare le vendite, semplicemente ottimizzando gli investimenti pubblicitari che fai già.",
+      "rewrittenDescription": "Portare visitatori sul sito senza un percorso strutturato di acquisizione e follow-up significa disperdere gran parte del traffico conquistato. In poco meno di due ore ad alta densità, Francesco Susca spiega come progettare ogni step di un funnel marketing, costruire la scala del valore, adattare il messaggio alla consapevolezza del contatto e scegliere i software più adatti per automatizzare lead generation e nurturing, con casi studio commentati.",
+      "editorialNote": "Scheda editoriale redatta da Digital Academy Hub a partire dai dati pubblici della piattaforma. Verifica prezzo aggiornato, promozioni attive, programma integrale e condizioni dell’attestato direttamente sulla pagina ufficiale.",
+      "price": 67,
+      "previousPrice": null,
+      "currency": "EUR",
+      "duration": "1h 54m",
+      "durationHours": 1.9,
+      "level": "Intermedio",
+      "format": "Video on-demand",
+      "language": "Italiano",
+      "instructor": "Francesco Susca",
+      "certificate": true,
+      "rating": 4.8,
+      "reviewCount": 12,
+      "syllabus": [
+        "I vantaggi del funnel marketing rispetto alle azioni isolate",
+        "Gli step operativi del funnel e la costruzione della scala del valore",
+        "Livelli di consapevolezza del contatto e messaggi coerenti",
+        "Panoramica dei software di progettazione e marketing automation con casi studio"
+      ],
+      "learningObjectives": [
+        "Trasformare traffico esistente in un percorso ordinato da brand awareness a lead e vendita",
+        "Disegnare una scala del valore coerente con l’offerta della propria attività",
+        "Selezionare gli strumenti di automation adatti alle reali dimensioni del progetto"
+      ],
+      "targetAudience": [
+        "Imprenditori, consulenti e responsabili marketing che investono già in traffico",
+        "Specialist di email marketing e lead generation",
+        "Freelance digitali che progettano percorsi di conversione per clienti"
+      ],
+      "categoryIds": [
+        "cat-marketing-automation",
+        "cat-digital-marketing",
+        "cat-email-marketing"
+      ],
+      "subcategoryIds": [
+        "sub-funnel-marketing",
+        "sub-lead-generation"
+      ],
+      "tags": [
+        "Funnel",
+        "Marketing Automation",
+        "Lead Generation"
+      ],
+      "badges": [
+        "In evidenza"
+      ],
+      "isFeatured": true,
+      "isRecommended": true,
+      "isActive": true,
+      "isDemo": false,
+      "clickCount": 0,
+      "lastCheckedAt": "2026-11-27T09:12:00.000Z",
+      "createdAt": "2026-11-27T09:00:00.000Z",
+      "updatedAt": "2026-11-27T09:12:00.000Z"
+    },
+    {
+      "id": "corsi-canva-2026",
+      "title": "Corso fondamentale di Canva: impara a creare grafiche professionali [Aggiornato al 2026]",
+      "slug": "corso-fondamentale-di-canva-aggiornato-2026",
+      "source": "corsi-it",
+      "sourceName": "Corsi.it",
+      "originalUrl": "https://www.corsi.it/corso/come-creare-grafiche-professionali-con-canva",
+      "affiliateUrl": "https://www.corsi.it/corso/come-creare-grafiche-professionali-con-canva?ap_id=123147",
+      "imageUrl": "https://storage.googleapis.com/corsi-splash-cdn/rosangelaaloisio/canva/rectangular.jpg",
+      "videoUrl": "/api/courses/corso-fondamentale-di-canva-aggiornato-2026/preview-video",
+      "originalDescription": "Impara ad utilizzare Canva per creare grafiche professionali per il tuo business o per i tuoi progetti personali. In questo corso imparerai le basi del programma e come utilizzare le sue funzionalità per creare loghi, immagini per i social media, infografiche e molto altro ancora.",
+      "rewrittenDescription": "Un contenuto valido perde efficacia se la grafica appare improvvisata. Aggiornato al 2026 e forte di 115 recensioni con media 4,8/5, il percorso di Rosangela Aloisio ti guida attraverso quasi quattro ore pratiche su Canva: gestione foto, effetti e filtri, post per Instagram, loghi, infografiche e strumenti intelligenti come i Livelli Magici, per produrre materiali coerenti e curati in totale autonomia.",
+      "editorialNote": "Scheda editoriale redatta da Digital Academy Hub a partire dai dati pubblici della piattaforma. Verifica prezzo aggiornato, promozioni attive, programma integrale e condizioni dell’attestato direttamente sulla pagina ufficiale.",
+      "price": 147,
+      "previousPrice": null,
+      "currency": "EUR",
+      "duration": "3h 53m",
+      "durationHours": 3.9,
+      "level": "Base",
+      "format": "Video on-demand",
+      "language": "Italiano",
+      "instructor": "Rosangela Aloisio",
+      "certificate": true,
+      "rating": 4.8,
+      "reviewCount": 115,
+      "syllabus": [
+        "Interfaccia e impostazione ordinata dei progetti su Canva",
+        "Lavorazione delle immagini: foto, effetti, filtri e composizione",
+        "Progettazione di post per Instagram, social media e infografiche",
+        "Creazione di loghi, materiali coordinati e utilizzo dei Livelli Magici"
+      ],
+      "learningObjectives": [
+        "Realizzare grafiche coerenti con la brand identity senza software complessi",
+        "Velocizzare la produzione di contenuti social, infografiche e materiali promozionali",
+        "Sfruttare le funzioni aggiornate di Canva per rifinire i layout con qualità professionale"
+      ],
+      "targetAudience": [
+        "Social media manager, content creator e liberi professionisti",
+        "Piccole aziende che gestiscono internamente la comunicazione visiva",
+        "Chi parte da zero e vuole padroneggiare Canva con metodo"
+      ],
+      "categoryIds": [
+        "cat-grafica-video",
+        "cat-social-media-marketing"
+      ],
+      "subcategoryIds": [
+        "sub-instagram"
+      ],
+      "tags": [
+        "Canva",
+        "Grafica Social",
+        "Visual Design"
+      ],
+      "badges": [
+        "Aggiornato"
+      ],
+      "isFeatured": false,
+      "isRecommended": false,
+      "isActive": true,
+      "isDemo": false,
+      "clickCount": 0,
+      "lastCheckedAt": "2026-11-27T09:10:00.000Z",
+      "createdAt": "2026-11-27T09:00:00.000Z",
+      "updatedAt": "2026-11-27T09:10:00.000Z"
+    },
+    {
+      "id": "corsi-ai-prompt-engineering",
+      "title": "Corso fondamentale di Intelligenza Artificiale (per ChatGPT, Claude, Gemini, Copilot, Perplexity, etc.)",
+      "slug": "corso-fondamentale-intelligenza-artificiale-prompt-engineering",
+      "source": "corsi-it",
+      "sourceName": "Corsi.it",
+      "originalUrl": "https://www.corsi.it/corso/corso-online-di-intelligenza-artificiale-e-prompt-engineering-per-chatgpt-gemini-dall-e-midjourney-etc",
+      "affiliateUrl": "https://www.corsi.it/corso/corso-online-di-intelligenza-artificiale-e-prompt-engineering-per-chatgpt-gemini-dall-e-midjourney-etc?ap_id=123147",
+      "imageUrl": "https://storage.googleapis.com/corsi-splash-cdn/robertopugliese/AIprompting/rectangular.webp",
+      "videoUrl": "/api/courses/corso-fondamentale-intelligenza-artificiale-prompt-engineering/preview-video",
+      "originalDescription": "Roberto Pugliese, direttore IT del Sincrotrone di Trieste e tra i primi in Italia ad applicare l’intelligenza artificiale a problemi reali, ti insegna come integrare l’AI e il prompt engineering nel lavoro quotidiano con ChatGPT, Claude, Gemini, Copilot e Perplexity. Zero esperienza richiesta.",
+      "rewrittenDescription": "Usare l’intelligenza artificiale generativa in modo superficiale produce testi banali; saperla guidare con prompt precisi trasforma il flusso di lavoro quotidiano. Con 7 ore di lezioni e 340 recensioni (media 4,6/5), Roberto Pugliese — direttore IT del Sincrotrone di Trieste — insegna un metodo concreto applicabile su ChatGPT, Claude, Gemini, Copilot e Perplexity per ricerca, redazione, analisi e produttività professionale, anche partendo da zero.",
+      "editorialNote": "Scheda editoriale redatta da Digital Academy Hub a partire dai dati pubblici della piattaforma. Verifica prezzo aggiornato, promozioni attive, programma integrale e condizioni dell’attestato direttamente sulla pagina ufficiale.",
+      "price": 97,
+      "previousPrice": null,
+      "currency": "EUR",
+      "duration": "7 ore",
+      "durationHours": 7,
+      "level": "Tutti i livelli",
+      "format": "Video on-demand",
+      "language": "Italiano",
+      "instructor": "Roberto Pugliese",
+      "certificate": true,
+      "rating": 4.6,
+      "reviewCount": 340,
+      "syllabus": [
+        "Evoluzione delle tecnologie esponenziali e dell’intelligenza artificiale generativa",
+        "Principi di prompt engineering strutturato per ottenere risposte affidabili",
+        "Confronto operativo tra ChatGPT, Claude, Gemini, Copilot e Perplexity",
+        "Applicazioni pratiche di produttività, ricerca, sintesi e creazione contenuti"
+      ],
+      "learningObjectives": [
+        "Scrivere prompt chiari, replicabili e orientati al contesto lavorativo",
+        "Scegliere lo strumento AI più adatto tra ChatGPT, Claude, Gemini, Copilot e Perplexity",
+        "Ridurre i tempi delle attività ripetitive mantenendo controllo critico e qualità dell’output"
+      ],
+      "targetAudience": [
+        "Marketer, copywriter, consulenti e manager che vogliono integrare l’AI nel proprio workflow",
+        "Professionisti e team aziendali senza background informatico",
+        "Chi utilizza già ChatGPT ma vuole passare a un metodo sistematico"
+      ],
+      "categoryIds": [
+        "cat-ai-marketing",
+        "cat-digital-marketing"
+      ],
+      "subcategoryIds": [
+        "sub-strategie-digitali"
+      ],
+      "tags": [
+        "AI Marketing",
+        "Prompt Engineering",
+        "ChatGPT",
+        "Gemini",
+        "Claude"
+      ],
+      "badges": [
+        "Consigliato"
+      ],
+      "isFeatured": true,
+      "isRecommended": true,
+      "isActive": true,
+      "isDemo": false,
+      "clickCount": 0,
+      "lastCheckedAt": "2026-11-27T09:08:00.000Z",
+      "createdAt": "2026-11-27T09:00:00.000Z",
+      "updatedAt": "2026-11-27T09:08:00.000Z"
+    },
+    {
+      "id": "corsi-copywriting-direct-response",
+      "title": "Copywriting Direct Response: insegnato da un professionista",
+      "slug": "copywriting-direct-response-insegnato-da-un-professionista",
+      "source": "corsi-it",
+      "sourceName": "Corsi.it",
+      "originalUrl": "https://www.corsi.it/corso/copywriting-direct-response-insegnato-da-un-professionista",
+      "affiliateUrl": "https://www.corsi.it/corso/copywriting-direct-response-insegnato-da-un-professionista?ap_id=123147",
+      "imageUrl": "https://storage.googleapis.com/corsi-splash-cdn/lucaorlandini/copywriting/rectangular.jpg",
+      "videoUrl": "/api/courses/copywriting-direct-response-insegnato-da-un-professionista/preview-video",
+      "originalDescription": "Che tu sia un professionista del marketing o un aspirante tale, alla fine del corso saprai scrivere testi in modo tale che chiunque legga sia persuaso a compiere un’azione ad alto valore aggiunto (come acquistare un prodotto, compilare un modulo di contatto o cliccare un annuncio). Insegnato da un professionista con oltre 20.000 ore di esperienza sul campo.",
+      "rewrittenDescription": "La differenza tra un testo elegante ma sterile e un testo che porta contatti e vendite sta nella struttura a risposta diretta. Valutato 5,0/5 su 20 recensioni, il corso di Luca Orlandini condensa oltre 20.000 ore di esperienza sul campo in 3 ore e 36 minuti: imparerai a collocare il copy nell’ecosistema di marketing, valorizzare i benefici reali e scrivere landing page, annunci e pagine di vendita progettate per guidare il lettore all’azione.",
+      "editorialNote": "Scheda editoriale redatta da Digital Academy Hub a partire dai dati pubblici della piattaforma. Verifica prezzo aggiornato, promozioni attive, programma integrale e condizioni dell’attestato direttamente sulla pagina ufficiale.",
+      "price": 97,
+      "previousPrice": null,
+      "currency": "EUR",
+      "duration": "3h 36m",
+      "durationHours": 3.6,
+      "level": "Intermedio",
+      "format": "Video on-demand",
+      "language": "Italiano",
+      "instructor": "Luca Orlandini",
+      "certificate": true,
+      "rating": 5,
+      "reviewCount": 20,
+      "syllabus": [
+        "Cos’è il copywriting e in cosa si distingue il direct response",
+        "Il ruolo del copywriting nell’ecosistema del marketing digitale",
+        "Strutturazione di offerte, argomentazioni e call to action efficaci",
+        "Scrittura orientata alla conversione per moduli, annunci e pagine di vendita"
+      ],
+      "learningObjectives": [
+        "Scrivere testi chiari, credibili e orientati a un’azione specifica del lettore",
+        "Integrare il copywriting con traffico, funnel e posizionamento dell’offerta",
+        "Evitare formule vuote puntando su chiarezza, prove e rilevanza per il pubblico"
+      ],
+      "targetAudience": [
+        "Copywriter, advertiser e web marketing specialist",
+        "Imprenditori e consulenti che scrivono le proprie landing page ed email",
+        "Chi vuole trasformare la scrittura online in una competenza ad alto impatto commerciale"
+      ],
+      "categoryIds": [
+        "cat-copywriting",
+        "cat-content-marketing"
+      ],
+      "subcategoryIds": [],
+      "tags": [
+        "Copywriting",
+        "Direct Response",
+        "Landing Page"
+      ],
+      "badges": [
+        "Consigliato"
+      ],
+      "isFeatured": true,
+      "isRecommended": true,
+      "isActive": true,
+      "isDemo": false,
+      "clickCount": 0,
+      "lastCheckedAt": "2026-11-27T09:06:00.000Z",
+      "createdAt": "2026-11-27T09:00:00.000Z",
+      "updatedAt": "2026-11-27T09:06:00.000Z"
+    },
+    {
+      "id": "corsi-email-lettere-persuasive",
+      "title": "Come scrivere email e lettere persuasive: corso accelerato",
+      "slug": "come-scrivere-email-e-lettere-persuasive-corso-accelerato",
+      "source": "corsi-it",
+      "sourceName": "Corsi.it",
+      "originalUrl": "https://www.corsi.it/corso/copywriting-email-lettere-cartacee",
+      "affiliateUrl": "https://www.corsi.it/corso/copywriting-email-lettere-cartacee?ap_id=123147",
+      "imageUrl": "https://storage.googleapis.com/corsi-splash-cdn/marikalopa/emaillettere/rectangular.jpg",
+      "videoUrl": "/api/courses/come-scrivere-email-e-lettere-persuasive-corso-accelerato/preview-video",
+      "originalDescription": "In questo corso di copywriting tagli la curva di apprendimento e impari solo ciò che è essenziale per scrivere email e lettere cartacee ad alto tasso di persuasione.",
+      "rewrittenDescription": "La casella di posta resta uno dei canali più diretti e redditizi, a patto che le tue email vengano aperte, lette fino in fondo e stimolino una risposta. In 1 ora e 40 minuti essenziali, Marika Lopa spiega perché costruire una mailing list proprietaria, quali sono le 10 regole del copy persuasivo applicato all’email marketing e come integrare anche la lettera cartacea per distinguersi in un mercato saturo.",
+      "editorialNote": "Scheda editoriale redatta da Digital Academy Hub a partire dai dati pubblici della piattaforma. Verifica prezzo aggiornato, promozioni attive, programma integrale e condizioni dell’attestato direttamente sulla pagina ufficiale.",
+      "price": 47,
+      "previousPrice": null,
+      "currency": "EUR",
+      "duration": "1h 40m",
+      "durationHours": 1.7,
+      "level": "Base",
+      "format": "Video on-demand",
+      "language": "Italiano",
+      "instructor": "Marika Lopa",
+      "certificate": true,
+      "rating": 4,
+      "reviewCount": 4,
+      "syllabus": [
+        "Perché costruire e coltivare una mailing list proprietaria",
+        "Le 10 regole essenziali del copy persuasivo per email",
+        "Struttura di oggetti, aperture e inviti all’azione efficaci",
+        "Quando e perché affiancare la lettera cartacea alle comunicazioni digitali"
+      ],
+      "learningObjectives": [
+        "Scrivere newsletter ed email commerciali più leggibili, dirette e coinvolgenti",
+        "Applicare un metodo rapido per superare il blocco della pagina bianca",
+        "Valorizzare la propria lista contatti con comunicazioni coerenti e rispettose del lettore"
+      ],
+      "targetAudience": [
+        "Freelance, consulenti e PMI che comunicano con clienti e prospect via email",
+        "Email marketer e junior copywriter",
+        "Chi desidera migliorare aperture e risposte delle proprie campagne newsletter"
+      ],
+      "categoryIds": [
+        "cat-email-marketing",
+        "cat-copywriting"
+      ],
+      "subcategoryIds": [
+        "sub-newsletter",
+        "sub-lead-generation"
+      ],
+      "tags": [
+        "Email Marketing",
+        "Newsletter",
+        "Copywriting"
+      ],
+      "badges": [
+        "Nuovo"
+      ],
+      "isFeatured": false,
+      "isRecommended": false,
+      "isActive": true,
+      "isDemo": false,
+      "clickCount": 0,
+      "lastCheckedAt": "2026-11-27T09:04:00.000Z",
+      "createdAt": "2026-11-27T09:00:00.000Z",
+      "updatedAt": "2026-11-27T09:04:00.000Z"
+    },
+    {
+      "id": "corsi-customer-journey",
+      "title": "Customer Journey: progettare esperienze clienti memorabili",
+      "slug": "customer-journey-progettare-esperienze-clienti-memorabili",
+      "source": "corsi-it",
+      "sourceName": "Corsi.it",
+      "originalUrl": "https://www.corsi.it/corso/digital-marketing-il-corso-fondamentale",
+      "affiliateUrl": "https://www.corsi.it/corso/digital-marketing-il-corso-fondamentale?ap_id=123147",
+      "imageUrl": "https://storage.googleapis.com/corsi-splash-cdn/AUTORI-VIP/Buffoni/sales/rectangular.jpg",
+      "videoUrl": "/api/courses/customer-journey-progettare-esperienze-clienti-memorabili/preview-video",
+      "originalDescription": "Impara a progettare la tua prima Customer Journey, l’evoluzione del funnel marketing, per creare un’esperienza utente memorabile in un mondo multi canale.",
+      "rewrittenDescription": "I clienti oggi non seguono più un percorso lineare: si informano sui social, confrontano sul sito, leggono recensioni e decidono su più dispositivi. Andrea Buffoni illustra in 1 ora e 38 minuti come superare la visione rigida del funnel tradizionale progettando una Customer Journey multicanale completa, partendo dai KPI di marketing e dalla conoscenza reale del cliente per eliminare gli attriti nei punti di contatto.",
+      "editorialNote": "Scheda editoriale redatta da Digital Academy Hub a partire dai dati pubblici della piattaforma. Verifica prezzo aggiornato, promozioni attive, programma integrale e condizioni dell’attestato direttamente sulla pagina ufficiale.",
+      "price": 147,
+      "previousPrice": null,
+      "currency": "EUR",
+      "duration": "1h 38m",
+      "durationHours": 1.6,
+      "level": "Intermedio",
+      "format": "Video on-demand",
+      "language": "Italiano",
+      "instructor": "Andrea Buffoni",
+      "certificate": true,
+      "rating": null,
+      "reviewCount": null,
+      "syllabus": [
+        "I KPI fondamentali del marketing orientato al cliente",
+        "Conoscere il cliente: bisogni, aspettative e punti di contatto",
+        "Evoluzione dal funnel lineare alla Customer Journey multicanale",
+        "Come costruire e migliorare una Customer Journey efficace nel tempo"
+      ],
+      "learningObjectives": [
+        "Mappare tutti i punti di contatto tra brand e cliente online e offline",
+        "Allineare obiettivi di marketing e KPI lungo l’intero ciclo di relazione",
+        "Progettare esperienze coerenti che sostengano acquisizione e fidelizzazione"
+      ],
+      "targetAudience": [
+        "Marketing manager, responsabili CRM e consulenti strategici",
+        "Imprenditori che vogliono rendere coerente l’esperienza cliente su più canali",
+        "Professionisti digitali che lavorano su funnel e retention"
+      ],
+      "categoryIds": [
+        "cat-digital-marketing",
+        "cat-marketing-automation"
+      ],
+      "subcategoryIds": [
+        "sub-strategie-digitali",
+        "sub-funnel-marketing"
+      ],
+      "tags": [
+        "Customer Journey",
+        "Digital Marketing",
+        "CRM",
+        "Strategia"
+      ],
+      "badges": [
+        "In evidenza"
+      ],
+      "isFeatured": false,
+      "isRecommended": false,
+      "isActive": true,
+      "isDemo": false,
+      "clickCount": 0,
+      "lastCheckedAt": "2026-11-27T09:02:00.000Z",
+      "createdAt": "2026-11-27T09:00:00.000Z",
+      "updatedAt": "2026-11-27T09:02:00.000Z"
+    },
+    {
+      "id": "corsi-social-azienda",
+      "title": "Social per l’azienda (FB, Linkedin, Tik Tok, Instagram): creare e gestire una presenza social efficace",
+      "slug": "social-per-azienda-fb-linkedin-tiktok-instagram",
+      "source": "corsi-it",
+      "sourceName": "Corsi.it",
+      "originalUrl": "https://www.corsi.it/corso/social-per-lazienda-fb-linkedin-tik-tok-instagram-creare-e-gestire-una-presenza-social-efficace",
+      "affiliateUrl": "https://www.corsi.it/corso/social-per-lazienda-fb-linkedin-tik-tok-instagram-creare-e-gestire-una-presenza-social-efficace?ap_id=123147",
+      "imageUrl": "https://storage.googleapis.com/corsi-splash-cdn/giulianoesposito/socialperaziende/rectangular.webp",
+      "videoUrl": "/api/courses/social-per-azienda-fb-linkedin-tiktok-instagram/preview-video",
+      "originalDescription": "Scopri come creare, personalizzare e gestire un profilo aziendale che rispecchia i valori e l'Identità del tuo brand.",
+      "rewrittenDescription": "Essere presenti su Facebook, LinkedIn, Instagram e TikTok senza una linea riconoscibile rischia di confondere i potenziali clienti invece di attrarli. In 1 ora e 30 minuti snelle e operative, Giuliano Esposito mostra come impostare profili aziendali coerenti con il posizionamento del brand e come sfruttare formati interattivi — sondaggi, quiz e domande — per stimolare conversazioni genuine con la propria audience.",
+      "editorialNote": "Scheda editoriale redatta da Digital Academy Hub a partire dai dati pubblici della piattaforma. Verifica prezzo aggiornato, promozioni attive, programma integrale e condizioni dell’attestato direttamente sulla pagina ufficiale.",
+      "price": 34.95,
+      "previousPrice": null,
+      "currency": "EUR",
+      "duration": "1h 30m",
+      "durationHours": 1.5,
+      "level": "Base",
+      "format": "Video on-demand",
+      "language": "Italiano",
+      "instructor": "Giuliano Esposito",
+      "certificate": true,
+      "rating": 4,
+      "reviewCount": 4,
+      "syllabus": [
+        "Impostazione e personalizzazione delle pagine aziendali sui principali social",
+        "Comunicazione coerente con valori e posizionamento del brand",
+        "Differenze operative tra Facebook, LinkedIn, Instagram e TikTok per aziende",
+        "Coinvolgimento dell’audience tramite sondaggi, quiz e domande mirate"
+      ],
+      "learningObjectives": [
+        "Configurare in modo ordinato la presenza social della propria azienda su più canali",
+        "Allineare tono di voce e contenuti al posizionamento del brand",
+        "Aumentare l’interazione organica con formati semplici e replicabili"
+      ],
+      "targetAudience": [
+        "Titolari di PMI, negozi e studi professionali che gestiscono i propri profili social",
+        "Addetti comunicazione junior in azienda",
+        "Chi cerca un avviamento rapido e concreto alla presenza social multicanale"
+      ],
+      "categoryIds": [
+        "cat-social-media-marketing",
+        "cat-social-media-management"
+      ],
+      "subcategoryIds": [
+        "sub-instagram",
+        "sub-linkedin-mkt",
+        "sub-tiktok"
+      ],
+      "tags": [
+        "Social Media",
+        "Instagram",
+        "LinkedIn",
+        "TikTok"
+      ],
+      "badges": [
+        "Nuovo"
+      ],
+      "isFeatured": false,
+      "isRecommended": false,
+      "isActive": true,
+      "isDemo": false,
+      "clickCount": 0,
+      "lastCheckedAt": "2026-11-27T09:00:00.000Z",
+      "createdAt": "2026-11-27T09:00:00.000Z",
+      "updatedAt": "2026-11-27T09:00:00.000Z"
+    },
+    {
+      "id": "lo-social-media-manager-completo",
+      "title": "Social Media Manager: corso completo",
+      "slug": "social-media-manager-corso-completo",
+      "source": "lezione-online",
+      "sourceName": "Lezione Online",
+      "originalUrl": "https://www.lezione-online.it/corso/social-media-manager-corso-completo/",
+      "affiliateUrl": "https://www.lezione-online.it/corso/social-media-manager-corso-completo/?ref=2593497",
+      "imageUrl": "https://www.lezione-online.it/wp-content/uploads/2021/08/Corso-SMM-Corso-Completo.jpg",
+      "videoUrl": null,
+      "originalDescription": "Diventa Social Media Manager con un corso pratico su strategia, contenuti e mindset. 35 videolezioni per gestire i social e mettere le competenze al servizio di aziende o della propria attività.",
+      "rewrittenDescription": "Se cerchi un percorso esteso e strutturato per lavorare davvero nella gestione dei social media, queste 35 videolezioni (per un monte complessivo indicato di 30 ore tra video e studio su dispensa) affrontano il mestiere a 360 gradi: strategia editoriale, pianificazione contenuti, approccio operativo con i clienti e organizzazione professionale. Valutato 4,6/5 da 48 studenti sulla piattaforma ufficiale.",
+      "editorialNote": "Scheda editoriale redatta da Digital Academy Hub a partire dai dati pubblici della piattaforma. Verifica prezzo aggiornato, promozioni attive, programma integrale e condizioni dell’attestato direttamente sulla pagina ufficiale.",
+      "price": 119.4,
+      "previousPrice": 199,
+      "currency": "EUR",
+      "duration": "30 ore (35 videolezioni)",
+      "durationHours": 30,
+      "level": "Tutti i livelli",
+      "format": "Video on-demand",
+      "language": "Italiano",
+      "instructor": null,
+      "certificate": true,
+      "rating": 4.6,
+      "reviewCount": 48,
+      "syllabus": [
+        "Ruolo, competenze e metodo operativo del Social Media Manager",
+        "Impostazione della strategia social e definizione del piano editoriale",
+        "Creazione e gestione sistematica dei contenuti per aziende e brand",
+        "Organizzazione dell’attività professionale e relazione con i clienti"
+      ],
+      "learningObjectives": [
+        "Padroneggiare un flusso di lavoro completo dalla strategia alla gestione quotidiana dei canali",
+        "Strutturare proposte, calendari editoriali e processi replicabili per più clienti",
+        "Sviluppare autonomia operativa come professionista o referente social in azienda"
+      ],
+      "targetAudience": [
+        "Aspiranti Social Media Manager che vogliono una formazione estesa e pratica",
+        "Freelance della comunicazione che desiderano ampliare i servizi offerti",
+        "Imprenditori che intendono strutturare in modo professionale i propri canali social"
+      ],
+      "categoryIds": [
+        "cat-social-media-management",
+        "cat-social-media-marketing"
+      ],
+      "subcategoryIds": [
+        "sub-community",
+        "sub-instagram"
+      ],
+      "tags": [
+        "Social Media Manager",
+        "Strategia Social",
+        "Community"
+      ],
+      "badges": [
+        "Consigliato"
+      ],
+      "isFeatured": true,
+      "isRecommended": true,
+      "isActive": true,
+      "isDemo": false,
+      "clickCount": 0,
+      "lastCheckedAt": "2026-11-27T08:58:00.000Z",
+      "createdAt": "2026-11-27T09:00:00.000Z",
+      "updatedAt": "2026-11-27T08:58:00.000Z"
+    },
+    {
+      "id": "lo-social-media-strategy-perfetta",
+      "title": "Crea la tua Social Media Strategy perfetta",
+      "slug": "crea-la-tua-social-media-strategy-perfetta",
+      "source": "lezione-online",
+      "sourceName": "Lezione Online",
+      "originalUrl": "https://www.lezione-online.it/corso/crea-la-tua-social-media-strategy-perfetta/",
+      "affiliateUrl": "https://www.lezione-online.it/corso/crea-la-tua-social-media-strategy-perfetta/?ref=2593497",
+      "imageUrl": "https://www.lezione-online.it/wp-content/uploads/2019/07/Crea-la-tua-Social-Media-Strategy-perfetta.jpg",
+      "videoUrl": "https://player.vimeo.com/video/348838299",
+      "originalDescription": "Impara a creare una social media strategy efficace per Facebook e Instagram. Gestisci contenuti, community e advertising con un piano strutturato in 14 videolezioni.",
+      "rewrittenDescription": "Pubblicare a caso sperando nei like non è una strategia. In 14 videolezioni chiare (10 ore di percorso complessivo con anteprima video ufficiale), questo corso costruisce passo dopo passo le basi di una Social Media Strategy solida per Facebook e Instagram: rapporto tra brand e pubblico, centralità del contenuto, brand awareness, reputazione, ruolo degli influencer e gestione coerente della community.",
+      "editorialNote": "Scheda editoriale redatta da Digital Academy Hub a partire dai dati pubblici della piattaforma. Verifica prezzo aggiornato, promozioni attive, programma integrale e condizioni dell’attestato direttamente sulla pagina ufficiale.",
+      "price": 47.4,
+      "previousPrice": 79,
+      "currency": "EUR",
+      "duration": "10 ore (14 videolezioni)",
+      "durationHours": 10,
+      "level": "Base",
+      "format": "Video on-demand",
+      "language": "Italiano",
+      "instructor": null,
+      "certificate": true,
+      "rating": 4.5,
+      "reviewCount": 4,
+      "syllabus": [
+        "Evoluzione della comunicazione digitale e rapporto diretto sui social media",
+        "Awareness, reputazione, visibilità e costruzione della fiducia",
+        "Content strategy, customer experience e identità del brand come persona",
+        "Ruolo degli influencer, gestione della community e basi di advertising"
+      ],
+      "learningObjectives": [
+        "Impostare un piano social coerente prima di aprire il calendario editoriale",
+        "Allineare contenuti, tono di voce e obiettivi di visibilità e relazione",
+        "Gestire Facebook e Instagram con una visione chiara di brand reputation"
+      ],
+      "targetAudience": [
+        "Principianti e piccoli imprenditori che gestiscono pagine Facebook e Instagram",
+        "Collaboratori marketing alla ricerca di un metodo strategico ordinato",
+        "Studenti di comunicazione digitale"
+      ],
+      "categoryIds": [
+        "cat-social-media-marketing",
+        "cat-digital-marketing"
+      ],
+      "subcategoryIds": [
+        "sub-instagram",
+        "sub-strategie-digitali"
+      ],
+      "tags": [
+        "Social Media Strategy",
+        "Instagram",
+        "Facebook",
+        "Brand Reputation"
+      ],
+      "badges": [
+        "In evidenza"
+      ],
+      "isFeatured": true,
+      "isRecommended": true,
+      "isActive": true,
+      "isDemo": false,
+      "clickCount": 0,
+      "lastCheckedAt": "2026-11-27T08:56:00.000Z",
+      "createdAt": "2026-11-27T09:00:00.000Z",
+      "updatedAt": "2026-11-27T08:56:00.000Z"
+    },
+    {
+      "id": "lo-facebook-instagram-ads-vendere",
+      "title": "Facebook e Instagram Ads: impara a vendere sui social",
+      "slug": "facebook-e-instagram-ads-impara-a-vendere-sui-social",
+      "source": "lezione-online",
+      "sourceName": "Lezione Online",
+      "originalUrl": "https://www.lezione-online.it/corso/facebook-e-instagram-ads-impara-a-vendere-sui-social/",
+      "affiliateUrl": "https://www.lezione-online.it/corso/facebook-e-instagram-ads-impara-a-vendere-sui-social/?ref=2593497",
+      "imageUrl": "https://www.lezione-online.it/wp-content/uploads/2021/08/Corso-Vendere-su-Facebook-e-Instagram.jpg",
+      "videoUrl": "https://www.youtube-nocookie.com/embed/VJg2lWeFd1o",
+      "originalDescription": "Impara a creare campagne Facebook e Instagram Ads efficaci. Il corso insegna a gestire budget, target e shop per convertire l’attenzione sui social in clienti.",
+      "rewrittenDescription": "Trasformare l’attenzione sui social in richieste e vendite richiede strumenti tecnici usati con metodo. Attraverso 21 videolezioni (10 ore di percorso complessivo con anteprima video su YouTube) e valutato 4,5/5 da 13 studenti, il corso guida nella pianificazione strategica delle inserzioni su Facebook e Instagram: definizione del pubblico, allocazione del budget, integrazione con gli shop e ottimizzazione delle campagne orientate alla conversione.",
+      "editorialNote": "Scheda editoriale redatta da Digital Academy Hub a partire dai dati pubblici della piattaforma. Verifica prezzo aggiornato, promozioni attive, programma integrale e condizioni dell’attestato direttamente sulla pagina ufficiale.",
+      "price": 53.4,
+      "previousPrice": 89,
+      "currency": "EUR",
+      "duration": "10 ore (21 videolezioni)",
+      "durationHours": 10,
+      "level": "Intermedio",
+      "format": "Video on-demand",
+      "language": "Italiano",
+      "instructor": null,
+      "certificate": true,
+      "rating": 4.5,
+      "reviewCount": 13,
+      "syllabus": [
+        "Impostazione strategica delle campagne pubblicitarie su Facebook e Instagram",
+        "Segmentazione del target, pubblici personalizzati e gestione del budget",
+        "Integrazione con gli shop social e creatività orientate alla vendita",
+        "Analisi dei risultati e ottimizzazione delle inserzioni per convertire"
+      ],
+      "learningObjectives": [
+        "Pianificare campagne Facebook e Instagram Ads orientate alla vendita e non solo alla copertura",
+        "Gestire budget e pubblici in modo disciplinato riducendo la dispersione",
+        "Collegare contenuti, inserzioni e canali di acquisto in un percorso fluido"
+      ],
+      "targetAudience": [
+        "E-commerce manager, commercianti e brand che vendono online tramite social",
+        "Social media manager che vogliono specializzarsi nell’advertising Meta",
+        "Consulenti digitali orientati alla performance"
+      ],
+      "categoryIds": [
+        "cat-meta-ads",
+        "cat-social-media-marketing"
+      ],
+      "subcategoryIds": [
+        "sub-meta-ads-sub",
+        "sub-remarketing"
+      ],
+      "tags": [
+        "Meta Ads",
+        "Facebook Ads",
+        "Instagram Ads",
+        "Social Commerce"
+      ],
+      "badges": [
+        "Consigliato"
+      ],
+      "isFeatured": true,
+      "isRecommended": true,
+      "isActive": true,
+      "isDemo": false,
+      "clickCount": 0,
+      "lastCheckedAt": "2026-11-27T08:54:00.000Z",
+      "createdAt": "2026-11-27T09:00:00.000Z",
+      "updatedAt": "2026-11-27T08:54:00.000Z"
+    },
+    {
+      "id": "lo-content-marketing",
+      "title": "Corso di Content Marketing",
+      "slug": "corso-di-content-marketing",
+      "source": "lezione-online",
+      "sourceName": "Lezione Online",
+      "originalUrl": "https://www.lezione-online.it/corso/corso-di-content-marketing/",
+      "affiliateUrl": "https://www.lezione-online.it/corso/corso-di-content-marketing/?ref=2593497",
+      "imageUrl": "https://www.lezione-online.it/wp-content/uploads/2021/08/Corso-CONTENT-MARKETING.jpg",
+      "videoUrl": null,
+      "originalDescription": "Il Corso di Content Marketing forma Content Manager per aziende e agenzie. Impara strategie, SEO copywriting, storytelling, buyer personas e search intent in 13 videolezioni con 13 dispense e workbook.",
+      "rewrittenDescription": "I contenuti sono il carburante che alimenta blog aziendali, newsletter, SEO e social media — ma funzionano solo se rispondono a un reale bisogno del lettore. Con 13 videolezioni, 13 dispense, casi pratici e un workbook dedicato (35 recensioni con media 4,2/5), questo percorso completo insegna a definire Buyer Personas, analizzare il Search Intent, scegliere le Focus Keyword e unire storytelling, SEO copywriting e scrittura persuasiva su ogni canale.",
+      "editorialNote": "Scheda editoriale redatta da Digital Academy Hub a partire dai dati pubblici della piattaforma. Verifica prezzo aggiornato, promozioni attive, programma integrale e condizioni dell’attestato direttamente sulla pagina ufficiale.",
+      "price": 59.4,
+      "previousPrice": 99,
+      "currency": "EUR",
+      "duration": "10 ore (13 videolezioni)",
+      "durationHours": 10,
+      "level": "Tutti i livelli",
+      "format": "Video on-demand",
+      "language": "Italiano",
+      "instructor": null,
+      "certificate": true,
+      "rating": 4.2,
+      "reviewCount": 35,
+      "syllabus": [
+        "Ruolo del Content Manager in azienda e in agenzia di comunicazione",
+        "Definizione delle Buyer Personas, Search Intent e Focus Keyword",
+        "Scelta dei formati e distribuzione su sito, blog, social e newsletter",
+        "Storytelling, SEO Copywriting e Copywriting Persuasivo con casi pratici e workbook"
+      ],
+      "learningObjectives": [
+        "Progettare strategie editoriali multicanale fondate sull’intento di ricerca del pubblico",
+        "Integrare SEO copywriting e storytelling per rendere i testi sia trovabili sia memorabili",
+        "Mettere subito in pratica i concetti grazie a dispense dedicate e workbook operativo"
+      ],
+      "targetAudience": [
+        "Aspiranti Content Manager e redattori web per aziende e agenzie",
+        "Imprenditori e liberi professionisti che vogliono raccontare il proprio brand con metodo",
+        "SEO specialist e social media manager che desiderano rafforzare la qualità editoriale"
+      ],
+      "categoryIds": [
+        "cat-content-marketing",
+        "cat-copywriting",
+        "cat-seo"
+      ],
+      "subcategoryIds": [
+        "sub-keyword-research"
+      ],
+      "tags": [
+        "Content Marketing",
+        "Storytelling",
+        "SEO Copywriting",
+        "Buyer Personas"
+      ],
+      "badges": [
+        "In evidenza"
+      ],
+      "isFeatured": false,
+      "isRecommended": true,
+      "isActive": true,
+      "isDemo": false,
+      "clickCount": 0,
+      "lastCheckedAt": "2026-11-27T08:52:00.000Z",
+      "createdAt": "2026-11-27T09:00:00.000Z",
+      "updatedAt": "2026-11-27T08:52:00.000Z"
+    },
+    {
+      "id": "lo-copywriting-persuasivo",
+      "title": "Corso di Copywriting Persuasivo",
+      "slug": "corso-di-copywriting-persuasivo",
+      "source": "lezione-online",
+      "sourceName": "Lezione Online",
+      "originalUrl": "https://www.lezione-online.it/corso/corso-di-copywriting-persuasivo/",
+      "affiliateUrl": "https://www.lezione-online.it/corso/corso-di-copywriting-persuasivo/?ref=2593497",
+      "imageUrl": "https://www.lezione-online.it/wp-content/uploads/2021/08/immagine-corso-Messaggio-persuasivo.jpg",
+      "videoUrl": null,
+      "originalDescription": "Il Corso in Copywriting Persuasivo analizza i meccanismi di scrittura di testi orientati all’azione, a partire dai 7 principi della persuasione di Robert Cialdini. Include 8 videolezioni, 8 dispense, 1 workbook con esercizi pratici e 2 lezioni di approfondimento.",
+      "rewrittenDescription": "Scrivere bene non basta se il testo non guida il lettore verso una scelta chiara. Partendo dai 7 principi della persuasione teorizzati da Robert Cialdini, questo percorso pratico in 8 videolezioni con 8 dispense, workbook di esercizi e 2 approfondimenti ti aiuta ad analizzare i meccanismi psicologici della scrittura persuasiva e ad applicarli con esempi concreti a pagine web, email e comunicazioni commerciali.",
+      "editorialNote": "Scheda editoriale redatta da Digital Academy Hub a partire dai dati pubblici della piattaforma. Verifica prezzo aggiornato, promozioni attive, programma integrale e condizioni dell’attestato direttamente sulla pagina ufficiale.",
+      "price": null,
+      "previousPrice": null,
+      "currency": "EUR",
+      "duration": "5 ore (8 videolezioni)",
+      "durationHours": 5,
+      "level": "Base",
+      "format": "Video on-demand",
+      "language": "Italiano",
+      "instructor": null,
+      "certificate": true,
+      "rating": 3,
+      "reviewCount": 3,
+      "syllabus": [
+        "Meccanismi della scrittura orientata a guidare il lettore all’azione",
+        "I 7 principi della persuasione di Robert Cialdini applicati al copywriting",
+        "Esempi pratici di messaggi persuasivi su canali digitali",
+        "Workbook con esercizi guidati e lezioni di approfondimento"
+      ],
+      "learningObjectives": [
+        "Riconoscere e applicare eticamente le leve psicologiche della persuasione nei testi",
+        "Strutturare messaggi più incisivi allenandosi con esercizi concreti su workbook",
+        "Superare testi generici e descrittivi trasformandoli in comunicazioni chiare e convincenti"
+      ],
+      "targetAudience": [
+        "Principianti e aspiranti copywriter che vogliono basi solide di scrittura persuasiva",
+        "Professionisti, blogger e addetti marketing che redigono testi promozionali",
+        "Chi preferisce un percorso snello da 5 ore con esercitazioni pratiche"
+      ],
+      "categoryIds": [
+        "cat-copywriting",
+        "cat-content-marketing"
+      ],
+      "subcategoryIds": [],
+      "tags": [
+        "Copywriting",
+        "Persuasione",
+        "Scrittura Web"
+      ],
+      "badges": [
+        "Nuovo"
+      ],
+      "isFeatured": false,
+      "isRecommended": false,
+      "isActive": true,
+      "isDemo": false,
+      "clickCount": 0,
+      "lastCheckedAt": "2026-11-27T08:50:00.000Z",
+      "createdAt": "2026-11-27T09:00:00.000Z",
+      "updatedAt": "2026-11-27T08:50:00.000Z"
+    },
+    {
+      "id": "lo-personal-branding-social",
+      "title": "Personal Branding: promuovi te stesso sui social",
+      "slug": "personal-branding-promuovi-te-stesso-sui-social",
+      "source": "lezione-online",
+      "sourceName": "Lezione Online",
+      "originalUrl": "https://www.lezione-online.it/corso/personal-branding-promuovi-te-stesso-sui-social/",
+      "affiliateUrl": "https://www.lezione-online.it/corso/personal-branding-promuovi-te-stesso-sui-social/?ref=2593497",
+      "imageUrl": "https://www.lezione-online.it/wp-content/uploads/2021/08/Copertina-galiotto.jpg",
+      "videoUrl": null,
+      "originalDescription": "Impara a costruire il tuo personal branding sui social con grafica e analisi. Corso pratico di 30 videolezioni per principianti su Instagram, Facebook e LinkedIn.",
+      "rewrittenDescription": "In un mercato affollato, le persone scelgono prima chi ispira fiducia e riconoscibilità. Con 30 videolezioni (15 ore di percorso) e una valutazione di 4,8/5 sulla fonte, questo corso è pensato per chi parte in autonomia e vuole costruire un Personal Branding curato dalla fase progettuale: organizzazione delle idee, moodboard visive, coerenza estetica e contenutistica su Instagram, Facebook e LinkedIn, uso di app grafiche e controllo delle statistiche.",
+      "editorialNote": "Scheda editoriale redatta da Digital Academy Hub a partire dai dati pubblici della piattaforma. Verifica prezzo aggiornato, promozioni attive, programma integrale e condizioni dell’attestato direttamente sulla pagina ufficiale.",
+      "price": 41.4,
+      "previousPrice": 69,
+      "currency": "EUR",
+      "duration": "15 ore (30 videolezioni)",
+      "durationHours": 15,
+      "level": "Base",
+      "format": "Video on-demand",
+      "language": "Italiano",
+      "instructor": null,
+      "certificate": true,
+      "rating": 4.8,
+      "reviewCount": 4,
+      "syllabus": [
+        "Fase progettuale: organizzare le idee, moodboard e identità personale",
+        "Impostazione curata dei profili su Instagram, Facebook e LinkedIn",
+        "Strumenti e app pratiche per grafica, coerenza visiva e organizzazione",
+        "Lettura delle statistiche per affinare contenuti e posizionamento"
+      ],
+      "learningObjectives": [
+        "Definire cosa comunicare e con quale stile visivo presentarti online",
+        "Gestire in autonomia profili personali ordinati e coerenti sui principali social",
+        "Monitorare le statistiche essenziali per capire quali contenuti rafforzano la tua reputazione"
+      ],
+      "targetAudience": [
+        "Liberi professionisti, consulenti e creativi che vogliono promuoversi in autonomia",
+        "Chi è alle prime armi e desidera un percorso guidato tra strategia, estetica e analisi",
+        "Professionisti in transizione di carriera che puntano a maggiore visibilità"
+      ],
+      "categoryIds": [
+        "cat-personal-branding",
+        "cat-social-media-marketing"
+      ],
+      "subcategoryIds": [
+        "sub-linkedin-pb",
+        "sub-instagram"
+      ],
+      "tags": [
+        "Personal Branding",
+        "LinkedIn",
+        "Instagram",
+        "Identità Digitale"
+      ],
+      "badges": [
+        "Consigliato"
+      ],
+      "isFeatured": false,
+      "isRecommended": true,
+      "isActive": true,
+      "isDemo": false,
+      "clickCount": 0,
+      "lastCheckedAt": "2026-11-27T08:48:00.000Z",
+      "createdAt": "2026-11-27T09:00:00.000Z",
+      "updatedAt": "2026-11-27T08:48:00.000Z"
+    },
+    {
+      "id": "lo-corso-linkedin",
+      "title": "Corso di LINKEDIN",
+      "slug": "corso-di-linkedin",
+      "source": "lezione-online",
+      "sourceName": "Lezione Online",
+      "originalUrl": "https://www.lezione-online.it/corso/corso-di-linkedin/",
+      "affiliateUrl": "https://www.lezione-online.it/corso/corso-di-linkedin/?ref=2593497",
+      "imageUrl": "https://www.lezione-online.it/wp-content/uploads/2021/08/linkedin-e1488189491835.jpg",
+      "videoUrl": null,
+      "originalDescription": "Il corso di LinkedIn approfondisce la piattaforma professionale per marketing, content marketing, social recruiting e costruzione di relazioni di business, con video esemplificativi.",
+      "rewrittenDescription": "LinkedIn non è un semplice curriculum statico, ma il principale spazio digitale per relazioni professionali, B2B e recruiting. In un percorso da 10 ore valutato 4,3/5 sulla fonte, impari a conoscere in profondità le logiche della piattaforma: come impostare attività di content marketing e networking che portino ricadute reali nel lavoro, come gestire annunci di lavoro e monitorarli, cosa destinare a LinkedIn rispetto ad altri canali e quando valutare un account premium.",
+      "editorialNote": "Scheda editoriale redatta da Digital Academy Hub a partire dai dati pubblici della piattaforma. Verifica prezzo aggiornato, promozioni attive, programma integrale e condizioni dell’attestato direttamente sulla pagina ufficiale.",
+      "price": null,
+      "previousPrice": null,
+      "currency": "EUR",
+      "duration": "10 ore",
+      "durationHours": 10,
+      "level": "Tutti i livelli",
+      "format": "Video on-demand",
+      "language": "Italiano",
+      "instructor": null,
+      "certificate": true,
+      "rating": 4.3,
+      "reviewCount": 3,
+      "syllabus": [
+        "Logiche, evoluzione e opportunità professionali di LinkedIn",
+        "Content marketing e networking B2B per costruire relazioni concrete",
+        "Pubblicazione e monitoraggio di annunci di lavoro e social recruiting",
+        "Confronto strategico con altri social e valutazione degli account premium"
+      ],
+      "learningObjectives": [
+        "Utilizzare LinkedIn in modo strategico per visibilità professionale, marketing o recruiting",
+        "Scegliere quali contenuti e attività funzionano meglio sulla piattaforma",
+        "Valutare con cognizione di causa strumenti avanzati e piani premium"
+      ],
+      "targetAudience": [
+        "Professionisti, manager e consulenti B2B che vogliono valorizzare la propria presenza",
+        "Recruiter e referenti HR che usano LinkedIn per ricerca talenti",
+        "Aziende interessate al content marketing professionale"
+      ],
+      "categoryIds": [
+        "cat-personal-branding",
+        "cat-social-media-marketing"
+      ],
+      "subcategoryIds": [
+        "sub-linkedin-mkt",
+        "sub-linkedin-pb"
+      ],
+      "tags": [
+        "LinkedIn",
+        "Personal Branding",
+        "B2B",
+        "Social Recruiting"
+      ],
+      "badges": [
+        "In evidenza"
+      ],
+      "isFeatured": false,
+      "isRecommended": false,
+      "isActive": true,
+      "isDemo": false,
+      "clickCount": 0,
+      "lastCheckedAt": "2026-11-27T08:46:00.000Z",
+      "createdAt": "2026-11-27T09:00:00.000Z",
+      "updatedAt": "2026-11-27T08:46:00.000Z"
+    },
+    {
+      "id": "lo-wordpress-completo",
+      "title": "Come creare un sito web con WordPress: corso completo",
+      "slug": "come-creare-un-sito-web-con-wordpress-corso-completo",
+      "source": "lezione-online",
+      "sourceName": "Lezione Online",
+      "originalUrl": "https://www.lezione-online.it/corso/come-creare-un-sito-web-con-wordpress-corso-completo/",
+      "affiliateUrl": "https://www.lezione-online.it/corso/come-creare-un-sito-web-con-wordpress-corso-completo/?ref=2593497",
+      "imageUrl": "https://www.lezione-online.it/wp-content/uploads/2020/08/Come-creare-un-sito-web-con-WordPress-corso-completo.jpg",
+      "videoUrl": null,
+      "originalDescription": "Impara a creare un sito web con WordPress anche senza competenze tecniche. 39 videolezioni su domini, hosting, certificati SSL, temi, plugin, SEO, sicurezza e messa online.",
+      "rewrittenDescription": "Avere il pieno controllo del proprio sito web ti permette di lanciare progetti, landing page e blog senza dipendere da terzi a ogni modifica. Attraverso 39 videolezioni pratiche (20 ore di percorso completo), questo corso accompagna anche chi parte senza basi tecniche lungo tutto il ciclo di pubblicazione: scelta di dominio e hosting, configurazione email, certificati SSL e sicurezza, temi, plugin e accorgimenti essenziali di SEO e copywriting.",
+      "editorialNote": "Scheda editoriale redatta da Digital Academy Hub a partire dai dati pubblici della piattaforma. Verifica prezzo aggiornato, promozioni attive, programma integrale e condizioni dell’attestato direttamente sulla pagina ufficiale.",
+      "price": 53.4,
+      "previousPrice": 89,
+      "currency": "EUR",
+      "duration": "20 ore (39 videolezioni)",
+      "durationHours": 20,
+      "level": "Tutti i livelli",
+      "format": "Video on-demand",
+      "language": "Italiano",
+      "instructor": null,
+      "certificate": true,
+      "rating": 3.8,
+      "reviewCount": 13,
+      "syllabus": [
+        "Fondamenti web: tipologie di siti, domini, hosting, email e certificati SSL",
+        "Installazione e configurazione guidata di WordPress senza codice",
+        "Scelta e personalizzazione di temi, plugin e pagine principali",
+        "Sicurezza online, basi di SEO, copywriting e messa online del progetto"
+      ],
+      "learningObjectives": [
+        "Acquistare, configurare e mettere online in autonomia un sito professionale con WordPress",
+        "Gestire sicurezza, certificati SSL, aggiornamenti e plugin senza blocchi tecnici",
+        "Impostare le fondamenta di usabilità e SEO fin dal primo giorno di pubblicazione"
+      ],
+      "targetAudience": [
+        "Imprenditori, professionisti e blogger che vogliono realizzare il proprio sito da soli",
+        "Aspiranti web designer e digital marketer che lavorano su progetti WordPress",
+        "Principianti senza conoscenze di programmazione"
+      ],
+      "categoryIds": [
+        "cat-web-creation",
+        "cat-seo"
+      ],
+      "subcategoryIds": [
+        "sub-seo-base"
+      ],
+      "tags": [
+        "WordPress",
+        "Siti Web",
+        "Hosting",
+        "SEO"
+      ],
+      "badges": [
+        "In evidenza"
+      ],
+      "isFeatured": false,
+      "isRecommended": false,
+      "isActive": true,
+      "isDemo": false,
+      "clickCount": 0,
+      "lastCheckedAt": "2026-11-27T08:44:00.000Z",
+      "createdAt": "2026-11-27T09:00:00.000Z",
+      "updatedAt": "2026-11-27T08:44:00.000Z"
+    },
+    {
+      "id": "lo-marketing-strategico",
+      "title": "Corso di Marketing Strategico: crea un piano vincente",
+      "slug": "corso-di-marketing-strategico-crea-un-piano-vincente",
+      "source": "lezione-online",
+      "sourceName": "Lezione Online",
+      "originalUrl": "https://www.lezione-online.it/corso/corso-di-marketing-strategico-crea-un-piano-vincente/",
+      "affiliateUrl": "https://www.lezione-online.it/corso/corso-di-marketing-strategico-crea-un-piano-vincente/?ref=2593497",
+      "imageUrl": "https://www.lezione-online.it/wp-content/uploads/2021/08/corso-PIANO-DI-MARKETING-CIRCOLARE.jpg",
+      "videoUrl": null,
+      "originalDescription": "Il corso di marketing strategico insegna a redigere un piano marketing strutturato con analisi SWOT, catena del valore e Modello Circolare. Include 30 videolezioni per 30 ore complessive.",
+      "rewrittenDescription": "Prima di scegliere su quali canali investire, un’azienda ha bisogno di una direzione chiara e misurabile. Articolato in 30 videolezioni (30 ore complessive di studio), questo percorso di marketing strategico unisce strumenti classici come analisi SWOT e catena del valore al Modello Circolare di pianificazione, aiutandoti a costruire un piano di marketing coerente con gli obiettivi e le decisioni manageriali dell’impresa.",
+      "editorialNote": "Scheda editoriale redatta da Digital Academy Hub a partire dai dati pubblici della piattaforma. Verifica prezzo aggiornato, promozioni attive, programma integrale e condizioni dell’attestato direttamente sulla pagina ufficiale.",
+      "price": 77.4,
+      "previousPrice": 129,
+      "currency": "EUR",
+      "duration": "30 ore (30 videolezioni)",
+      "durationHours": 30,
+      "level": "Base",
+      "format": "Video on-demand",
+      "language": "Italiano",
+      "instructor": null,
+      "certificate": true,
+      "rating": 3.3,
+      "reviewCount": 5,
+      "syllabus": [
+        "Pianificazione strategica, impresa dinamica e proattività sui mercati",
+        "Analisi SWOT, catena del valore e lettura del contesto competitivo",
+        "Il Modello Circolare applicato alla costruzione del piano di marketing",
+        "Stili manageriali, processo decisionale e coordinamento operativo"
+      ],
+      "learningObjectives": [
+        "Redigere un piano di marketing ordinato partendo dall’analisi interna ed esterna",
+        "Collegare scelte strategiche, posizionamento e azioni operative sui canali",
+        "Sviluppare visione manageriale utile per coordinare progetti di crescita in PMI e team"
+      ],
+      "targetAudience": [
+        "Imprenditori, responsabili commerciali e junior marketing manager",
+        "Studenti e professionisti che vogliono consolidare le basi strategiche del marketing",
+        "Consulenti chiamati a impostare piani marketing strutturati per aziende"
+      ],
+      "categoryIds": [
+        "cat-digital-marketing",
+        "cat-soft-skill"
+      ],
+      "subcategoryIds": [
+        "sub-fondamenti-dm",
+        "sub-strategie-digitali"
+      ],
+      "tags": [
+        "Marketing Strategico",
+        "Piano Marketing",
+        "SWOT",
+        "Strategia"
+      ],
+      "badges": [
+        "Nuovo"
+      ],
+      "isFeatured": false,
+      "isRecommended": false,
+      "isActive": true,
+      "isDemo": false,
+      "clickCount": 0,
+      "lastCheckedAt": "2026-11-27T08:42:00.000Z",
+      "createdAt": "2026-11-27T09:00:00.000Z",
+      "updatedAt": "2026-11-27T08:42:00.000Z"
+    },
+    {
+      "id": "lo-cose-la-seo",
+      "title": "Cos’è la SEO?",
+      "slug": "cos-e-la-seo",
+      "source": "lezione-online",
+      "sourceName": "Lezione Online",
+      "originalUrl": "https://www.lezione-online.it/corso/cos-e-la-seo/",
+      "affiliateUrl": "https://www.lezione-online.it/corso/cos-e-la-seo/?ref=2593497",
+      "imageUrl": "https://www.lezione-online.it/wp-content/uploads/2023/08/Cosa-e-la-SEO.jpg",
+      "videoUrl": null,
+      "originalDescription": "Scopri cos’è la SEO e impara le basi della Search Engine Optimization. Un corso gratuito per capire come funzionano i motori di ricerca, la differenza tra indicizzazione e posizionamento e cos’è il ranking.",
+      "rewrittenDescription": "Vuoi orientarti nella Search Engine Optimization prima di affrontare un percorso approfondito? Questo modulo introduttivo gratuito su Lezione Online — valutato 4,6/5 da 153 studenti — chiarisce con linguaggio accessibile i concetti che stanno alla base della visibilità su Google: cos’è la SEO, qual è la differenza tra indicizzazione e posizionamento, come nasce il ranking e quali attività svolge concretamente un professionista SEO.",
+      "editorialNote": "Scheda editoriale redatta da Digital Academy Hub a partire dai dati pubblici della piattaforma. Verifica prezzo aggiornato, promozioni attive, programma integrale e condizioni dell’attestato direttamente sulla pagina ufficiale.",
+      "price": 0,
+      "previousPrice": null,
+      "currency": "EUR",
+      "duration": "Modulo introduttivo",
+      "durationHours": 1,
+      "level": "Base",
+      "format": "Video on-demand",
+      "language": "Italiano",
+      "instructor": null,
+      "certificate": null,
+      "rating": 4.6,
+      "reviewCount": 153,
+      "syllabus": [
+        "Che cos’è la SEO e perché è centrale nel digital marketing",
+        "Come funzionano i motori di ricerca e cos’è il ranking",
+        "Differenza concreta tra indicizzazione e posizionamento",
+        "Panoramica delle attività quotidiane di un SEO Specialist"
+      ],
+      "learningObjectives": [
+        "Comprendere la terminologia di base della SEO senza confusione tra indicizzazione e ranking",
+        "Valutare con maggiore consapevolezza quale percorso SEO operativo intraprendere successivamente",
+        "Dialogare meglio con consulenti, agenzie o sviluppatori sul proprio sito web"
+      ],
+      "targetAudience": [
+        "Principianti assoluti che desiderano un primo approccio gratuito alla SEO",
+        "Studenti e professionisti curiosi di capire come lavora un SEO Specialist",
+        "Titolari di siti web che vogliono comprendere le basi del traffico organico"
+      ],
+      "categoryIds": [
+        "cat-seo",
+        "cat-digital-marketing"
+      ],
+      "subcategoryIds": [
+        "sub-seo-base"
+      ],
+      "tags": [
+        "SEO",
+        "Corso Gratuito",
+        "Motori di Ricerca"
+      ],
+      "badges": [
+        "In evidenza"
+      ],
+      "isFeatured": false,
+      "isRecommended": false,
+      "isActive": true,
+      "isDemo": false,
+      "clickCount": 0,
+      "lastCheckedAt": "2026-11-27T08:40:00.000Z",
+      "createdAt": "2026-11-27T09:00:00.000Z",
+      "updatedAt": "2026-11-27T08:40:00.000Z"
+    }
+  ],
+  "books": [
+    {
+      "id": "book-apogeo-seo-ai",
+      "asin": "885033964X",
+      "title": "Seo & AI. Guida all'ottimizzazione tra motori di ricerca, generativi (GEO) e di risposta (AEO)",
+      "slug": "seo-e-ai-guida-ottimizzazione-geo-aeo-apogeo",
+      "author": "Elia Zanon",
+      "publisher": "Apogeo",
+      "imageUrl": "https://m.media-amazon.com/images/I/41Bm4KNbFqL._SY445_SX342_ML2_.jpg",
+      "originalUrl": "https://www.amazon.it/dp/885033964X/",
+      "affiliateUrl": "https://www.amazon.it/dp/885033964X/?tag=280177-21",
+      "description": "La ricerca online sta cambiando pelle: oggi la visibilità non si gioca soltanto nelle classiche SERP di Google, ma anche nei motori generativi (GEO) e nei motori di risposta basati su intelligenza artificiale (AEO). Elia Zanon accompagna il lettore dalle solide fondamenta tecniche della SEO fino alle logiche con cui i Large Language Model selezionano, valutano e citano le fonti, offrendo un manuale aggiornato e operativo per SEO specialist, content strategist e aziende che vogliono presidiare il traffico organico di nuova generazione.",
+      "categoryIds": [
+        "cat-seo",
+        "cat-ai-marketing"
+      ],
+      "publicationDate": "2026",
+      "format": "Copertina flessibile · 288 pagine",
+      "price": null,
+      "rating": null,
+      "isFeatured": true,
+      "isActive": true,
+      "isDemo": false,
+      "clickCount": 0,
+      "lastCheckedAt": "2026-11-27T10:30:00.000Z",
+      "createdAt": "2026-11-27T10:00:00.000Z",
+      "updatedAt": "2026-11-27T10:30:00.000Z"
+    },
+    {
+      "id": "book-flaccovio-linkedin-ia",
+      "asin": "8857917959",
+      "title": "Come usare LinkedIn per il tuo business. Potenzia il tuo LinkedIn con l'IA, più di 150 prompt testati",
+      "slug": "come-usare-linkedin-per-il-tuo-business-ia-flaccovio",
+      "author": "Leonardo Bellini",
+      "publisher": "Dario Flaccovio Editore",
+      "imageUrl": "https://m.media-amazon.com/images/I/41VoMEMvoyL._SY445_SX342_ML2_.jpg",
+      "originalUrl": "https://www.amazon.it/dp/8857917959/",
+      "affiliateUrl": "https://www.amazon.it/dp/8857917959/?tag=280177-21",
+      "description": "Trasformare LinkedIn da semplice curriculum online a motore costante di relazioni B2B, autorevolezza e opportunità commerciali richiede un metodo replicabile. In questa edizione ampliata da 432 pagine, Leonardo Bellini integra la sua metodologia di social selling con l’intelligenza artificiale generativa, mettendo a disposizione oltre 150 prompt già testati per ottimizzare il profilo, pianificare contenuti ad alto coinvolgimento e dialogare con i decisori aziendali risparmiando tempo prezioso.",
+      "categoryIds": [
+        "cat-personal-branding",
+        "cat-ai-marketing",
+        "cat-social-media-marketing"
+      ],
+      "publicationDate": "2026",
+      "format": "Copertina flessibile · 432 pagine",
+      "price": null,
+      "rating": null,
+      "isFeatured": true,
+      "isActive": true,
+      "isDemo": false,
+      "clickCount": 0,
+      "lastCheckedAt": "2026-11-27T10:28:00.000Z",
+      "createdAt": "2026-11-27T10:00:00.000Z",
+      "updatedAt": "2026-11-27T10:28:00.000Z"
+    },
+    {
+      "id": "book-apogeo-google-ads",
+      "asin": "8850335768",
+      "title": "Google Ads",
+      "slug": "google-ads-emanuele-tamponi-apogeo",
+      "author": "Emanuele Tamponi",
+      "publisher": "Apogeo",
+      "imageUrl": "https://m.media-amazon.com/images/I/51-ooPMt6lL._SY445_SX342_ML2_.jpg",
+      "originalUrl": "https://www.amazon.it/dp/8850335768/",
+      "affiliateUrl": "https://www.amazon.it/dp/8850335768/?tag=280177-21",
+      "description": "Gestire campagne su Google Ads senza bruciare budget significa unire padronanza tecnica della piattaforma e lucidità strategica sugli obiettivi di business. Emanuele Tamponi guida passo dopo passo nella progettazione di annunci efficaci su rete di ricerca e canali collegati, chiarendo come interpretare i cambiamenti degli algoritmi di offerta, strutturare gruppi di annunci coerenti e ottimizzare il ritorno sull’investimento: un punto di riferimento concreto per advertiser, consulenti e responsabili marketing.",
+      "categoryIds": [
+        "cat-sem-google-ads",
+        "cat-digital-marketing"
+      ],
+      "publicationDate": "2021",
+      "format": "Copertina flessibile · 240 pagine",
+      "price": null,
+      "rating": null,
+      "isFeatured": true,
+      "isActive": true,
+      "isDemo": false,
+      "clickCount": 0,
+      "lastCheckedAt": "2026-11-27T10:26:00.000Z",
+      "createdAt": "2026-11-27T10:00:00.000Z",
+      "updatedAt": "2026-11-27T10:26:00.000Z"
+    },
+    {
+      "id": "book-flaccovio-facebook-instagram-ads",
+      "asin": "8857908992",
+      "title": "La pubblicità su Facebook e Instagram. 50 consigli pratici per Ads di successo",
+      "slug": "la-pubblicita-su-facebook-e-instagram-veronica-gentili-flaccovio",
+      "author": "Veronica Gentili",
+      "publisher": "Dario Flaccovio Editore",
+      "imageUrl": "https://m.media-amazon.com/images/I/41vrd2prAGL._SY445_SX342_ML2_.jpg",
+      "originalUrl": "https://www.amazon.it/dp/8857908992/",
+      "affiliateUrl": "https://www.amazon.it/dp/8857908992/?tag=280177-21",
+      "description": "Investire in Meta Ads è alla portata di tutti, ma trasformare le inserzioni su Facebook e Instagram in contatti qualificati e vendite sostenibili è ciò che separa una spesa a vuoto da una campagna redditizia. Veronica Gentili raccoglie 50 consigli operativi nati dall’esperienza sul campo su targeting, creatività, funnel, gestione del budget e lettura delle metriche chiave, offrendo una guida chiara e subito applicabile per social media manager, inserzionisti e imprenditori.",
+      "categoryIds": [
+        "cat-meta-ads",
+        "cat-social-media-marketing"
+      ],
+      "publicationDate": "2021",
+      "format": "Copertina flessibile · 220 pagine",
+      "price": null,
+      "rating": null,
+      "isFeatured": true,
+      "isActive": true,
+      "isDemo": false,
+      "clickCount": 0,
+      "lastCheckedAt": "2026-11-27T10:24:00.000Z",
+      "createdAt": "2026-11-27T10:00:00.000Z",
+      "updatedAt": "2026-11-27T10:24:00.000Z"
+    },
+    {
+      "id": "book-apogeo-google-seo",
+      "asin": "8850334168",
+      "title": "Google SEO. Strategie e tecniche mobile e desktop per siti ed e-commerce",
+      "slug": "google-seo-strategie-tecniche-marco-ziero-apogeo",
+      "author": "Marco Ziero",
+      "publisher": "Apogeo",
+      "imageUrl": "https://m.media-amazon.com/images/I/51tWGnzosxL._SY445_SX342_ML2_.jpg",
+      "originalUrl": "https://www.amazon.it/dp/8850334168/",
+      "affiliateUrl": "https://www.amazon.it/dp/8850334168/?tag=280177-21",
+      "description": "Conquistare traffico organico realmente interessato su Google non dipende da trucchi passeggeri, ma dalla capacità di organizzare contenuti, architettura informativa e prestazioni tecniche attorno ai bisogni reali delle persone. Marco Ziero costruisce un percorso completo valido sia per siti editoriali sia per e-commerce, approfondendo ricerca delle parole chiave, ottimizzazione mobile e desktop, struttura interna e misurazione dei risultati per rendere la SEO un asset stabile nel tempo.",
+      "categoryIds": [
+        "cat-seo",
+        "cat-ecommerce"
+      ],
+      "publicationDate": "2017",
+      "format": "Copertina flessibile · 260 pagine",
+      "price": null,
+      "rating": null,
+      "isFeatured": false,
+      "isActive": true,
+      "isDemo": false,
+      "clickCount": 0,
+      "lastCheckedAt": "2026-11-27T10:22:00.000Z",
+      "createdAt": "2026-11-27T10:00:00.000Z",
+      "updatedAt": "2026-11-27T10:22:00.000Z"
+    },
+    {
+      "id": "book-flaccovio-copywriting-arte-tecnica",
+      "asin": "8857912027",
+      "title": "Copywriting tra arte e tecnica. Metodi e sistemi per un approccio globale al sistema espressivo più responsabile",
+      "slug": "copywriting-tra-arte-e-tecnica-anna-zuccaro-flaccovio",
+      "author": "Anna Zuccaro",
+      "publisher": "Dario Flaccovio Editore",
+      "imageUrl": "https://m.media-amazon.com/images/I/41uY512rBOL._SY445_SX342_ML2_.jpg",
+      "originalUrl": "https://www.amazon.it/dp/8857912027/",
+      "affiliateUrl": "https://www.amazon.it/dp/8857912027/?tag=280177-21",
+      "description": "Scrivere testi che convincano davvero senza scadere in formule ripetitive richiede sensibilità espressiva e disciplina metodologica. Questo volume corale curato da Anna Zuccaro riunisce professionisti della scrittura di ambiti diversi per mostrare come progettare messaggi responsabili, chiari e memorabili: un testo prezioso per copywriter, content creator e comunicatori che desiderano ampliare il proprio repertorio stilistico e strategico oltre i cliché del web.",
+      "categoryIds": [
+        "cat-copywriting",
+        "cat-content-marketing"
+      ],
+      "publicationDate": "2020",
+      "format": "Copertina flessibile · 336 pagine",
+      "price": null,
+      "rating": null,
+      "isFeatured": false,
+      "isActive": true,
+      "isDemo": false,
+      "clickCount": 0,
+      "lastCheckedAt": "2026-11-27T10:20:00.000Z",
+      "createdAt": "2026-11-27T10:00:00.000Z",
+      "updatedAt": "2026-11-27T10:20:00.000Z"
+    },
+    {
+      "id": "book-apogeo-amazon-seo",
+      "asin": "885033477X",
+      "title": "Amazon SEO. Strategie per emergere e vendere nel più grande negozio del mondo",
+      "slug": "amazon-seo-strategie-emergere-vendere-apogeo",
+      "author": "Margherita Cavallin, Marco Ziero",
+      "publisher": "Apogeo",
+      "imageUrl": "https://m.media-amazon.com/images/I/51V59+LudVL._SY445_SX342_ML2_.jpg",
+      "originalUrl": "https://www.amazon.it/dp/885033477X/",
+      "affiliateUrl": "https://www.amazon.it/dp/885033477X/?tag=280177-21",
+      "description": "Quando un utente cerca un prodotto pronto all’acquisto, molto spesso parte direttamente dalla barra di ricerca di Amazon. Margherita Cavallin e Marco Ziero spiegano con taglio pratico come funziona il motore di ricerca interno del marketplace, come ottimizzare titoli, schede prodotto, parole chiave e immagini e quali leve influenzano visibilità e conversione: una lettura mirata per seller, brand ed e-commerce manager che vogliono differenziarsi in un catalogo affollato.",
+      "categoryIds": [
+        "cat-ecommerce",
+        "cat-seo"
+      ],
+      "publicationDate": "2019",
+      "format": "Copertina flessibile · 140 pagine",
+      "price": null,
+      "rating": null,
+      "isFeatured": false,
+      "isActive": true,
+      "isDemo": false,
+      "clickCount": 0,
+      "lastCheckedAt": "2026-11-27T10:18:00.000Z",
+      "createdAt": "2026-11-27T10:00:00.000Z",
+      "updatedAt": "2026-11-27T10:18:00.000Z"
+    },
+    {
+      "id": "book-flaccovio-fai-di-te-stesso-un-brand",
+      "asin": "8857912779",
+      "title": "Fai di te stesso un brand. Essere autorevole e ispirare fiducia",
+      "slug": "fai-di-te-stesso-un-brand-riccardo-scandellari-flaccovio",
+      "author": "Riccardo Scandellari",
+      "publisher": "Dario Flaccovio Editore",
+      "imageUrl": "https://m.media-amazon.com/images/I/41t1FZOmMFL._SY445_SX342_ML2_.jpg",
+      "originalUrl": "https://www.amazon.it/dp/8857912779/",
+      "affiliateUrl": "https://www.amazon.it/dp/8857912779/?tag=280177-21",
+      "description": "In un mercato digitale saturo di offerte simili, la differenza la fa chi riesce a occupare uno spazio riconoscibile e credibile nella mente del pubblico. Riccardo Scandellari — con prefazione di Paolo Borzacchiello — spiega come costruire un personal brand solido e autentico, lavorando su posizionamento, narrazione, coerenza online e relazione di fiducia: un manuale essenziale per consulenti, liberi professionisti, manager e imprenditori.",
+      "categoryIds": [
+        "cat-personal-branding",
+        "cat-content-marketing"
+      ],
+      "publicationDate": "2021",
+      "format": "Copertina flessibile · 216 pagine",
+      "price": null,
+      "rating": null,
+      "isFeatured": false,
+      "isActive": true,
+      "isDemo": false,
+      "clickCount": 0,
+      "lastCheckedAt": "2026-11-27T10:16:00.000Z",
+      "createdAt": "2026-11-27T10:00:00.000Z",
+      "updatedAt": "2026-11-27T10:16:00.000Z"
+    },
+    {
+      "id": "book-apogeo-arte-marketing-digitale",
+      "asin": "885033396X",
+      "title": "L'arte del marketing digitale. Guida per creare strategie e campagne di successo",
+      "slug": "arte-del-marketing-digitale-digital-marketing-institute-apogeo",
+      "author": "Ian Dodson (Digital Marketing Institute)",
+      "publisher": "Apogeo",
+      "imageUrl": "https://m.media-amazon.com/images/I/51q+U9c1OfL._SY445_SX342_ML2_.jpg",
+      "originalUrl": "https://www.amazon.it/dp/885033396X/",
+      "affiliateUrl": "https://www.amazon.it/dp/885033396X/?tag=280177-21",
+      "description": "Nato dall’esperienza formativa del Digital Marketing Institute, questo manuale di ampio respiro offre una visione d’insieme ordinata su tutti i principali canali dell’ecosistema digitale: ricerca organica, advertising, email, social media, mobile e analisi dei dati. Il suo punto di forza è il metodo centrato sul cliente, che aiuta studenti, marketing manager e imprenditori a collegare ogni tattica a un piano strategico coerente e misurabile.",
+      "categoryIds": [
+        "cat-digital-marketing",
+        "cat-analytics"
+      ],
+      "publicationDate": "2016",
+      "format": "Copertina flessibile · 384 pagine",
+      "price": null,
+      "rating": null,
+      "isFeatured": false,
+      "isActive": true,
+      "isDemo": false,
+      "clickCount": 0,
+      "lastCheckedAt": "2026-11-27T10:14:00.000Z",
+      "createdAt": "2026-11-27T10:00:00.000Z",
+      "updatedAt": "2026-11-27T10:14:00.000Z"
+    },
+    {
+      "id": "book-flaccovio-seo-attivita-locali",
+      "asin": "8857909204",
+      "title": "SEO per attività locali. Strategie di marketing per farti trovare e competere sul territorio",
+      "slug": "seo-per-attivita-locali-daniele-solinas-flaccovio",
+      "author": "Daniele Solinas",
+      "publisher": "Dario Flaccovio Editore",
+      "imageUrl": "https://m.media-amazon.com/images/I/41UbPK7-c2L._SY445_SX342_ML2_.jpg",
+      "originalUrl": "https://www.amazon.it/dp/8857909204/",
+      "affiliateUrl": "https://www.amazon.it/dp/8857909204/?tag=280177-21",
+      "description": "Per negozi, studi professionali, ristoranti, strutture ricettive e PMI, farsi trovare da chi cerca un servizio nelle vicinanze è una leva commerciale decisiva. Daniele Solinas approfondisce in modo concreto la Local SEO: ottimizzazione della presenza geolocalizzata su Google, gestione strategica di schede locali, citazioni, recensioni e contenuti orientati al territorio per trasformare le ricerche locali in telefonate, visite in sede e nuovi clienti.",
+      "categoryIds": [
+        "cat-seo",
+        "cat-digital-marketing"
+      ],
+      "publicationDate": "2019",
+      "format": "Copertina flessibile · 272 pagine",
+      "price": null,
+      "rating": null,
+      "isFeatured": false,
+      "isActive": true,
+      "isDemo": false,
+      "clickCount": 0,
+      "lastCheckedAt": "2026-11-27T10:12:00.000Z",
+      "createdAt": "2026-11-27T10:00:00.000Z",
+      "updatedAt": "2026-11-27T10:12:00.000Z"
+    },
+    {
+      "id": "book-apogeo-social-media-analytics",
+      "asin": "8850333951",
+      "title": "Social media analytics. Capire e misurare le conversazioni in rete",
+      "slug": "social-media-analytics-eleonora-cipolletta-apogeo",
+      "author": "Eleonora Cipolletta",
+      "publisher": "Apogeo",
+      "imageUrl": "https://m.media-amazon.com/images/I/51CQ2FZXBjL._SY445_SX342_ML2_.jpg",
+      "originalUrl": "https://www.amazon.it/dp/8850333951/",
+      "affiliateUrl": "https://www.amazon.it/dp/8850333951/?tag=280177-21",
+      "description": "Pubblicare contenuti e lanciare campagne sui social senza misurare davvero ciò che accade significa decidere al buio. Eleonora Cipolletta guida passo dopo passo nella pianificazione di un sistema di monitoraggio e analisi delle conversazioni online: definizione di obiettivi e KPI, lettura delle metriche cross-platform, ascolto della rete e valutazione della reputazione digitale, così da ottimizzare con dati solidi ogni investimento in comunicazione.",
+      "categoryIds": [
+        "cat-analytics",
+        "cat-social-media-marketing"
+      ],
+      "publicationDate": "2017",
+      "format": "Copertina flessibile · 199 pagine",
+      "price": null,
+      "rating": null,
+      "isFeatured": false,
+      "isActive": true,
+      "isDemo": false,
+      "clickCount": 0,
+      "lastCheckedAt": "2026-11-27T10:10:00.000Z",
+      "createdAt": "2026-11-27T10:00:00.000Z",
+      "updatedAt": "2026-11-27T10:10:00.000Z"
+    },
+    {
+      "id": "book-flaccovio-marketing-automation-ecommerce",
+      "asin": "885790802X",
+      "title": "Marketing automation per e-commerce. Personalizza il tuo negozio per ogni utente e metti il turbo alle vendite",
+      "slug": "marketing-automation-per-ecommerce-francesco-chiappini-flaccovio",
+      "author": "Francesco Chiappini",
+      "publisher": "Dario Flaccovio Editore",
+      "imageUrl": "https://m.media-amazon.com/images/I/41EXul0X+IL._SY445_SX342_ML2_.jpg",
+      "originalUrl": "https://www.amazon.it/dp/885790802X/",
+      "affiliateUrl": "https://www.amazon.it/dp/885790802X/?tag=280177-21",
+      "description": "Acquisire traffico per un negozio online costa sempre di più: la vera redditività nasce dalla capacità di personalizzare l’esperienza di ciascun visitatore e coltivare i clienti nel tempo. Francesco Chiappini illustra come integrare la marketing automation nei processi di un e-commerce — dal recupero dei carrelli abbandonati alla segmentazione comportamentale e ai flussi di riacquisto — trasformando i dati di navigazione in sistemi ordinati di conversione e fidelizzazione.",
+      "categoryIds": [
+        "cat-marketing-automation",
+        "cat-ecommerce"
+      ],
+      "publicationDate": "2018",
+      "format": "Copertina flessibile · 223 pagine",
+      "price": null,
+      "rating": null,
+      "isFeatured": false,
+      "isActive": true,
+      "isDemo": false,
+      "clickCount": 0,
+      "lastCheckedAt": "2026-11-27T10:08:00.000Z",
+      "createdAt": "2026-11-27T10:00:00.000Z",
+      "updatedAt": "2026-11-27T10:08:00.000Z"
+    },
+    {
+      "id": "book-apogeo-content-marketing",
+      "asin": "8850333331",
+      "title": "Content marketing",
+      "slug": "content-marketing-ballardini-dardi-apogeo",
+      "author": "Michela Ballardini, Federica Dardi",
+      "publisher": "Apogeo",
+      "imageUrl": "https://m.media-amazon.com/images/I/51jjCRsPcLL._SY445_SX342_ML2_.jpg",
+      "originalUrl": "https://www.amazon.it/dp/8850333331/",
+      "affiliateUrl": "https://www.amazon.it/dp/8850333331/?tag=280177-21",
+      "description": "In uno scenario in cui il pubblico filtra e ignora la pubblicità invasiva, i contenuti utili e rilevanti diventano la moneta più efficace per guadagnare attenzione e fiducia. Michela Ballardini e Federica Dardi propongono una guida pratica e accessibile su come costruire una strategia di content marketing dall’inizio alla fine: definizione del pubblico, obiettivi e KPI, pianificazione del calendario editoriale e uso integrato di testi, immagini e video sui diversi canali digitali.",
+      "categoryIds": [
+        "cat-content-marketing",
+        "cat-digital-marketing"
+      ],
+      "publicationDate": "2015",
+      "format": "Copertina flessibile · 208 pagine",
+      "price": null,
+      "rating": null,
+      "isFeatured": false,
+      "isActive": true,
+      "isDemo": false,
+      "clickCount": 0,
+      "lastCheckedAt": "2026-11-27T10:06:00.000Z",
+      "createdAt": "2026-11-27T10:00:00.000Z",
+      "updatedAt": "2026-11-27T10:06:00.000Z"
+    },
+    {
+      "id": "book-flaccovio-email-marketing",
+      "asin": "8857905535",
+      "title": "Email Marketing - Acquisisci clienti e aumenta le tue vendite: quello che ogni imprenditore dovrebbe sapere sull'acquisizione clienti",
+      "slug": "email-marketing-acquisisci-clienti-guglielmo-arrigoni-flaccovio",
+      "author": "Guglielmo Arrigoni",
+      "publisher": "Dario Flaccovio Editore",
+      "imageUrl": "https://m.media-amazon.com/images/I/517y1Gc7VVL._SY445_SX342_ML2_.jpg",
+      "originalUrl": "https://www.amazon.it/dp/8857905535/",
+      "affiliateUrl": "https://www.amazon.it/dp/8857905535/?tag=280177-21",
+      "description": "Lontana dall’essere superata, l’email resta il collante più diretto e controllabile tra tutti i canali di digital marketing perché ti consente di dialogare con una lista proprietaria senza dipendere dagli algoritmi social. Guglielmo Arrigoni spiega con linguaggio pragmatico pensato per imprenditori e professionisti come raccogliere contatti profilati, progettare sequenze di acquisizione e trasformare la newsletter in uno strumento continuativo di relazione e vendita.",
+      "categoryIds": [
+        "cat-email-marketing",
+        "cat-marketing-automation"
+      ],
+      "publicationDate": "2016",
+      "format": "Copertina flessibile · 224 pagine",
+      "price": null,
+      "rating": null,
+      "isFeatured": false,
+      "isActive": true,
+      "isDemo": false,
+      "clickCount": 0,
+      "lastCheckedAt": "2026-11-27T10:04:00.000Z",
+      "createdAt": "2026-11-27T10:00:00.000Z",
+      "updatedAt": "2026-11-27T10:04:00.000Z"
+    }
+  ],
+  "importLogs": [
+    {
+      "id": "log-weekly-7a7fac78",
+      "source": "corsi-it",
+      "mode": "weekly-sync",
+      "startedAt": "2026-11-27T12:05:53.717Z",
+      "completedAt": "2026-11-27T12:06:03.172Z",
+      "importedItems": 4,
+      "updatedItems": 0,
+      "skippedItems": 1561,
+      "failedItems": 2,
+      "errors": []
+    },
+    {
+      "id": "log-import-corsi-it-01",
+      "source": "corsi-it",
+      "mode": "single-url",
+      "startedAt": "2026-11-27T09:00:00.000Z",
+      "completedAt": "2026-11-27T09:01:30.000Z",
+      "importedItems": 16,
+      "updatedItems": 0,
+      "skippedItems": 0,
+      "failedItems": 0,
+      "errors": []
+    },
+    {
+      "id": "log-import-lezione-online-01",
+      "source": "lezione-online",
+      "mode": "single-url",
+      "startedAt": "2026-11-27T09:02:00.000Z",
+      "completedAt": "2026-11-27T09:03:15.000Z",
+      "importedItems": 10,
+      "updatedItems": 0,
+      "skippedItems": 0,
+      "failedItems": 0,
+      "errors": []
+    },
+    {
+      "id": "log-import-amazon-it-01",
+      "source": "manual-json",
+      "mode": "single-url",
+      "startedAt": "2026-11-27T10:00:00.000Z",
+      "completedAt": "2026-11-27T10:04:00.000Z",
+      "importedItems": 14,
+      "updatedItems": 0,
+      "skippedItems": 0,
+      "failedItems": 0,
+      "errors": []
+    }
+  ],
+  "newsletterCount": 0
+}

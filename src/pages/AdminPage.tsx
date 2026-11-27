@@ -1,7 +1,15 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CheckCircle2, ExternalLink, LogOut, RefreshCw, ShieldCheck, Trash2 } from 'lucide-react';
-import type { AnalyticsSummary, Book, Category, Course, CourseSource, ImportLog } from '../types/models';
+import { CalendarClock, CheckCircle2, ExternalLink, LogOut, Play, RefreshCw, ShieldCheck, Trash2 } from 'lucide-react';
+import type {
+  AnalyticsSummary,
+  Book,
+  Category,
+  Course,
+  CourseSource,
+  ImportLog,
+  WeeklySyncStatus,
+} from '../types/models';
 import { usePortal } from '../context/PortalContext';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { formatItalianDate } from '../utils/catalog';
@@ -65,6 +73,9 @@ export function AdminPage() {
   const [newBookCategory, setNewBookCategory] = useState('cat-seo');
 
   const [auditResult, setAuditResult] = useState<{ checked: number; issues: string[] } | null>(null);
+  const [scheduler, setScheduler] = useState<WeeklySyncStatus | null>(null);
+  const [syncRunning, setSyncRunning] = useState(false);
+  const [savingSchedule, setSavingSchedule] = useState(false);
 
   const checkStatus = useCallback(async () => {
     try {
@@ -101,6 +112,7 @@ export function AdminPage() {
       setCategories(data.categories ?? []);
       setImportLogs(data.importLogs ?? []);
       setAnalytics(data.analytics ?? null);
+      setScheduler(data.scheduler ?? null);
     } catch {
       setErrorMessage('Errore nel caricamento dei dati redazionali.');
     }
@@ -324,6 +336,70 @@ export function AdminPage() {
     if (res.ok) {
       setAuditResult({ checked: data.checked, issues: data.issues ?? [] });
       await loadOverview(token);
+    }
+  }
+
+  async function handleUpdateSchedule(patch: {
+    enabled?: boolean;
+    intervalDays?: number;
+    maxNewPerRun?: number;
+  }) {
+    if (!token) return;
+    setSavingSchedule(true);
+    setStatusMessage(null);
+    setErrorMessage(null);
+    try {
+      const res = await fetch('/api/admin/scheduler', {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(patch),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setErrorMessage(data.error || 'Impossibile aggiornare la pianificazione settimanale.');
+        return;
+      }
+      setScheduler(data.status);
+      setStatusMessage('Pianificazione settimanale aggiornata.');
+    } catch {
+      setErrorMessage('Errore di rete durante il salvataggio della pianificazione.');
+    } finally {
+      setSavingSchedule(false);
+    }
+  }
+
+  async function handleRunWeeklySyncNow() {
+    if (!token) return;
+    setSyncRunning(true);
+    setStatusMessage(null);
+    setErrorMessage(null);
+    try {
+      const res = await fetch('/api/admin/scheduler/run', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setErrorMessage(data.error || 'Sincronizzazione non riuscita.');
+        return;
+      }
+      setScheduler(data.status);
+      const added = data.summary?.addedCourses?.length ?? 0;
+      const excluded = data.summary?.excludedOffTopic ?? 0;
+      setStatusMessage(
+        added > 0
+          ? `Controllo completato: aggiunti ${added} nuovi corsi di digital marketing con link affiliati (${excluded} contenuti fuori tema esclusi).`
+          : `Controllo completato: nessun nuovo corso idoneo da aggiungere (${excluded} contenuti fuori tema esclusi, duplicati ignorati).`
+      );
+      await loadOverview(token);
+      await reloadCatalog();
+    } catch {
+      setErrorMessage('Errore di rete durante la sincronizzazione.');
+    } finally {
+      setSyncRunning(false);
     }
   }
 
@@ -683,6 +759,123 @@ export function AdminPage() {
       {tab === 'import' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-7 space-y-6">
+            {/* Step 0: Automatic Weekly Scheduled Discovery */}
+            {scheduler && (
+              <section
+                data-testid="weekly-sync-panel"
+                className="bg-white border border-[#E2E8F0] rounded-xl p-6 space-y-4"
+              >
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <CalendarClock className="w-5 h-5 text-[#0369A1]" aria-hidden="true" />
+                      <h2 className="font-display text-lg font-bold text-[#0F172A]">
+                        Controllo schedulato settimanale
+                      </h2>
+                    </div>
+                    <p className="text-xs text-[#64748B] mt-1 leading-relaxed">
+                      Verifica automaticamente le sitemap ufficiali di Corsi.it e Lezione Online ogni {scheduler.config.intervalDays} giorni nel rispetto di <code className="font-mono">robots.txt</code>, aggiungendo solo nuovi corsi pertinenti al digital marketing con link affiliati e descrizioni editoriali migliorate.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    disabled={savingSchedule}
+                    onClick={() => handleUpdateSchedule({ enabled: !scheduler.config.enabled })}
+                    className={`px-3 py-1.5 min-h-[36px] text-xs font-semibold rounded-lg border whitespace-nowrap ${
+                      scheduler.config.enabled
+                        ? 'text-[#16A34A] border-[#16A34A]/40 bg-[#F0FDF4]'
+                        : 'text-[#64748B] border-[#CBD5E1] bg-[#F8FAFC]'
+                    }`}
+                  >
+                    {scheduler.config.enabled ? 'Attivo (ogni settimana)' : 'In pausa'}
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                  <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">
+                    <p className="text-[#64748B]">Ultimo controllo</p>
+                    <p className="font-semibold text-[#0F172A] mt-0.5 tabular-nums">
+                      {scheduler.lastRunAt ? formatItalianDate(scheduler.lastRunAt) : 'Non ancora eseguito'}
+                    </p>
+                  </div>
+                  <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">
+                    <p className="text-[#64748B]">Prossimo controllo</p>
+                    <p className="font-semibold text-[#0F172A] mt-0.5 tabular-nums">
+                      {scheduler.nextRunAt ? formatItalianDate(scheduler.nextRunAt) : 'Schedulazione in pausa'}
+                    </p>
+                  </div>
+                  <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">
+                    <label htmlFor="weekly-max-new" className="block text-[#64748B]">
+                      Nuovi corsi max / ciclo
+                    </label>
+                    <select
+                      id="weekly-max-new"
+                      disabled={savingSchedule}
+                      value={scheduler.config.maxNewPerRun}
+                      onChange={(e) => handleUpdateSchedule({ maxNewPerRun: Number(e.target.value) })}
+                      className="mt-1 w-full px-2 py-1 text-xs font-semibold text-[#0F172A] bg-white border border-[#CBD5E1] rounded"
+                    >
+                      <option value={2}>2 nuovi corsi</option>
+                      <option value={4}>4 nuovi corsi</option>
+                      <option value={6}>6 nuovi corsi</option>
+                      <option value={10}>10 nuovi corsi</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div className="p-3.5 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] space-y-1.5">
+                  <p className="text-xs font-semibold text-[#0F172A]">
+                    Criteri tematici esclusivi (filtro anti-fuori tema attivo)
+                  </p>
+                  <p className="text-xs text-[#475569] leading-relaxed">
+                    {scheduler.allowedTopics.join(' · ')}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                  <button
+                    type="button"
+                    data-testid="run-weekly-sync-btn"
+                    disabled={syncRunning || scheduler.isRunning}
+                    onClick={handleRunWeeklySyncNow}
+                    className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[42px] text-xs font-semibold text-white bg-[#0369A1] hover:bg-[#075985] disabled:opacity-60 rounded-lg transition-colors"
+                  >
+                    <Play className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>
+                      {syncRunning || scheduler.isRunning
+                        ? 'Ricerca nuovi corsi in corso...'
+                        : 'Esegui controllo e aggiungi nuovi corsi ora'}
+                    </span>
+                  </button>
+                  <span className="text-xs text-[#64748B]">
+                    Endpoint webhook settimanale: <code className="font-mono">POST /api/cron/weekly-sync</code>
+                  </span>
+                </div>
+
+                {scheduler.lastSummary && (
+                  <div className="p-3.5 rounded-lg bg-[#F0F9FF] border border-[#0369A1]/20 text-xs space-y-2">
+                    <p className="font-semibold text-[#0F172A] tabular-nums">
+                      Esito ultimo controllo: +{scheduler.lastSummary.addedCourses.length} nuovi corsi ·{' '}
+                      {scheduler.lastSummary.skippedDuplicates} già presenti ·{' '}
+                      {scheduler.lastSummary.excludedOffTopic} esclusi fuori tema
+                    </p>
+                    {scheduler.lastSummary.addedCourses.length > 0 && (
+                      <ul className="space-y-1 text-[#0369A1]">
+                        {scheduler.lastSummary.addedCourses.map((c) => (
+                          <li key={c.id}>
+                            <Link to={`/corsi/${c.slug}`} className="underline font-medium">
+                              {c.title}
+                            </Link>{' '}
+                            <span className="text-[#64748B]">({c.source})</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                )}
+              </section>
+            )}
+
             {/* Step 1: Ethical URL Inspector */}
             <section className="bg-white border border-[#E2E8F0] rounded-xl p-6 space-y-4">
               <h2 className="font-display text-lg font-bold text-[#0F172A]">

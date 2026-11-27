@@ -1799,6 +1799,266 @@ export const SEED_BOOKS: Book[] = [
     isFeatured: false,
     updatedAt: '2026-11-27T10:04:00.000Z',
   }),
+
+  // --- Hoepli ---
+  makeImportedBook({
+    id: 'book-hoepli-digital-marketing-ecommerce',
+    asin: '8836012884',
+    title: 'Digital marketing & ecommerce. Vendere online in tutti i canali',
+    slug: 'digital-marketing-ecommerce-vendere-online-albert-antonini-mangia-hoepli',
+    author: 'Albert Antonini Mangia',
+    publisher: 'Hoepli',
+    imageUrl: 'https://m.media-amazon.com/images/I/515+w816yvL._SY445_SX342_ML2_.jpg',
+    description:
+      'Vendere online oggi significa orchestrare un ecosistema integrato in cui sito proprietario, marketplace, motori di ricerca, social e CRM lavorano all’unisono. In questo manuale Hoepli, Albert Antonini Mangia guida imprenditori e digital manager nella costruzione di una strategia omnicanale concreta: dall’acquisizione di traffico qualificato all’ottimizzazione del percorso di acquisto, fino alla misurazione dei margini e alla fidelizzazione nel tempo.',
+    categoryIds: ['cat-ecommerce', 'cat-digital-marketing'],
+    publicationDate: '2023',
+    format: 'Copertina flessibile · 272 pagine',
+    isFeatured: true,
+    updatedAt: '2026-11-27T11:30:00.000Z',
+  }),
+
+  makeImportedBook({
+    id: 'book-hoepli-professione-social-media-manager',
+    asin: '8820393174',
+    title: 'Professione social media manager. Strategie, tattiche e strumenti per i professionisti del social media marketing',
+    slug: 'professione-social-media-manager-veronica-gentili-hoepli',
+    author: 'Veronica Gentili',
+    publisher: 'Hoepli',
+    imageUrl: 'https://m.media-amazon.com/images/I/41NWF0BlbUL._SY445_SX342_ML2_.jpg',
+    description:
+      'Gestire i canali social di un brand non significa improvvisare post quotidiani, ma tradurre gli obiettivi aziendali in strategie editoriali, pubblicitarie e relazionali misurabili. Veronica Gentili raccoglie in un manuale operativo edito da Hoepli metodo, strumenti e flussi di lavoro indispensabili per chi svolge o vuole intraprendere la professione di Social Media Manager: dalla definizione del piano editoriale e dei KPI alla gestione di campagne, community e clienti.',
+    categoryIds: ['cat-social-media-management', 'cat-social-media-marketing'],
+    publicationDate: '2020',
+    format: 'Copertina flessibile · 176 pagine',
+    isFeatured: false,
+    updatedAt: '2026-11-27T11:28:00.000Z',
+  }),
+
+  makeImportedBook({
+    id: 'book-hoepli-seo-google',
+    asin: '8820388421',
+    title: 'SEO Google. La guida alla nuova SEO. Dagli intenti di ricerca al percorso di acquisto',
+    slug: 'seo-google-guida-nuova-seo-francesco-de-nobili-hoepli',
+    author: 'Francesco De Nobili',
+    publisher: 'Hoepli',
+    imageUrl: 'https://m.media-amazon.com/images/I/41RyzCXiqhL._SY445_SX342_ML2_.jpg',
+    description:
+      'Conquistare visibilità organica su Google non è più una gara meccanica alle parole chiave, ma la capacità di intercettare gli intenti reali delle persone in ogni fase del percorso d’acquisto. Francesco De Nobili accompagna il lettore attraverso i pilastri della SEO moderna — architettura dei contenuti, esperienza utente, analisi delle query e ottimizzazione orientata alla conversione — offrendo un metodo chiaro per trasformare le ricerche in clienti.',
+    categoryIds: ['cat-seo', 'cat-digital-marketing'],
+    publicationDate: '2019',
+    format: 'Copertina flessibile · 188 pagine',
+    isFeatured: false,
+    updatedAt: '2026-11-27T11:26:00.000Z',
+  }),
+
+  // --- Tecniche Nuove ---
+  makeImportedBook({
+    id: 'book-tecniche-nuove-google-analytics',
+    asin: '8848146392',
+    title: 'Lavorare con Google Analytics. Come i dati guidano e migliorano il business',
+    slug: 'lavorare-con-google-analytics-mark-edmondson-tecniche-nuove',
+    author: 'Mark Edmondson',
+    publisher: 'Tecniche Nuove',
+    imageUrl: 'https://m.media-amazon.com/images/I/416TPjk7KwL._SY445_SX342_ML2_.jpg',
+    description:
+      'Raccogliere milioni di eventi senza saperli interpretare porta solo confusione: la vera differenza nasce quando i numeri orientano scelte di marketing e di prodotto ad alto impatto. Mark Edmondson mostra come impostare correttamente Google Analytics, strutturare modelli di misurazione affidabili e collegare i dati di comportamento degli utenti a decisioni operative che migliorano conversioni, budget pubblicitario e crescita del business.',
+    categoryIds: ['cat-analytics', 'cat-digital-marketing'],
+    publicationDate: '2023',
+    format: 'Copertina flessibile · 336 pagine',
+    isFeatured: true,
+    updatedAt: '2026-11-27T11:24:00.000Z',
+  }),
+
+  makeImportedBook({
+    id: 'book-tecniche-nuove-presenza-digitale',
+    asin: '8848145183',
+    title: 'Presenza digitale. Social media manager di te stesso',
+    slug: 'presenza-digitale-social-media-manager-di-te-stesso-lino-garbellini-tecniche-nuove',
+    author: 'Lino Garbellini',
+    publisher: 'Tecniche Nuove',
+    imageUrl: 'https://m.media-amazon.com/images/I/5153p7D6DwL._SX342_SY445_ML2_.jpg',
+    description:
+      'Prima ancora di incontrarti, clienti, recruiter e partner si formano un’opinione su di te osservando i tuoi profili online. Lino Garbellini offre una guida concreta e scorrevole per prendere in mano la propria identità digitale con la disciplina di un professionista: come scegliere i canali più coerenti, definire un posizionamento riconoscibile, raccontare le proprie competenze e trasformare la presenza sui social in opportunità lavorative reali.',
+    categoryIds: ['cat-personal-branding', 'cat-social-media-marketing'],
+    publicationDate: '2023',
+    format: 'Copertina flessibile · 176 pagine',
+    isFeatured: false,
+    updatedAt: '2026-11-27T11:22:00.000Z',
+  }),
+
+  makeImportedBook({
+    id: 'book-tecniche-nuove-inbound-marketing',
+    asin: '8848130887',
+    title: 'Inbound marketing. Attirare e soddisfare i clienti online',
+    slug: 'inbound-marketing-attirare-soddisfare-clienti-halligan-shah-tecniche-nuove',
+    author: 'Brian Halligan, Dharmesh Shah',
+    publisher: 'Tecniche Nuove',
+    imageUrl: 'https://m.media-amazon.com/images/I/41y7dXggA3L._SY445_SX342_ML2_.jpg',
+    description:
+      'Scritto dai co-fondatori di HubSpot, è il testo cardine che ha codificato il passaggio dalla pubblicità interruttiva al marketing capace di farsi trovare nel momento del bisogno. Brian Halligan e Dharmesh Shah illustrano l’intero impianto dell’inbound marketing: contenuti ad alto valore, SEO, lead generation, nurturing e analisi dei risultati per attrarre potenziali clienti interessati, conquistarne la fiducia e trasformarli in promotori del brand.',
+    categoryIds: ['cat-content-marketing', 'cat-digital-marketing'],
+    publicationDate: '2015',
+    format: 'Copertina flessibile · 220 pagine',
+    isFeatured: false,
+    updatedAt: '2026-11-27T11:20:00.000Z',
+  }),
+
+  // --- Maggioli Editore ---
+  makeImportedBook({
+    id: 'book-maggioli-ecommerce-digital-marketing',
+    asin: '8891663166',
+    title: 'E-commerce e digital marketing. Strategie SEO, Google Ads, Web Analytics per vendere online',
+    slug: 'ecommerce-digital-marketing-seo-google-ads-web-analytics-francesco-antonacci-maggioli',
+    author: 'Francesco Antonacci',
+    publisher: 'Maggioli Editore',
+    imageUrl: 'https://m.media-amazon.com/images/I/41GqBPW1NqL._SY445_SX342_ML2_.jpg',
+    description:
+      'Aprire un negozio online è solo il primo passo: generare vendite profittevoli richiede un’integrazione rigorosa tra SEO, campagne a pagamento e lettura quotidiana dei dati. Francesco Antonacci riunisce in questo manuale Maggioli gli strumenti pratici per far crescere un e-commerce in modo sostenibile, combinando ottimizzazione organica per i motori di ricerca, strutturazione di Google Ads e Web Analytics orientata alle decisioni commerciali.',
+    categoryIds: ['cat-ecommerce', 'cat-digital-marketing', 'cat-analytics'],
+    publicationDate: '2023',
+    format: 'Copertina flessibile · 350 pagine',
+    isFeatured: true,
+    updatedAt: '2026-11-27T11:18:00.000Z',
+  }),
+
+  makeImportedBook({
+    id: 'book-maggioli-local-strategy',
+    asin: '8891658952',
+    title: "Local Strategy. Come usare al meglio Google Business Profile™ e Google Maps™ per acquisire i clienti dietro l'angolo",
+    slug: 'local-strategy-google-business-profile-google-maps-luca-bove-maggioli',
+    author: 'Luca Bove',
+    publisher: 'Maggioli Editore',
+    imageUrl: 'https://m.media-amazon.com/images/I/415ag2jyvzL._SY445_SX342_ML2_.jpg',
+    description:
+      'Per negozi, studi professionali, ristoranti e catene sul territorio, apparire in cima alle ricerche locali su Google significa intercettare clienti pronti ad acquistare subito. Luca Bove, punto di riferimento italiano nella Local SEO, svela come ottimizzare al massimo Google Business Profile e Google Maps: gestione delle schede, recensioni, segnali di rilevanza locale e strategie pratiche per trasformare le ricerche di prossimità in telefonate, visite e vendite.',
+    categoryIds: ['cat-seo', 'cat-digital-marketing'],
+    publicationDate: '2022',
+    format: 'Copertina flessibile · 224 pagine',
+    isFeatured: false,
+    updatedAt: '2026-11-27T11:16:00.000Z',
+  }),
+
+  makeImportedBook({
+    id: 'book-maggioli-google-ads-ecommerce',
+    asin: '8891651958',
+    title: 'Google Ads per e-commerce. Le migliori strategie per aumentare le tue vendite online',
+    slug: 'google-ads-per-ecommerce-angelo-laudati-maggioli',
+    author: 'Angelo Laudati',
+    publisher: 'Maggioli Editore',
+    imageUrl: 'https://m.media-amazon.com/images/I/41wz11YA8YL._SY445_SX342_ML2_.jpg',
+    description:
+      'Investire budget pubblicitario su Google senza un impianto pensato specificamente per cataloghi e margini e-commerce porta rapidamente a bruciare risorse. Angelo Laudati propone una guida verticale dedicata a chi vende prodotti online: dalla progettazione delle campagne Search e Shopping alla cura del feed prodotto, dal controllo del ROAS fino all’ottimizzazione continua delle offerte per scalare il fatturato in modo controllato.',
+    categoryIds: ['cat-sem-google-ads', 'cat-ecommerce'],
+    publicationDate: '2021',
+    format: 'Copertina flessibile · 208 pagine',
+    isFeatured: false,
+    updatedAt: '2026-11-27T11:14:00.000Z',
+  }),
+
+  // --- Edizioni LSWR ---
+  makeImportedBook({
+    id: 'book-lswr-business-design-marketing',
+    asin: '8868954257',
+    title: 'Manuale di Business Design Marketing. Il metodo basato sulle persone per creare strategie di marketing condivise ed efficaci',
+    slug: 'manuale-business-design-marketing-palama-tavelli-lswr',
+    author: 'Chiara Palamà, Elena Tavelli',
+    publisher: 'Edizioni LSWR',
+    imageUrl: 'https://m.media-amazon.com/images/I/51SEWuQXXmL._SX342_SY445_ML2_.jpg',
+    description:
+      'Molte strategie digitali falliscono non per mancanza di canali, ma perché nascono scollegate dai bisogni reali delle persone e dai processi interni dell’azienda. Chiara Palamà ed Elena Tavelli applicano l’approccio del Business Design al marketing, offrendo strumenti visuali, framework collaborativi e metodi di ascolto per progettare proposte di valore centrate sul cliente, allineare i team e costruire piani di marketing realmente sostenibili.',
+    categoryIds: ['cat-digital-marketing', 'cat-content-marketing'],
+    publicationDate: '2022',
+    format: 'Copertina flessibile · 352 pagine',
+    isFeatured: false,
+    updatedAt: '2026-11-27T11:12:00.000Z',
+  }),
+
+  makeImportedBook({
+    id: 'book-lswr-web-content-converte',
+    asin: '8868954508',
+    title: 'Web content che converte: Guida Pratica Per Creare Contenuti Che Incrementano Il Tuo Business',
+    slug: 'web-content-che-converte-valentina-turchetti-lswr',
+    author: 'Valentina Turchetti',
+    publisher: 'Edizioni LSWR',
+    imageUrl: 'https://m.media-amazon.com/images/I/61Q6GDco3rL._SY445_SX342_ML2_.jpg',
+    description:
+      'Pubblicare articoli e pagine web che nessuno legge — o che non spingono il visitatore ad agire — significa sprecare il potenziale più forte del marketing digitale. Valentina Turchetti accompagna copywriter, consulenti e imprenditori passo dopo passo nella scrittura di testi pensati per il web: analisi del target, struttura persuasiva delle pagine, chiarezza espositiva e tecniche editoriali orientate a trasformare i lettori in contatti e clienti.',
+    categoryIds: ['cat-content-marketing', 'cat-copywriting'],
+    publicationDate: '2017',
+    format: 'Copertina flessibile · 320 pagine',
+    isFeatured: false,
+    updatedAt: '2026-11-27T11:10:00.000Z',
+  }),
+
+  makeImportedBook({
+    id: 'book-lswr-seo-sem-guida-avanzata',
+    asin: '8868953447',
+    title: 'SEO e SEM: Guida Avanzata Al Web Marketing',
+    slug: 'seo-e-sem-guida-avanzata-web-marketing-marco-maltraversi-lswr',
+    author: 'Marco Maltraversi',
+    publisher: 'Edizioni LSWR',
+    imageUrl: 'https://m.media-amazon.com/images/I/51NKSrJksuL._SY445_SX342_ML2_.jpg',
+    description:
+      'Un volume enciclopedico di quasi settecento pagine pensato per chi non si accontenta di nozioni superficiali e vuole padroneggiare l’intero ecosistema del search marketing. Marco Maltraversi approfondisce tanto la SEO tecnica, on-page e off-page quanto le logiche delle campagne SEM a pagamento, integrando analisi competitiva, ottimizzazione delle conversioni e casi reali in un manuale di consultazione solido per professionisti e agenzie.',
+    categoryIds: ['cat-seo', 'cat-sem-google-ads'],
+    publicationDate: '2016',
+    format: 'Copertina flessibile · 688 pagine',
+    isFeatured: false,
+    updatedAt: '2026-11-27T11:08:00.000Z',
+  }),
+
+  // --- Il Mulino ---
+  makeImportedBook({
+    id: 'book-mulino-la-persuasione',
+    asin: '8815393609',
+    title: 'La persuasione. Nuova ediz.',
+    slug: 'la-persuasione-nuova-edizione-nicoletta-cavazza-il-mulino',
+    author: 'Nicoletta Cavazza',
+    publisher: 'Il Mulino',
+    imageUrl: 'https://m.media-amazon.com/images/I/31WpaNs-i-L._SY445_SX342_ML2_.jpg',
+    description:
+      'Dietro ogni campagna pubblicitaria, landing page o strategia di copywriting efficace agiscono meccanismi psicologici precisi che regolano attenzione, fiducia e cambio di atteggiamento. Nella nuova edizione edita da Il Mulino, Nicoletta Cavazza offre una sintesi rigorosa e accessibile delle teorie scientifiche sulla persuasione — inclusi i contesti mediatici e digitali contemporanei — indispensabile per costruire messaggi convincenti su basi solide anziché su formule improvvisate.',
+    categoryIds: ['cat-copywriting', 'cat-digital-marketing'],
+    publicationDate: '2026',
+    format: 'Copertina flessibile · 208 pagine',
+    isFeatured: false,
+    updatedAt: '2026-11-27T11:06:00.000Z',
+  }),
+
+  makeImportedBook({
+    id: 'book-mulino-sociologia-comunicazione-digitale',
+    asin: '8815287914',
+    title: "Sociologia della comunicazione nell'era digitale",
+    slug: 'sociologia-della-comunicazione-era-digitale-luciano-paccagnella-il-mulino',
+    author: 'Luciano Paccagnella',
+    publisher: 'Il Mulino',
+    imageUrl: 'https://m.media-amazon.com/images/I/51gcp93nRFL._SY445_SX342_ML2_.jpg',
+    description:
+      'Per progettare strategie di social media e comunicazione digitale davvero lucide serve comprendere a fondo come i media connessi trasformano relazioni, identità, comunità e opinione pubblica. Luciano Paccagnella firma un riferimento universitario chiaro e leggibile che collega la teoria della comunicazione alle dinamiche concrete delle piattaforme digitali, degli algoritmi e della cultura partecipativa: la cornice culturale ideale per affiancare i manuali tecnici.',
+    categoryIds: ['cat-social-media-marketing', 'cat-digital-marketing'],
+    publicationDate: '2020',
+    format: 'Copertina flessibile · 256 pagine',
+    isFeatured: false,
+    updatedAt: '2026-11-27T11:04:00.000Z',
+  }),
+
+  makeImportedBook({
+    id: 'book-mulino-la-pubblicita',
+    asin: '8815118624',
+    title: 'La pubblicità',
+    slug: 'la-pubblicita-annamaria-testa-il-mulino',
+    author: 'Annamaria Testa',
+    publisher: 'Il Mulino',
+    imageUrl: 'https://m.media-amazon.com/images/I/4199RGpd83L._SY445_SX342_ML2_.jpg',
+    description:
+      'Prima di impostare inserzioni su Meta Ads o campagne video, occorre capire come nasce un’idea pubblicitaria capace di farsi ricordare. Annamaria Testa, tra le voci più autorevoli della comunicazione creativa in Italia, condensa in un testo lucido e incisivo i principi del linguaggio pubblicitario: come funzionano brief, posizionamento, codici visivi e verbali, e perché la qualità creativa resta la leva decisiva per emergere nel rumore mediatico.',
+    categoryIds: ['cat-copywriting', 'cat-meta-ads'],
+    publicationDate: '2007',
+    format: 'Copertina flessibile · 148 pagine',
+    isFeatured: false,
+    updatedAt: '2026-11-27T11:02:00.000Z',
+  }),
 ];
 
 export const SEED_IMPORT_LOGS: ImportLog[] = [
@@ -1831,8 +2091,8 @@ export const SEED_IMPORT_LOGS: ImportLog[] = [
     source: 'manual-json',
     mode: 'single-url',
     startedAt: '2026-11-27T10:00:00.000Z',
-    completedAt: '2026-11-27T10:04:00.000Z',
-    importedItems: 14,
+    completedAt: '2026-11-27T11:30:00.000Z',
+    importedItems: 29,
     updatedItems: 0,
     skippedItems: 0,
     failedItems: 0,

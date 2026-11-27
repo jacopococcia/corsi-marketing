@@ -94,7 +94,7 @@ export interface Book {
 export interface ImportLog {
   id: string;
   source: CourseSource | 'manual-json';
-  mode: 'single-url' | 'manual-json' | 'link-check';
+  mode: 'single-url' | 'manual-json' | 'link-check' | 'weekly-sync';
   startedAt: string;
   completedAt: string;
   importedItems: number;
@@ -102,6 +102,33 @@ export interface ImportLog {
   skippedItems: number;
   failedItems: number;
   errors: string[];
+}
+
+export interface WeeklySyncConfig {
+  enabled: boolean;
+  intervalDays: number;
+  maxNewPerRun: number;
+  sources: CourseSource[];
+}
+
+export interface WeeklySyncSummary {
+  runAt: string;
+  trigger: 'scheduled' | 'manual' | 'cron-webhook';
+  inspectedUrls: number;
+  addedCourses: { id: string; title: string; slug: string; source: CourseSource; affiliateUrl: string }[];
+  skippedDuplicates: number;
+  excludedOffTopic: number;
+  failedChecks: number;
+  notes: string[];
+}
+
+export interface WeeklySyncStatus {
+  config: WeeklySyncConfig;
+  isRunning: boolean;
+  lastRunAt: string | null;
+  nextRunAt: string | null;
+  lastSummary: WeeklySyncSummary | null;
+  allowedTopics: string[];
 }
 
 export interface EditorialArticle {

@@ -1,0 +1,54 @@
+{
+  "config": {
+    "enabled": true,
+    "intervalDays": 7,
+    "maxNewPerRun": 4,
+    "sources": [
+      "corsi-it",
+      "lezione-online"
+    ]
+  },
+  "lastRunAt": "2026-11-27T12:06:03.172Z",
+  "lastSummary": {
+    "runAt": "2026-11-27T12:06:03.172Z",
+    "trigger": "manual",
+    "inspectedUrls": 6,
+    "addedCourses": [
+      {
+        "id": "corsi-sync-6063240e",
+        "title": "Brand Positioning: come distinguerti dai concorrenti (corso pratico)",
+        "slug": "brand-positioning-come-distinguerti-dai-concorrenti-corso-pratico",
+        "source": "corsi-it",
+        "affiliateUrl": "https://www.corsi.it/corso/brand-positioning-vincere-nella-testa-dei-tuoi-consumatori?ap_id=123147"
+      },
+      {
+        "id": "corsi-sync-b45b9996",
+        "title": "Corso Fondamentale di Copywriting per vendere e convincere con la scrittura",
+        "slug": "corso-fondamentale-di-copywriting-per-vendere-e-convincere-con-la-scrittura",
+        "source": "corsi-it",
+        "affiliateUrl": "https://www.corsi.it/corso/copywriting-segreto-scrivi-testi-persuasivi-convertono?ap_id=123147"
+      },
+      {
+        "id": "lo-sync-d2b797a1",
+        "title": "Master in Social Media Marketing",
+        "slug": "master-in-social-media-marketing",
+        "source": "lezione-online",
+        "affiliateUrl": "https://www.lezione-online.it/corso/master-in-social-media-marketing/?ref=2593497"
+      },
+      {
+        "id": "lo-sync-a312c753",
+        "title": "Corso di MARKETING MIX",
+        "slug": "corso-di-marketing-mix",
+        "source": "lezione-online",
+        "affiliateUrl": "https://www.lezione-online.it/corso/corso-di-marketing-mix/?ref=2593497"
+      }
+    ],
+    "skippedDuplicates": 25,
+    "excludedOffTopic": 1536,
+    "failedChecks": 2,
+    "notes": [
+      "Corsi.it: 2 nuovi corsi aggiunti (19 candidati tematici rilevati).",
+      "Lezione Online: 2 nuovi corsi aggiunti (12 candidati tematici rilevati)."
+    ]
+  }
+}
