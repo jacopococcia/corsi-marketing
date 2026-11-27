@@ -108,4 +108,96 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   { id: 'gl-14', term: 'Schema.org (JSON-LD)', category: 'SEO', definition: 'Vocabolario standardizzato di dati strutturati che aiuta i motori di ricerca a interpretare entità come corsi, libri e breadcrumb.' },
   { id: 'gl-15', term: 'Marketing Automation', category: 'Automation', definition: 'Uso di regole e flussi automatici per inviare comunicazioni o aggiornare contatti in base a comportamenti ed eventi definiti.' },
   { id: 'gl-16', term: 'KPI (Key Performance Indicator)', category: 'Analytics', definition: 'Indicatore quantitativo scelto per verificare in modo oggettivo l’avanzamento rispetto a un obiettivo di business o comunicazione.' },
+  { id: 'gl-17', term: 'GEO (Generative Engine Optimization)', category: 'SEO', definition: 'Insieme di pratiche editoriali, entitarie e tecniche (dati strutturati, fonti verificabili, llms.txt) per rendere un sito comprensibile e citabile dai motori generativi AI.' },
+  { id: 'gl-18', term: 'AEO (Answer Engine Optimization)', category: 'SEO', definition: 'Ottimizzazione di contenuti e markup semantici (FAQPage, HowTo, risposte concise e fattuali) affinché i motori di risposta estraggano spiegazioni dirette e accurate.' },
+];
+
+export interface FaqEntry {
+  question: string;
+  answer: string;
+}
+
+export interface HowToStepEntry {
+  num: string;
+  title: string;
+  detail: string;
+}
+
+export const HOW_TO_CHOOSE_STEPS: HowToStepEntry[] = [
+  {
+    num: '01.',
+    title: 'Scegli l’argomento prioritario',
+    detail:
+      'Invece di seguire tre percorsi insieme, individua l’area più vicina al tuo progetto attuale: SEO se gestisci un sito o blog, Social Media se curi canali editoriali, Advertising se hai già budget media da ottimizzare.',
+  },
+  {
+    num: '02.',
+    title: 'Valuta il tuo livello di partenza',
+    detail:
+      'Un corso di livello Base spiega terminologia e impostazione iniziale; un percorso Intermedio o Avanzato dà per acquisiti gli strumenti principali e si concentra su struttura, ottimizzazione e casi reali.',
+  },
+  {
+    num: '03.',
+    title: 'Confronta programma e durata reale',
+    detail:
+      'Più ore non significano automaticamente qualità superiore. Confronta i moduli trattati, verifica se sono inclusi esempi applicativi e stima quante ore a settimana puoi dedicare allo studio.',
+  },
+  {
+    num: '04.',
+    title: 'Verifica il formato di fruizione',
+    detail:
+      'I video on-demand offrono massima flessibilità; le lezioni live e i percorsi misti aiutano a mantenere ritmo e confronto. Controlla sempre se le registrazioni rimangono accessibili nel tempo.',
+  },
+  {
+    num: '05.',
+    title: 'Controlla i dettagli sulla pagina ufficiale',
+    detail:
+      'Prima di completare l’iscrizione sulla piattaforma partner (Corsi.it o Lezione Online), verifica prezzo aggiornato, eventuale attestato, data di revisione del programma e condizioni di accesso.',
+  },
+];
+
+export const HOME_FAQS: FaqEntry[] = [
+  {
+    question: 'Cos’è Digital Academy Hub e come funziona?',
+    answer:
+      'Digital Academy Hub è un portale editoriale e comparativo indipendente in lingua italiana dedicato alla formazione sul digital marketing. Ti permette di cercare, filtrare e confrontare corsi online (da Corsi.it e Lezione Online) e manuali cartacei verificati su Amazon Italia in un unico catalogo organizzato in 18 categorie.',
+  },
+  {
+    question: 'Quali ambiti del digital marketing sono coperti nel catalogo?',
+    answer:
+      'Il catalogo copre 18 discipline operative: digital marketing strategico, SEO, SEM e Google Ads, Meta Ads e advertising, social media marketing e management, copywriting, content marketing, email marketing, personal branding, e-commerce, analytics e misurazione, marketing automation, creazione siti web, grafica e video, intelligenza artificiale applicata al marketing e soft skill digitali.',
+  },
+  {
+    question: 'Digital Academy Hub vende direttamente i corsi o i libri?',
+    answer:
+      'No. Il portale non effettua vendita diretta e non richiede registrazione per confrontare le schede o salvare i preferiti. I pulsanti di accesso rimandano tramite link affiliati alle pagine ufficiali di Corsi.it, Lezione Online e Amazon Italia, dove vanno sempre verificati prezzo aggiornato, programma completo e disponibilità.',
+  },
+  {
+    question: 'Quali case editrici sono incluse nella sezione Guide e manuali?',
+    answer:
+      'La sezione Guide e manuali in italiano seleziona testi di riferimento sul digital marketing pubblicati dai principali editori tecnici e universitari italiani — tra cui Apogeo, Dario Flaccovio Editore, Hoepli, Tecniche Nuove, Maggioli Editore, Edizioni LSWR e Il Mulino — con schede redazionali approfondite e link diretto ad Amazon Italia.',
+  },
+  {
+    question: 'Come verificare se un corso online rilascia un attestato di partecipazione?',
+    answer:
+      'In ogni scheda corso e nella tabella di confronto fino a 4 corsi indichiamo se l’attestato è previsto, insieme a livello, durata stimata, formato (on-demand, live o misto) e docente. Prima dell’iscrizione consigliamo sempre di confermare requisiti ed eventuale certificazione direttamente sulla piattaforma ufficiale del corso.',
+  },
+];
+
+export const HOW_TO_CHOOSE_FAQS: FaqEntry[] = [
+  {
+    question: 'Meglio iniziare da un corso generalista o da una competenza verticale?',
+    answer:
+      'Se parti da zero, un corso introduttivo di digital marketing ti aiuta a collegare posizionamento, canali e metriche. Se lavori già su un progetto concreto, conviene scegliere subito una disciplina prioritaria come SEO, Google Ads, Social Media o Copywriting per ottenere risultati applicabili rapidamente.',
+  },
+  {
+    question: 'Qual è la differenza tra corsi video on-demand e corsi live online?',
+    answer:
+      'I corsi on-demand offrono la massima flessibilità per studiare al proprio ritmo e rivedere i passaggi tecnici quando serve. I percorsi live o misti aggiungono scadenze regolari e confronto diretto con il docente: la scelta dipende dal tempo settimanale disponibile e dal bisogno di supporto in tempo reale.',
+  },
+  {
+    question: 'Come confrontare in modo oggettivo due o più corsi online?',
+    answer:
+      'Valuta almeno cinque parametri concreti: aderenza del programma ai tuoi obiettivi, livello di partenza richiesto, numero reale di ore e moduli, presenza di casi pratici e data di aggiornamento degli strumenti trattati (come GA4, Google Ads o Meta Business Manager).',
+  },
 ];

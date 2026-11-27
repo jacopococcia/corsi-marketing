@@ -3,12 +3,8 @@ import { Link, useParams } from 'react-router-dom';
 import { CheckCircle2, ExternalLink, Info, PlayCircle } from 'lucide-react';
 import { usePortal } from '../context/PortalContext';
 import { usePageMeta } from '../hooks/usePageMeta';
-import {
-  buildBreadcrumbJsonLd,
-  buildCourseJsonLd,
-  formatEuroPrice,
-  formatItalianDate,
-} from '../utils/catalog';
+import { formatEuroPrice, formatItalianDate } from '../utils/catalog';
+import { buildCourseDetailJsonLdGraph, clampMetaDescription } from '../utils/seoEngine';
 import { getSafeVideoMedia, isSafeExternalHref } from '../utils/affiliate';
 import { SafeImage } from '../components/SafeImage';
 import { CompareButton, CourseCard, FavoriteButton } from '../components/CourseCard';
@@ -76,26 +72,21 @@ export function CourseDetailPage() {
 
   const jsonLd = useMemo(() => {
     if (!course) return undefined;
-    const crumbs = [
-      { name: 'Home', url: `${origin}/` },
-      { name: 'Corsi', url: `${origin}/corsi` },
-      ...(primaryCategory
-        ? [{ name: primaryCategory.name, url: `${origin}/categorie/${primaryCategory.slug}` }]
-        : []),
-      { name: course.title, url: `${origin}${canonicalPath}` },
-    ];
-    return [
-      buildCourseJsonLd(course, `${origin}${canonicalPath}`),
-      buildBreadcrumbJsonLd(crumbs),
-    ];
-  }, [course, primaryCategory, origin, canonicalPath]);
+    return buildCourseDetailJsonLdGraph(origin, course, categories);
+  }, [course, categories, origin]);
 
   usePageMeta({
-    title: course ? course.title : 'Scheda corso',
+    title: course ? course.title : 'Scheda corso non trovata',
     description: course
-      ? course.rewrittenDescription.slice(0, 155)
+      ? clampMetaDescription(course.rewrittenDescription)
       : 'Dettagli e scheda comparativa del corso online di digital marketing.',
     canonicalPath,
+    ogType: course ? 'article' : 'website',
+    ogImage: course?.imageUrl,
+    ogImageAlt: course ? `${course.title} – corso online su ${course.sourceName}` : undefined,
+    robots: !loading && !course
+      ? 'noindex, nofollow'
+      : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
     jsonLd,
   });
 

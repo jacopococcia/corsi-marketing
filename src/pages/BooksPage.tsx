@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
 import { usePortal } from '../context/PortalContext';
 import { usePageMeta } from '../hooks/usePageMeta';
-import { buildBookJsonLd, filterBooks } from '../utils/catalog';
+import { filterBooks } from '../utils/catalog';
+import { buildBooksJsonLdGraph } from '../utils/seoEngine';
 import { SearchBar } from '../components/SearchBar';
 import { BookCard } from '../components/BookCard';
 import {
@@ -23,24 +24,12 @@ export function BooksPage() {
   );
 
   const origin = typeof window !== 'undefined' ? window.location.origin : 'https://digitalacademyhub.example';
-  const jsonLd = useMemo(
-    () => ({
-      '@context': 'https://schema.org',
-      '@type': 'ItemList',
-      name: 'Guide e manuali in italiano sul digital marketing',
-      itemListElement: filtered.map((b, idx) => ({
-        '@type': 'ListItem',
-        position: idx + 1,
-        item: buildBookJsonLd(b, `${origin}/guide-e-manuali#${b.slug}`),
-      })),
-    }),
-    [filtered, origin]
-  );
+  const jsonLd = useMemo(() => buildBooksJsonLdGraph(origin, books), [origin, books]);
 
   usePageMeta({
     title: 'Guide e manuali sul digital marketing in italiano',
     description:
-      'Selezione editoriale di libri e manuali in lingua italiana su SEO, copywriting, social media, advertising, email marketing ed e-commerce con link verso Amazon Italia.',
+      'Selezione editoriale di manuali in italiano su SEO, copywriting, social media, Google Ads, analytics ed e-commerce di Apogeo, Flaccovio, Hoepli, Tecniche Nuove, Maggioli, LSWR e Il Mulino.',
     canonicalPath: '/guide-e-manuali',
     jsonLd,
   });

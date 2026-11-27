@@ -3,16 +3,24 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { usePortal } from '../context/PortalContext';
 import { usePageMeta } from '../hooks/usePageMeta';
+import { buildCategoriesJsonLdGraph } from '../utils/seoEngine';
 import { Breadcrumbs, ErrorState, LoadingState } from '../components/PortalPrimitives';
 
 export function CategoriesPage() {
-  const { categories, mainCategories, courses, loading, error, reloadCatalog } = usePortal();
+  const { categories, mainCategories, courses, books, loading, error, reloadCatalog } = usePortal();
+
+  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://digitalacademyhub.example';
+  const jsonLd = useMemo(
+    () => buildCategoriesJsonLdGraph(origin, { categories, courses, books }),
+    [origin, categories, courses, books]
+  );
 
   usePageMeta({
     title: 'Categorie e sottocategorie del digital marketing',
     description:
       'Esplora tutte le 18 categorie principali e le sottocategorie di digital marketing: SEO, social media, advertising, email marketing, e-commerce e analytics.',
     canonicalPath: '/categorie',
+    jsonLd,
   });
 
   const countByCat = useMemo(() => {

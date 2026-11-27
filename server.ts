@@ -33,6 +33,14 @@ import {
   extractCourseMetadataFromHtml,
   isWeeklySyncDue,
 } from './src/utils/courseDiscovery';
+import {
+  buildLlmsFullTxt,
+  buildLlmsTxt,
+  buildRobotsTxt,
+  buildSitemapXml,
+  injectSeoIntoHtml,
+  resolveRouteSeo,
+} from './src/utils/seoEngine';
 
 const PORT = Number(process.env.PORT) || 3000;
 const DATA_DIR = path.resolve(process.cwd(), 'data');
@@ -731,55 +739,63 @@ async function startServer() {
     next();
   });
 
-  // --- SEO Endpoints: robots.txt & sitemap.xml ---
+  // --- Public Origin Resolver & API Crawling Protection ---
+  function resolvePublicOrigin(req: Request): string {
+    const envUrl = process.env.APP_URL?.trim();
+    if (envUrl && /^https?:\/\/[^/\s]+/i.test(envUrl) && !envUrl.includes('MY_APP_URL')) {
+      return envUrl.replace(/\/+$/, '');
+    }
+    const forwardedProto = (req.headers['x-forwarded-proto'] as string | undefined)?.split(',')[0]?.trim();
+    const forwardedHost = (req.headers['x-forwarded-host'] as string | undefined)?.split(',')[0]?.trim();
+    const host = forwardedHost || req.get('host');
+    const proto = forwardedProto || req.protocol || 'http';
+    if (host) {
+      return `${proto}://${host}`;
+    }
+    return `http://localhost:${PORT}`;
+  }
+
+  // Prevent search engines from indexing JSON API routes
+  app.use('/api', (_req, res, next) => {
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+    next();
+  });
+
+  // --- SEO / GEO / AEO Discovery Endpoints: robots.txt, sitemap.xml, llms.txt, llms-full.txt ---
   app.get('/robots.txt', (req, res) => {
-    const baseUrl = (process.env.APP_URL || `${req.protocol}://${req.get('host')}`).replace(/\/+$/, '');
-    res.type('text/plain').send(
-      [
-        'User-agent: *',
-        'Allow: /',
-        'Disallow: /admin',
-        'Disallow: /api/',
-        `Sitemap: ${baseUrl}/sitemap.xml`,
-      ].join('\n')
-    );
+    const origin = resolvePublicOrigin(req);
+    res
+      .status(200)
+      .setHeader('Content-Type', 'text/plain; charset=utf-8')
+      .setHeader('Cache-Control', 'public, max-age=3600')
+      .send(buildRobotsTxt(origin));
   });
 
   app.get('/sitemap.xml', (req, res) => {
-    const baseUrl = (process.env.APP_URL || `${req.protocol}://${req.get('host')}`).replace(/\/+$/, '');
-    const staticPaths = [
-      '/',
-      '/corsi',
-      '/guide-e-manuali',
-      '/come-scegliere',
-      '/editoriale',
-      '/preferiti',
-      '/confronta',
-      '/privacy',
-      '/cookie-policy',
-      '/termini',
-      '/disclaimer-affiliazioni',
-      '/contatti',
-    ];
-    const categoryPaths = catalogState.categories
-      .filter((c) => c.isActive && c.parentId === null)
-      .map((c) => `/categorie/${c.slug}`);
-    const coursePaths = catalogState.courses
-      .filter((c) => c.isActive)
-      .map((c) => `/corsi/${c.slug}`);
-
-    const urls = [...staticPaths, ...categoryPaths, ...coursePaths]
-      .map(
-        (u) =>
-          `  <url>\n    <loc>${baseUrl}${u}</loc>\n    <lastmod>${new Date().toISOString().slice(0, 10)}</lastmod>\n  </url>`
-      )
-      .join('\n');
-
+    const origin = resolvePublicOrigin(req);
     res
-      .type('application/xml')
-      .send(
-        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>`
-      );
+      .status(200)
+      .setHeader('Content-Type', 'application/xml; charset=utf-8')
+      .setHeader('Cache-Control', 'public, max-age=1800')
+      .send(buildSitemapXml(origin, catalogState));
+  });
+
+  app.get('/llms.txt', (req, res) => {
+    const origin = resolvePublicOrigin(req);
+    res
+      .status(200)
+      .setHeader('Content-Type', 'text/plain; charset=utf-8')
+      .setHeader('Cache-Control', 'public, max-age=1800')
+      .send(buildLlmsTxt(origin, catalogState));
+  });
+
+  app.get('/llms-full.txt', (req, res) => {
+    const origin = resolvePublicOrigin(req);
+    res
+      .status(200)
+      .setHeader('Content-Type', 'text/plain; charset=utf-8')
+      .setHeader('Cache-Control', 'public, max-age=1800')
+      .send(buildLlmsFullTxt(origin, catalogState));
   });
 
   // --- Public API Routes ---
@@ -1413,19 +1429,62 @@ async function startServer() {
     res.json({ checked, issues, log });
   });
 
-  // --- Frontend Serving (Vite Middleware in dev, static dist in production) ---
+  const STATIC_EXT_RE = /\.(?:js|mjs|cjs|css|map|png|jpe?g|webp|gif|svg|ico|woff2?|ttf|eot|json|xml|txt|mp4|webm)$/i;
+
+  // --- Frontend Serving (Vite Middleware in dev, static dist in production) with SSR SEO Head ---
   const isProd = process.env.NODE_ENV === 'production';
   if (!isProd) {
     const vite = await createViteServer({
       server: { middlewareMode: true },
-      appType: 'spa',
+      appType: 'custom',
     });
     app.use(vite.middlewares);
+
+    app.get('*', async (req, res, next) => {
+      if (req.path.startsWith('/api/') || STATIC_EXT_RE.test(req.path)) {
+        res.status(404).end();
+        return;
+      }
+      try {
+        const origin = resolvePublicOrigin(req);
+        const seo = resolveRouteSeo(req.path, req.query as Record<string, unknown>, origin, catalogState);
+        const indexPath = path.resolve(process.cwd(), 'index.html');
+        const rawHtml = fs.readFileSync(indexPath, 'utf-8');
+        const transformed = await vite.transformIndexHtml(req.originalUrl, rawHtml);
+        const finalHtml = injectSeoIntoHtml(transformed, seo);
+
+        res.setHeader('Content-Language', 'it');
+        res.setHeader('Link', `<${origin}/sitemap.xml>; rel="sitemap"`);
+        if (seo.robots.includes('noindex')) {
+          res.setHeader('X-Robots-Tag', seo.robots);
+        }
+        res.status(seo.statusCode).setHeader('Content-Type', 'text/html; charset=utf-8').send(finalHtml);
+      } catch (err) {
+        vite.ssrFixStacktrace(err as Error);
+        next(err);
+      }
+    });
   } else {
     const distDir = path.resolve(process.cwd(), 'dist');
-    app.use(express.static(distDir));
-    app.get('*', (_req, res) => {
-      res.sendFile(path.join(distDir, 'index.html'));
+    const distIndexPath = path.join(distDir, 'index.html');
+    const cachedDistHtml = fs.existsSync(distIndexPath) ? fs.readFileSync(distIndexPath, 'utf-8') : '';
+
+    app.use(express.static(distDir, { index: false }));
+    app.get('*', (req, res) => {
+      if (req.path.startsWith('/api/') || STATIC_EXT_RE.test(req.path)) {
+        res.status(404).end();
+        return;
+      }
+      const origin = resolvePublicOrigin(req);
+      const seo = resolveRouteSeo(req.path, req.query as Record<string, unknown>, origin, catalogState);
+      const finalHtml = injectSeoIntoHtml(cachedDistHtml, seo);
+
+      res.setHeader('Content-Language', 'it');
+      res.setHeader('Link', `<${origin}/sitemap.xml>; rel="sitemap"`);
+      if (seo.robots.includes('noindex')) {
+        res.setHeader('X-Robots-Tag', seo.robots);
+      }
+      res.status(seo.statusCode).setHeader('Content-Type', 'text/html; charset=utf-8').send(finalHtml);
     });
   }
 

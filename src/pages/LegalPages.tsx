@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { usePortal } from '../context/PortalContext';
+import { buildStaticPageJsonLdGraph } from '../utils/seoEngine';
 import { Breadcrumbs } from '../components/PortalPrimitives';
 
 function LegalLayout({
@@ -16,7 +17,20 @@ function LegalLayout({
   canonicalPath: string;
   children: React.ReactNode;
 }) {
-  usePageMeta({ title, description, canonicalPath });
+  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://digitalacademyhub.example';
+  const jsonLd = useMemo(
+    () =>
+      buildStaticPageJsonLdGraph(
+        origin,
+        canonicalPath,
+        title,
+        description,
+        canonicalPath === '/contatti' ? 'ContactPage' : 'WebPage'
+      ),
+    [origin, canonicalPath, title, description]
+  );
+
+  usePageMeta({ title, description, canonicalPath, jsonLd });
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">

@@ -24,6 +24,7 @@ export function AdminPage() {
     title: 'Pannello amministrativo',
     description: 'Area redazionale protetta per la gestione di corsi, libri, importazioni autorizzate e verifica dei link affiliati.',
     canonicalPath: '/admin',
+    robots: 'noindex, nofollow',
   });
 
   // Token held strictly in React memory (never localStorage/sessionStorage)

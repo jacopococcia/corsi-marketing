@@ -3,53 +3,27 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { usePortal } from '../context/PortalContext';
 import { usePageMeta } from '../hooks/usePageMeta';
+import { HOW_TO_CHOOSE_FAQS, HOW_TO_CHOOSE_STEPS } from '../data/editorialContent';
+import { buildHowToChooseJsonLdGraph } from '../utils/seoEngine';
 import type { CourseLevel } from '../types/models';
 import { CourseCard } from '../components/CourseCard';
 import { AffiliateDisclosure, Breadcrumbs } from '../components/PortalPrimitives';
-
-const STEPS = [
-  {
-    num: '01.',
-    title: 'Scegli l’argomento prioritario',
-    detail:
-      'Invece di seguire tre percorsi insieme, individua l’area più vicina al tuo progetto attuale: SEO se gestisci un sito o blog, Social Media se curi canali editoriali, Advertising se hai già budget media da ottimizzare.',
-  },
-  {
-    num: '02.',
-    title: 'Valuta il tuo livello di partenza',
-    detail:
-      'Un corso di livello Base spiega terminologia e impostazione iniziale; un percorso Intermedio o Avanzato dà per acquisiti gli strumenti principali e si concentra su struttura, ottimizzazione e casi reali.',
-  },
-  {
-    num: '03.',
-    title: 'Confronta programma e durata reale',
-    detail:
-      'Più ore non significano automaticamente qualità superiore. Confronta i moduli trattati, verifica se sono inclusi esempi applicativi e stima quante ore a settimana puoi dedicare allo studio.',
-  },
-  {
-    num: '04.',
-    title: 'Verifica il formato di fruizione',
-    detail:
-      'I video on-demand offrono massima flessibilità; le lezioni live e i percorsi misti aiutano a mantenere ritmo e confronto. Controlla sempre se le registrazioni rimangono accessibili nel tempo.',
-  },
-  {
-    num: '05.',
-    title: 'Controlla i dettagli sulla pagina ufficiale',
-    detail:
-      'Prima di completare l’iscrizione sulla piattaforma partner (Corsi.it o Lezione Online), verifica prezzo aggiornato, eventuale attestato, data di revisione del programma e condizioni di accesso.',
-  },
-];
 
 export function HowToChoosePage() {
   const { mainCategories, categories, courses } = usePortal();
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [selectedLevel, setSelectedLevel] = useState<CourseLevel | 'all'>('all');
 
+  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://digitalacademyhub.example';
+  const jsonLd = useMemo(() => buildHowToChooseJsonLdGraph(origin), [origin]);
+
   usePageMeta({
     title: 'Come scegliere un corso di digital marketing',
     description:
       'Percorso guidato in 5 passaggi per scegliere il corso di digital marketing più adatto al tuo livello, obiettivo e formato preferito.',
     canonicalPath: '/come-scegliere',
+    ogType: 'article',
+    jsonLd,
   });
 
   const matchingCourses = useMemo(() => {
@@ -85,10 +59,11 @@ export function HowToChoosePage() {
 
       {/* 5-step editorial list */}
       <ol className="space-y-4 mb-16">
-        {STEPS.map((step) => (
+        {HOW_TO_CHOOSE_STEPS.map((step, idx) => (
           <li
             key={step.num}
-            className="bg-white border border-[#E2E8F0] rounded-xl p-6 grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline"
+            id={`passo-${idx + 1}`}
+            className="bg-white border border-[#E2E8F0] rounded-xl p-6 grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline scroll-mt-24"
           >
             <div className="md:col-span-4 flex items-baseline gap-3">
               <span className="font-mono text-sm font-semibold text-[#0369A1]">{step.num}</span>
@@ -172,6 +147,29 @@ export function HowToChoosePage() {
         </div>
 
         <AffiliateDisclosure variant="courses" />
+      </section>
+
+      {/* Domande frequenti sulla scelta del corso (1:1 synced with FAQPage JSON-LD) */}
+      <section aria-labelledby="faq-scelta-heading" className="mt-14 max-w-4xl">
+        <h2 id="faq-scelta-heading" className="font-display text-2xl font-bold text-[#0F172A] mb-6">
+          Domande frequenti prima di scegliere un corso
+        </h2>
+        <div className="divide-y divide-[#E2E8F0] bg-white border border-[#E2E8F0] rounded-xl">
+          {HOW_TO_CHOOSE_FAQS.map((faq, idx) => (
+            <details key={faq.question} open={idx === 0} className="group p-5 sm:p-6">
+              <summary className="font-display text-base font-semibold text-[#0F172A] cursor-pointer list-none flex items-center justify-between gap-4">
+                <span>{faq.question}</span>
+                <span
+                  aria-hidden="true"
+                  className="font-mono text-sm text-[#0369A1] shrink-0 transition-transform group-open:rotate-45"
+                >
+                  +
+                </span>
+              </summary>
+              <p className="text-sm text-[#475569] leading-relaxed mt-3 pr-4">{faq.answer}</p>
+            </details>
+          ))}
+        </div>
       </section>
     </div>
   );

@@ -3,17 +3,23 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { EDITORIAL_ARTICLES, GLOSSARY_TERMS } from '../data/editorialContent';
 import { usePageMeta } from '../hooks/usePageMeta';
+import { buildEditorialJsonLdGraph } from '../utils/seoEngine';
 import { Breadcrumbs } from '../components/PortalPrimitives';
 
 export function EditorialPage() {
   const [glossaryQuery, setGlossaryQuery] = useState('');
   const [glossaryCategory, setGlossaryCategory] = useState('Tutte');
 
+  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://digitalacademyhub.example';
+  const jsonLd = useMemo(() => buildEditorialJsonLdGraph(origin), [origin]);
+
   usePageMeta({
     title: 'Sezione editoriale, percorsi e glossario del digital marketing',
     description:
-      'Guide pratiche, percorsi per principianti e professionisti, confronti tra formati e glossario essenziale del digital marketing in italiano.',
+      'Guide pratiche, percorsi per principianti e professionisti, confronti tra formati e glossario essenziale di SEO, GEO, AEO e digital marketing.',
     canonicalPath: '/editoriale',
+    ogType: 'article',
+    jsonLd,
   });
 
   const glossaryCategories = useMemo(

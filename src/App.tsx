@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom';
 import { PortalProvider, usePortal } from './context/PortalContext';
+import { usePageMeta } from './hooks/usePageMeta';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { CompareDrawer } from './components/CompareDrawer';
@@ -37,6 +38,14 @@ function RouteEffects() {
 }
 
 function NotFoundPage() {
+  usePageMeta({
+    title: 'Pagina non trovata (404)',
+    description:
+      'La pagina richiesta non esiste o è stata spostata. Torna alla homepage o esplora il catalogo dei corsi e manuali di digital marketing.',
+    canonicalPath: '/',
+    robots: 'noindex, nofollow',
+  });
+
   return (
     <div className="max-w-2xl mx-auto px-4 py-20 text-center space-y-4">
       <p className="font-mono text-sm font-semibold text-[#0369A1]">404</p>

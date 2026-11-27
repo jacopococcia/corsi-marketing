@@ -15,6 +15,7 @@ export function FavoritesPage() {
     description:
       'Elenco locale dei corsi salvati nel browser senza necessità di registrazione. Rivedi e confronta le tue scelte.',
     canonicalPath: '/preferiti',
+    robots: 'noindex, nofollow',
   });
 
   const savedCourses = courses.filter((c) => favoriteIds.includes(c.id));
@@ -84,6 +85,7 @@ export function ComparePage() {
     description:
       'Metti a confronto fino a 4 corsi online per piattaforma, categoria, livello, durata, formato, prezzo, attestato e programma.',
     canonicalPath: '/confronta',
+    robots: 'noindex, nofollow',
   });
 
   const comparedCourses = courses.filter((c) => compareIds.includes(c.id));

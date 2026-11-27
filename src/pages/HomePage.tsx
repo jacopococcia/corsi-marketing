@@ -4,8 +4,8 @@ import { ArrowRight, BookOpen, Compass } from 'lucide-react';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { usePortal } from '../context/PortalContext';
 import { usePageMeta } from '../hooks/usePageMeta';
-import { buildWebSiteJsonLd } from '../utils/catalog';
-import { EDITORIAL_ARTICLES } from '../data/editorialContent';
+import { buildHomeJsonLdGraph } from '../utils/seoEngine';
+import { EDITORIAL_ARTICLES, HOME_FAQS } from '../data/editorialContent';
 import { SearchBar } from '../components/SearchBar';
 import { CategoryCard } from '../components/CategoryCard';
 import { CourseCard } from '../components/CourseCard';
@@ -58,16 +58,20 @@ export function HomePage() {
   const [featuredTab, setFeaturedTab] = useState<FeaturedTab>('recommended');
   const [showAllCategories, setShowAllCategories] = useState(false);
 
-  const websiteSchema = useMemo(
-    () => buildWebSiteJsonLd(typeof window !== 'undefined' ? window.location.origin : 'https://digitalacademyhub.example'),
-    []
+  const homeGraph = useMemo(
+    () =>
+      buildHomeJsonLdGraph(
+        typeof window !== 'undefined' ? window.location.origin : 'https://digitalacademyhub.example',
+        { categories, courses, books }
+      ),
+    [categories, courses, books]
   );
 
   usePageMeta({
     title: SITE_CONFIG.metaTitle,
     description: SITE_CONFIG.metaDescription,
     canonicalPath: '/',
-    jsonLd: websiteSchema,
+    jsonLd: homeGraph,
   });
 
   const courseCountsByCategory = useMemo(() => {
@@ -427,6 +431,50 @@ export function HomePage() {
                   </div>
                 </article>
               ))}
+            </div>
+          </section>
+
+          {/* Domande frequenti (AEO / GEO – 1:1 synced with FAQPage JSON-LD) */}
+          <section
+            id="domande-frequenti"
+            aria-labelledby="faq-home-heading"
+            className="bg-[#F8FAFC] border-t border-[#E2E8F0] py-16"
+          >
+            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="mb-8">
+                <h2
+                  id="faq-home-heading"
+                  className="font-display text-2xl sm:text-3xl font-bold text-[#0F172A] tracking-tight"
+                >
+                  Domande frequenti su {SITE_CONFIG.name}
+                </h2>
+                <p className="text-sm text-[#64748B] mt-1.5">
+                  Risposte rapide e trasparenti sul funzionamento del portale comparativo, sulle fonti e sui corsi di digital marketing.
+                </p>
+              </div>
+
+              <div className="divide-y divide-[#E2E8F0] bg-white border border-[#E2E8F0] rounded-xl">
+                {HOME_FAQS.map((faq, idx) => (
+                  <details
+                    key={faq.question}
+                    open={idx === 0}
+                    className="group p-5 sm:p-6"
+                  >
+                    <summary className="font-display text-base font-semibold text-[#0F172A] cursor-pointer list-none flex items-center justify-between gap-4">
+                      <span>{faq.question}</span>
+                      <span
+                        aria-hidden="true"
+                        className="font-mono text-sm text-[#0369A1] shrink-0 transition-transform group-open:rotate-45"
+                      >
+                        +
+                      </span>
+                    </summary>
+                    <p className="text-sm text-[#475569] leading-relaxed mt-3 pr-4">
+                      {faq.answer}
+                    </p>
+                  </details>
+                ))}
+              </div>
             </div>
           </section>
         </>

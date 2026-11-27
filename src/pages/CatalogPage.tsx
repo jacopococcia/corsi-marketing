@@ -6,10 +6,10 @@ import { usePageMeta } from '../hooks/usePageMeta';
 import type { CourseFilterState } from '../types/models';
 import {
   DEFAULT_FILTERS,
-  buildBreadcrumbJsonLd,
   filterAndSortCourses,
   filterBooks,
 } from '../utils/catalog';
+import { buildCatalogJsonLdGraph } from '../utils/seoEngine';
 import { SearchBar } from '../components/SearchBar';
 import { CourseFilters, SortSelect } from '../components/CourseFilters';
 import { CourseCard } from '../components/CourseCard';
@@ -90,20 +90,26 @@ export function CatalogPage() {
     [activeCategory]
   );
 
+  const canonicalPath = activeCategory ? `/categorie/${activeCategory.slug}` : '/corsi';
+  const hasFacetedQuery = Boolean(
+    searchParams.get('q') ||
+      searchParams.get('livello') ||
+      searchParams.get('fonte') ||
+      (!categorySlug && searchParams.get('categoria'))
+  );
+
   const jsonLd = useMemo(
-    () =>
-      buildBreadcrumbJsonLd(
-        breadcrumbItems.map((b) => ({
-          name: b.label,
-          url: b.to ? `${origin}${b.to}` : `${origin}${window.location.pathname}`,
-        }))
-      ),
-    [breadcrumbItems, origin]
+    () => buildCatalogJsonLdGraph(origin, { categories, courses, books }, activeCategory),
+    [origin, categories, courses, books, activeCategory]
   );
 
   usePageMeta({
     title: pageTitle,
     description: pageDescription,
+    canonicalPath,
+    robots: hasFacetedQuery
+      ? 'noindex, follow'
+      : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
     jsonLd,
   });
 
