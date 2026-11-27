@@ -1,0 +1,1177 @@
+Prompt completo per Google AI Studio
+
+Copia e incolla il prompt seguente in Google AI Studio. È formulato per guidare la creazione di un portale web professionale, responsive e orientato alla conversione, con particolare attenzione a scraping, affiliazione, organizzazione dei contenuti e conformità tecnica.
+
+Agisci come un team composto da:
+
+- Senior full-stack developer
+- UX/UI designer specializzato in portali editoriali e marketplace
+- SEO specialist
+- Content strategist
+- Affiliate marketing specialist
+- Esperto di scraping etico, gestione dei dati e conformità normativa
+- Product designer esperto in applicazioni web moderne
+
+Devi progettare e sviluppare un portale web professionale in lingua italiana che aggreghi i migliori corsi online dedicati al digital marketing e alle sue principali specializzazioni.
+
+Il portale deve essere moderno, autorevole, chiaro, veloce, responsive e ottimizzato per la scoperta dei corsi e per il traffico organico proveniente dai motori di ricerca.
+
+# 1. Obiettivo del progetto
+
+Crea un portale editoriale e comparativo che raccolga, organizzi e presenti corsi online di digital marketing provenienti principalmente dai seguenti siti:
+
+1. Corsi.it
+   URL base:
+   https://www.corsi.it/
+
+2. Lezione Online
+   URL base:
+   https://www.lezione-online.it/
+
+Il portale deve consentire all’utente di:
+
+- Consultare i corsi per categoria
+- Cercare corsi tramite parole chiave
+- Filtrare i corsi per livello, prezzo, formato, durata e argomento
+- Visualizzare immagini, video e informazioni principali
+- Leggere descrizioni riscritte in modo più chiaro, efficace e persuasivo
+- Accedere alla pagina originale del corso tramite link affiliato
+- Aprire ogni corso in una nuova scheda del browser
+- Confrontare più corsi
+- Salvare corsi tra i preferiti, se viene implementata un’area locale lato browser
+- Consultare guide e manuali in lingua italiana sul digital marketing
+- Accedere ai libri tramite link affiliati Amazon Italia
+
+Il portale deve funzionare come un aggregatore editoriale e informativo. Non deve simulare la vendita diretta dei corsi o dei libri.
+
+# 2. Identità visiva
+
+Utilizza una combinazione cromatica principale basata su:
+
+- Bianco come colore dominante
+- Celeste come colore principale di brand
+- Blu più scuro per titoli, testo importante e componenti di navigazione
+- Grigio molto chiaro per sfondi secondari e separatori
+- Verde o arancione solo per piccoli elementi di stato o call to action, senza alterare la palette principale
+
+Palette suggerita:
+
+- Bianco: #FFFFFF
+- Celeste principale: #38BDF8
+- Celeste chiaro: #E0F2FE
+- Blu scuro: #0F172A
+- Blu secondario: #0369A1
+- Grigio chiaro: #F8FAFC
+- Grigio medio: #64748B
+- Bordo: #E2E8F0
+- Verde per elementi positivi: #16A34A
+
+Lo stile deve comunicare:
+
+- Professionalità
+- Affidabilità
+- Semplicità
+- Competenza
+- Accessibilità
+- Aggiornamento
+- Orientamento alla crescita professionale
+
+Evita:
+
+- Design eccessivamente tecnologico
+- Gradienti troppo invasivi
+- Animazioni lente o decorative
+- Layout affollati
+- Colori troppo saturi
+- Elementi che sembrino annunci pubblicitari aggressivi
+
+# 3. Nome e branding
+
+Utilizza temporaneamente un nome di progetto originale, facilmente modificabile in seguito.
+
+Nome provvisorio:
+
+Digital Academy Hub
+
+Prevedi la possibilità di modificare facilmente:
+
+- Nome del progetto
+- Logo
+- Favicon
+- Colori
+- Claim
+- Meta title
+- Meta description
+- Link social
+- Dati di contatto
+
+Proponi anche un claim coerente, ad esempio:
+
+“Trova il corso giusto per far crescere le tue competenze digitali.”
+
+Non usare marchi registrati come nome del portale.
+
+# 4. Struttura generale del sito
+
+Crea le seguenti pagine e sezioni.
+
+## 4.1 Homepage
+
+La homepage deve includere:
+
+### Header
+
+- Logo testuale o logotipo
+- Menu principale
+- Link “Tutti i corsi”
+- Menu o link alle categorie
+- Link “Guide e manuali”
+- Link “Come scegliere un corso”
+- Campo di ricerca
+- Pulsante o icona per i preferiti, se implementati
+- Menu hamburger su dispositivi mobili
+
+### Hero section
+
+Inserisci:
+
+- Titolo principale orientato al beneficio
+- Sottotitolo esplicativo
+- Campo di ricerca prominente
+- Pulsanti per esplorare i corsi
+- Eventuale accesso rapido alle categorie principali
+
+Esempio di headline:
+
+“Impara il digital marketing con i corsi più interessanti online.”
+
+Esempio di sottotitolo:
+
+“Confronta corsi di SEO, social media, advertising, email marketing, personal branding e molto altro in un unico portale.”
+
+### Categorie principali
+
+Mostra le principali categorie con card dedicate:
+
+- Digital marketing
+- Social media marketing
+- Social media management
+- SEO
+- SEM e Google Ads
+- Meta Ads e advertising
+- Email marketing
+- Content marketing
+- Copywriting
+- Personal branding
+- E-commerce
+- Affiliate marketing
+- Analytics e misurazione
+- Marketing automation
+- Creazione di siti web
+- Grafica e video per il marketing
+- Intelligenza artificiale applicata al marketing
+- Soft skill per professionisti digitali
+
+Ogni card deve contenere:
+
+- Icona o immagine
+- Nome della categoria
+- Breve descrizione
+- Numero di corsi disponibili, quando disponibile
+- Link alla pagina categoria
+
+### Corsi in evidenza
+
+Mostra una selezione dinamica dei corsi:
+
+- Più recenti
+- Più rilevanti
+- Più cliccati, se i dati sono disponibili
+- Consigliati dalla redazione
+- Suddivisi per livello
+
+Ogni corso deve apparire in una card coerente e leggibile.
+
+### Sezione “Come scegliere il corso giusto”
+
+Inserisci un breve percorso guidato:
+
+1. Scegli l’argomento
+2. Valuta il tuo livello
+3. Confronta contenuti e durata
+4. Verifica il formato
+5. Accedi alla pagina del corso
+
+### Sezione guide e manuali
+
+Mostra una selezione di libri italiani sul digital marketing, con link verso Amazon Italia tramite link affiliato.
+
+### Sezione editoriale
+
+Prevedi uno spazio per:
+
+- Guide pratiche
+- Approfondimenti
+- Glossario del digital marketing
+- Confronti tra corsi
+- Percorsi consigliati per principianti
+- Percorsi per professionisti
+
+### Footer
+
+Il footer deve contenere:
+
+- Menu principale
+- Categorie
+- Guide e manuali
+- Informativa privacy
+- Cookie policy
+- Termini e condizioni
+- Disclaimer affiliazioni
+- Contatti
+- Link social
+- Copyright
+- Eventuale iscrizione alla newsletter
+
+# 5. Categorie e tassonomia
+
+Crea una struttura di categorie e sottocategorie facilmente estendibile.
+
+Esempio:
+
+## Digital marketing
+
+- Fondamenti di digital marketing
+- Strategie digitali
+- Marketing plan
+- Funnel marketing
+- Customer journey
+
+## Social media
+
+- Social media management
+- Instagram marketing
+- Facebook marketing
+- TikTok marketing
+- LinkedIn marketing
+- YouTube marketing
+- Content strategy
+- Community management
+
+## SEO
+
+- SEO base
+- SEO tecnica
+- SEO on-page
+- SEO off-page
+- Link building
+- Local SEO
+- SEO copywriting
+- Keyword research
+
+## Advertising
+
+- Google Ads
+- Meta Ads
+- TikTok Ads
+- LinkedIn Ads
+- Display advertising
+- Remarketing
+- Advertising per e-commerce
+
+## Email marketing
+
+- Newsletter
+- Lead generation
+- Automation
+- CRM marketing
+- Funnel email
+- Copywriting per email
+
+## Personal branding
+
+- Branding personale
+- LinkedIn personal branding
+- Reputazione online
+- Creazione di contenuti
+- Public speaking digitale
+
+## E-commerce
+
+- Strategie e-commerce
+- Shopify
+- WooCommerce
+- Marketplace
+- Conversion rate optimization
+
+Prevedi la possibilità di associare un corso a più categorie e sottocategorie.
+
+# 6. Scheda corso
+
+Ogni corso deve essere rappresentato da una scheda completa.
+
+La card sintetica deve mostrare:
+
+- Immagine principale
+- Titolo originale del corso
+- Fonte o piattaforma
+- Categoria principale
+- Livello, se disponibile
+- Durata, se disponibile
+- Formato, se disponibile
+- Prezzo o indicazione “Prezzo non disponibile”
+- Valutazione, solo se realmente presente nella fonte
+- Badge “Nuovo”, “In evidenza”, “Consigliato” o “Aggiornato”, solo quando supportato dai dati
+- Pulsante “Scopri il corso”
+- Eventuale pulsante “Salva”
+
+Il titolo del corso deve essere riportato esattamente come appare nella fonte originale.
+
+Non modificare, abbreviare o riscrivere il titolo.
+
+# 7. Pagina dettaglio corso
+
+Crea una pagina dettaglio per ogni corso con URL SEO-friendly, ad esempio:
+
+- /corsi/nome-del-corso
+- /corsi/seo/nome-del-corso
+- /corsi/social-media/nome-del-corso
+
+La pagina deve contenere:
+
+- Titolo originale
+- Immagine principale
+- Video incorporato, quando disponibile e legalmente consentito
+- Fonte originale
+- Descrizione editoriale riscritta
+- Informazioni sintetiche
+- Obiettivi del corso
+- Argomenti trattati
+- Destinatari
+- Livello
+- Durata
+- Modalità di fruizione
+- Eventuale attestato
+- Prezzo o fascia di prezzo
+- Data di aggiornamento dei dati
+- Categoria e tag
+- Pulsante principale verso la pagina originale
+- Disclaimer relativo ai link affiliati
+
+# 8. Riscrittura delle descrizioni
+
+Per ogni corso, mantieni invariati:
+
+- Titolo originale
+- Nome della piattaforma
+- Prezzo originale, se presente
+- Durata originale, se presente
+- Informazioni fattuali
+- Nome del docente, se presente
+
+Riscrivi invece la descrizione con uno stile:
+
+- Chiaro
+- Persuasivo
+- Professionale
+- Naturale
+- Orientato ai benefici
+- Coerente con le informazioni presenti nella fonte
+- Privo di affermazioni non verificabili
+
+La descrizione riscritta deve:
+
+- Spiegare a chi è rivolto il corso
+- Evidenziare le competenze acquisibili
+- Riassumere gli argomenti principali
+- Chiarire il possibile livello di partenza
+- Presentare il valore pratico del corso
+- Evitare promesse assolute
+- Evitare di garantire risultati economici o professionali
+- Non inventare moduli, certificazioni, docenti o strumenti
+
+Non alterare il titolo del corso.
+
+Quando le informazioni sono insufficienti, usa una descrizione prudente e segnala che alcuni dettagli devono essere verificati sulla pagina originale.
+
+# 9. Fonti e link affiliati dei corsi
+
+Per ogni corso proveniente da Corsi.it, il link deve puntare alla pagina originale del singolo corso con l’aggiunta del codice affiliato:
+
+https://www.corsi.it/[percorso-del-corso]/?ap_id=123147
+
+Per ogni corso proveniente da Lezione Online, il link deve puntare alla pagina originale del singolo corso con l’aggiunta del codice affiliato:
+
+https://www.lezione-online.it/[percorso-del-corso]/?ref=2593497
+
+Regole tecniche:
+
+- Non applicare il codice affiliato alla homepage se non è presente un link a un singolo corso
+- Aggiungi il parametro correttamente alla URL originale
+- Se l’URL contiene già una query string, usa `&` invece di un secondo `?`
+- Mantieni eventuali parametri necessari già presenti nell’URL
+- Evita di duplicare lo stesso parametro
+- Verifica che il dominio rimanga quello originale
+- Non usare URL inventati
+- Non generare link se la pagina del corso non è stata identificata con sufficiente certezza
+- Conserva in database sia l’URL canonico originale sia l’URL affiliato
+- Apri il link affiliato in una nuova scheda usando:
+  - `target="_blank"`
+  - `rel="noopener noreferrer sponsored"`
+
+Il pulsante può avere una dicitura come:
+
+“Scopri il corso”
+
+oppure:
+
+“Vai al corso”
+
+Non utilizzare diciture che facciano pensare che il corso venga venduto direttamente dal portale.
+
+# 10. Scraping e importazione dei dati
+
+Implementa un sistema di importazione dati strutturato per recuperare, quando possibile:
+
+- URL del corso
+- Titolo
+- Immagine principale
+- Video
+- Descrizione
+- Prezzo
+- Prezzo precedente, se presente
+- Durata
+- Livello
+- Docente
+- Programma
+- Formato
+- Valutazione
+- Numero di recensioni
+- Data di aggiornamento
+- Categoria
+- Tag
+- Nome della piattaforma
+
+Prima di implementare lo scraping:
+
+- Rispetta robots.txt
+- Rispetta i termini d’uso dei siti
+- Non aggirare sistemi anti-bot
+- Non bypassare CAPTCHA
+- Non effettuare richieste eccessive
+- Usa cache e intervalli ragionevoli
+- Non scaricare dati personali non necessari
+- Non duplicare integralmente contenuti protetti da copyright
+- Usa immagini e video soltanto quando il loro utilizzo è consentito
+- Preferisci link, embed o riferimenti alla fonte quando il download non è consentito
+
+Se lo scraping automatico non è tecnicamente o legalmente appropriato, predisponi una procedura di importazione manuale o tramite feed autorizzato.
+
+## 10.1 Architettura dello scraping
+
+Seleziona gli strumenti più adatti allo stack scelto, ad esempio:
+
+- Playwright
+- Puppeteer
+- Cheerio
+- Python Requests
+- BeautifulSoup
+- Sitemap XML
+- Feed autorizzati
+- API ufficiali, se disponibili
+
+Se l’applicazione viene eseguita in un ambiente client-side, non esporre credenziali, chiavi API o processi di scraping direttamente nel browser.
+
+Lo scraping deve essere eseguito lato server o tramite un job sicuro.
+
+## 10.2 Normalizzazione
+
+Normalizza i dati importati:
+
+- Rimuovi HTML non necessario
+- Uniforma i prezzi
+- Uniforma la durata
+- Normalizza le categorie
+- Rimuovi duplicati
+- Genera slug leggibili
+- Conserva l’URL originale
+- Conserva la data dell’ultimo controllo
+- Registra la fonte
+- Registra eventuali errori di importazione
+
+## 10.3 Sistema di sincronizzazione
+
+Prevedi un sistema che consenta di:
+
+- Eseguire importazioni manuali
+- Eseguire importazioni programmate
+- Aggiornare i corsi esistenti
+- Disattivare corsi non più disponibili
+- Segnalare URL non funzionanti
+- Conservare lo storico dei cambiamenti principali
+
+# 11. Immagini e video
+
+Per ogni corso:
+
+- Usa l’immagine originale solo quando consentito
+- Mantieni il rapporto d’aspetto senza deformazioni
+- Utilizza immagini responsive
+- Implementa lazy loading
+- Imposta testi alternativi descrittivi
+- Evita immagini prive di attribuzione quando richiesta
+- Mantieni un’immagine di fallback nel caso l’immagine originale non sia disponibile
+
+Per i video:
+
+- Preferisci l’embed del player originale
+- Non scaricare o redistribuire video senza autorizzazione
+- Non mostrare player vuoti
+- Se il video non è disponibile, non creare un elemento video fittizio
+- Mostra un’anteprima soltanto quando autorizzato
+
+# 12. Sezione guide e manuali
+
+Crea una sezione dedicata a libri e manuali in lingua italiana inerenti al digital marketing.
+
+Categorie consigliate:
+
+- Digital marketing
+- SEO
+- Social media marketing
+- Advertising
+- Copywriting
+- Email marketing
+- Personal branding
+- E-commerce
+- Analytics
+- Branding
+- Marketing strategico
+- Intelligenza artificiale per il marketing
+
+Ogni libro deve avere:
+
+- Copertina
+- Titolo originale
+- Autore
+- Editore, quando disponibile
+- Categoria
+- Breve descrizione editoriale
+- Eventuale data di pubblicazione
+- Formato, se disponibile
+- Prezzo, se disponibile
+- Valutazione, solo se realmente disponibile
+- Pulsante verso Amazon Italia
+- Indicazione di link affiliato
+- Data di aggiornamento
+
+Non modificare il titolo originale del libro.
+
+La descrizione può essere sintetizzata o riscritta in modo editoriale, ma deve rimanere fedele alle informazioni disponibili.
+
+# 13. Link affiliati Amazon Italia
+
+Per ogni prodotto Amazon, costruisci il link affiliato usando il tracking ID:
+
+`280177-21`
+
+Il link deve rispettare il formato previsto dal programma di affiliazione Amazon Italia.
+
+Quando possibile, usa URL di prodotto con ASIN, ad esempio:
+
+`https://www.amazon.it/dp/ASIN/?tag=280177-21`
+
+Se l’URL contiene già parametri, aggiungi il tracking ID senza creare una query string duplicata.
+
+Regole:
+
+- Non inventare l’ASIN
+- Non generare link basati su informazioni incomplete
+- Conserva l’URL originale e l’URL affiliato
+- Usa `target="_blank"`
+- Usa `rel="noopener noreferrer sponsored"`
+- Non utilizzare URL manipolate in modo non conforme alle linee guida Amazon
+- Non mostrare prezzi se non sono aggiornati o se non provengono da una fonte autorizzata
+- Inserisci una nota che chiarisca che prezzi e disponibilità possono cambiare
+- Se vengono usate immagini o dati provenienti da Amazon, verifica l’utilizzo consentito dal programma di affiliazione
+- Non copiare recensioni Amazon senza autorizzazione
+- Non presentare il portale come Amazon o come venditore del prodotto
+
+Esempio di disclaimer:
+
+“Alcuni link presenti in questa pagina sono link affiliati. Se effettui un acquisto tramite questi link, il portale potrebbe ricevere una commissione, senza costi aggiuntivi per te.”
+
+Inserisci anche un richiamo alla pagina ufficiale del programma Amazon Associates e verifica che il testo sia coerente con le regole vigenti al momento della pubblicazione.
+
+# 14. Ricerca e filtri
+
+Implementa una ricerca globale che analizzi:
+
+- Titolo
+- Categoria
+- Sottocategoria
+- Descrizione
+- Tag
+- Docente
+- Piattaforma
+- Argomenti
+- Autore del libro
+
+Aggiungi filtri per:
+
+- Categoria
+- Sottocategoria
+- Piattaforma
+- Livello
+- Prezzo
+- Durata
+- Formato
+- Lingua
+- Tipo di contenuto
+- Presenza di certificato
+- Corso o libro
+
+Aggiungi ordinamento per:
+
+- Rilevanza
+- Più recenti
+- Prezzo crescente
+- Prezzo decrescente
+- Durata
+- Titolo alfabetico
+- Consigliati
+
+La pagina dei risultati deve mostrare:
+
+- Numero di risultati
+- Filtri attivi
+- Pulsante per rimuovere i filtri
+- Paginazione o caricamento progressivo
+- Stato vuoto con suggerimenti di ricerca
+- Stato di caricamento
+- Stato di errore
+
+# 15. Confronto tra corsi
+
+Implementa, se compatibile con lo stack scelto, una funzione per confrontare fino a 3 o 4 corsi.
+
+Il confronto deve evidenziare:
+
+- Titolo
+- Fonte
+- Categoria
+- Livello
+- Durata
+- Formato
+- Prezzo
+- Certificato
+- Argomenti
+- Link affiliato
+- Data di aggiornamento delle informazioni
+
+Il confronto deve funzionare anche su dispositivi mobili.
+
+# 16. Preferiti
+
+Implementa una funzione preferiti senza obbligo di registrazione, usando:
+
+- LocalStorage
+- IndexedDB
+- Oppure una soluzione equivalente
+
+L’utente deve poter:
+
+- Salvare un corso
+- Rimuovere un corso
+- Visualizzare l’elenco dei preferiti
+- Confrontare i preferiti
+- Vedere uno stato vuoto comprensibile
+
+Non raccogliere dati personali se non necessario.
+
+# 17. SEO
+
+Ottimizza il portale per la SEO tecnica e contenutistica.
+
+Implementa:
+
+- URL leggibili
+- Meta title dinamici
+- Meta description dinamiche
+- Canonical URL
+- Sitemap XML
+- Robots.txt
+- Breadcrumb
+- Heading gerarchici
+- Open Graph
+- Twitter Cards
+- Dati strutturati JSON-LD
+- Schema.org per:
+  - Course
+  - Book
+  - Product, solo se appropriato
+  - BreadcrumbList
+  - ItemList
+  - WebSite
+  - SearchAction
+
+Non inserire dati strutturati non supportati dai contenuti visibili.
+
+Esempio concettuale per un corso:
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "Titolo originale del corso",
+  "description": "Descrizione editoriale fedele alle informazioni disponibili",
+  "provider": {
+    "@type": "Organization",
+    "name": "Nome della piattaforma originale",
+    "sameAs": "URL originale"
+  }
+}
+
+Esempio concettuale per una pagina libro:
+
+{
+  "@context": "https://schema.org",
+  "@type": "Book",
+  "name": "Titolo originale del libro",
+  "author": {
+    "@type": "Person",
+    "name": "Nome autore"
+  },
+  "inLanguage": "it"
+}
+
+Evita contenuti duplicati tra pagine.
+
+Genera descrizioni editoriali originali, accurate e utili.
+
+18. Accessibilità
+
+Rispetta almeno le buone pratiche WCAG 2.2 di livello AA.
+
+Implementa:
+
+- Contrasto sufficiente
+- Navigazione da tastiera
+- Focus visibile
+- Label per i campi
+- Alt text per immagini
+- HTML semantico
+- ARIA solo quando necessario
+- Messaggi di errore comprensibili
+- Supporto per screen reader
+- Pulsanti con testo chiaro
+- Modalità responsive
+- Nessuna informazione comunicata esclusivamente tramite colore
+
+19. Performance
+
+Ottimizza:
+
+- Core Web Vitals
+- LCP
+- CLS
+- INP
+- Dimensioni delle immagini
+- Lazy loading
+- Caching
+- Code splitting
+- Riduzione JavaScript non necessario
+- Paginazione
+- Query efficienti
+- Debounce per la ricerca
+- Rendering lato server o static generation quando appropriato
+
+Non caricare tutti i corsi contemporaneamente se il database è molto grande.
+
+20. Stack tecnologico
+
+Scegli uno stack moderno e facilmente manutenibile.
+
+Stack consigliato:
+
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- PostgreSQL
+- Prisma
+- API server-side
+- Zod per la validazione
+- Playwright o Cheerio per importazioni autorizzate
+- Vercel o infrastruttura equivalente
+
+Se l’ambiente di Google AI Studio richiede un’applicazione più semplice, puoi utilizzare:
+
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- Supabase o database equivalente
+
+Motiva brevemente la scelta dello stack e mantieni l’architettura modulare.
+
+21. Modello dati
+
+Crea un modello dati estendibile.
+
+Entità Course
+
+Campi suggeriti:
+
+- id
+- title
+- slug
+- source
+- sourceName
+- originalUrl
+- affiliateUrl
+- imageUrl
+- videoUrl
+- originalDescription
+- rewrittenDescription
+- price
+- previousPrice
+- currency
+- duration
+- level
+- format
+- language
+- instructor
+- certificate
+- rating
+- reviewCount
+- syllabus
+- learningObjectives
+- targetAudience
+- categoryIds
+- tags
+- isFeatured
+- isActive
+- lastCheckedAt
+- createdAt
+- updatedAt
+
+Entità Book
+
+Campi suggeriti:
+
+- id
+- asin
+- title
+- slug
+- author
+- publisher
+- imageUrl
+- originalUrl
+- affiliateUrl
+- description
+- categoryIds
+- publicationDate
+- format
+- price
+- rating
+- isFeatured
+- isActive
+- lastCheckedAt
+- createdAt
+- updatedAt
+
+Entità Category
+
+Campi suggeriti:
+
+- id
+- name
+- slug
+- description
+- parentId
+- icon
+- imageUrl
+- order
+- isActive
+
+Entità Tag
+
+Campi suggeriti:
+
+- id
+- name
+- slug
+
+Entità ImportLog
+
+Campi suggeriti:
+
+- id
+- source
+- startedAt
+- completedAt
+- importedItems
+- updatedItems
+- skippedItems
+- failedItems
+- errors
+
+22. Pannello amministrativo
+
+Crea un pannello amministrativo protetto, se previsto dall’ambiente.
+
+Funzionalità:
+
+- Login amministratore
+- Gestione corsi
+- Gestione libri
+- Gestione categorie
+- Gestione tag
+- Importazione dati
+- Revisione delle descrizioni
+- Modifica manuale dei campi
+- Attivazione o disattivazione dei contenuti
+- Gestione corsi in evidenza
+- Visualizzazione errori di importazione
+- Controllo dei link non funzionanti
+- Anteprima della pagina pubblica
+- Gestione disclaimer e contenuti legali
+
+Non inserire credenziali nel codice.
+
+Utilizza variabili d’ambiente e sistemi di autenticazione sicuri.
+
+23. Tracciamento e analytics
+
+Predisponi un sistema di analisi rispettoso della privacy.
+
+Traccia, quando consentito:
+
+- Visualizzazioni delle pagine
+- Ricerche
+- Click sui corsi
+- Click sui libri
+- Filtri utilizzati
+- Categorie più consultate
+- Link affiliati più cliccati
+
+Non tracciare dati personali non necessari.
+
+Implementa il consenso cookie quando richiesto.
+
+Per ogni link affiliato, puoi registrare un evento interno come:
+
+- affiliate_course_click
+- affiliate_book_click
+
+Non alterare il link affiliato per finalità di tracking se ciò può violare le regole del programma di affiliazione.
+
+24. Privacy, cookie e disclosure
+
+Prevedi le pagine:
+
+- Privacy Policy
+- Cookie Policy
+- Termini e condizioni
+- Disclaimer affiliazioni
+- Informazioni sul trattamento dei dati
+- Contatti
+
+Inserisci una disclosure visibile e comprensibile:
+
+“Questo portale può contenere link affiliati. Se acquisti un prodotto o accedi a un servizio tramite alcuni link presenti sul sito, potremmo ricevere una commissione, senza costi aggiuntivi per te.”
+
+La disclosure deve essere:
+
+- Chiara
+- Vicina ai link affiliati quando necessario
+- Presente anche in una pagina dedicata
+- Coerente con la normativa applicabile e con le regole dei programmi di affiliazione
+
+Non presentare i contenuti come recensioni indipendenti se esiste un rapporto commerciale senza dichiararlo.
+
+25. Sicurezza
+
+Implementa:
+
+- Validazione lato client e lato server
+- Sanitizzazione dei contenuti HTML
+- Protezione da XSS
+- Protezione da CSRF, quando applicabile
+- Rate limiting per le API
+- Gestione sicura delle variabili d’ambiente
+- Nessuna chiave segreta nel frontend
+- Query parametrizzate
+- Controllo degli accessi al pannello admin
+- Log degli errori senza dati sensibili
+- Backup del database
+- Protezione degli endpoint di scraping
+
+26. Stati dell’interfaccia
+
+Prevedi sempre:
+
+- Stato di caricamento
+- Stato vuoto
+- Stato di errore
+- Stato offline, se utile
+- Stato di successo
+- Placeholder per immagini mancanti
+- Messaggi comprensibili per l’utente
+
+Esempi:
+
+- “Non abbiamo trovato corsi con questi filtri.”
+- “Prova a modificare la ricerca o a rimuovere alcuni filtri.”
+- “Questo corso potrebbe non essere più disponibile sulla piattaforma originale.”
+- “Controlla i dati direttamente sulla pagina ufficiale.”
+
+27. Componenti principali
+
+Organizza il progetto con componenti riutilizzabili:
+
+- Header
+- Footer
+- SearchBar
+- CategoryCard
+- CourseCard
+- CourseGrid
+- CourseDetail
+- CourseFilters
+- SortSelect
+- Pagination
+- BookCard
+- BookGrid
+- AffiliateDisclosure
+- Breadcrumbs
+- EmptyState
+- LoadingState
+- ErrorState
+- FavoriteButton
+- CompareButton
+- CompareDrawer
+- NewsletterForm
+- AdminTable
+- ImportStatusPanel
+
+28. Dati demo
+
+Crea dati demo realistici ma chiaramente identificabili come dati dimostrativi.
+
+Non presentare dati inventati come corsi realmente disponibili.
+
+Per i dati demo:
+
+- Usa titoli chiaramente indicati come esempi, oppure
+- Usa contenuti importati soltanto dopo avere verificato la fonte
+- Non inventare prezzi, recensioni, docenti o certificazioni
+- Mostra un’etichetta “Demo” nell’ambiente di sviluppo
+
+29. Regole editoriali
+
+Il tono del portale deve essere:
+
+- Professionale
+- Chiaro
+- Utile
+- Diretto
+- Credibile
+- In lingua italiana naturale
+
+Evita:
+
+- Promesse di guadagni garantiti
+- Frasi come “diventa ricco”
+- Valutazioni non documentate
+- Superlativi assoluti senza fonte
+- Recensioni inventate
+- Informazioni non verificabili
+- Copia integrale dei testi originali
+- Dati obsoleti non segnalati
+
+Quando esprimi una valutazione editoriale, distinguila chiaramente dai dati della fonte.
+
+30. Criteri di accettazione
+
+Il progetto è considerato pronto quando:
+
+- L’interfaccia è completa e responsive
+- La homepage presenta corsi e categorie
+- I corsi sono filtrabili e ricercabili
+- Ogni corso ha una pagina dettaglio
+- I titoli originali non vengono modificati
+- Le descrizioni riscritte restano fedeli alle fonti
+- I link Corsi.it contengono ap_id=123147
+- I link Lezione Online contengono ref=2593497
+- I link Amazon utilizzano il tracking ID 280177-21
+- I link affiliati si aprono in una nuova scheda
+- I link usano rel="noopener noreferrer sponsored"
+- Sono presenti disclosure e pagine legali
+- Le immagini hanno fallback e alt text
+- Il portale è navigabile da tastiera
+- La ricerca gestisce risultati, errori e stato vuoto
+- Il sistema evita duplicati
+- Il sistema conserva URL originali e affiliate URL
+- I dati non verificati non vengono presentati come certi
+- Il codice è organizzato e documentato
+- Le variabili sensibili non sono esposte
+- Lo scraping rispetta limiti tecnici, termini d’uso e robots.txt
+- Sono presenti istruzioni di avvio e configurazione
+
+31. Output richiesto
+
+Genera il progetto in modo progressivo e ordinato.
+
+Fornisci:
+
+1. Architettura generale
+2. Motivazione dello stack scelto
+3. Struttura delle cartelle
+4. Schema del database
+5. Componenti principali
+6. Pagine e routing
+7. API necessarie
+8. Sistema di importazione dati
+9. Gestione dei link affiliati
+10. Gestione SEO
+11. Gestione privacy e disclosure
+12. Codice funzionante
+13. Istruzioni di installazione
+14. File .env.example
+15. Istruzioni per l’avvio locale
+16. Istruzioni per il deploy
+17. Test principali
+18. Checklist finale
+
+Prima di generare il codice definitivo:
+
+- Evidenzia eventuali assunzioni
+- Segnala i punti che richiedono verifica legale o tecnica
+- Specifica quali dati sono demo e quali provengono da fonti reali
+- Non inventare API o dati di accesso
+- Non utilizzare scraping aggressivo
+- Non inserire credenziali reali
+- Non dichiarare che il progetto è conforme legalmente senza una verifica professionale
+
+Se una funzionalità non può essere implementata in modo sicuro o conforme, sostituiscila con una soluzione manuale, autorizzata o simulata, spiegando chiaramente la differenza.
+
+
+## Nota tecnica importante
+
+Per i link affiliati, il prompt utilizza correttamente:
+
+- Corsi.it: `?ap_id=123147`
+- Lezione Online: `?ref=2593497`
+- Amazon Italia: `?tag=280177-21`
+
+Il parametro va aggiunto alla **pagina specifica del singolo corso o prodotto**, non genericamente alla homepage. Se l’URL originale contiene già parametri, il codice deve usare `&` invece di aggiungere un secondo `?`.
+
+Prima della pubblicazione, verifica:
+
+- Permessi per scraping, immagini, video e descrizioni
+- Termini dei programmi di affiliazione
+- Regole Amazon Associates Italia
+- Obblighi privacy e cookie
+- Eventuale necessità di consenso per analytics e marketing
+- Correttezza dei link affiliati e dei dati importati

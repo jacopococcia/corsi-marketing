@@ -1,0 +1,55 @@
+import { useState } from 'react';
+import { BookOpen } from 'lucide-react';
+
+interface SafeImageProps {
+  src: string | null | undefined;
+  alt: string;
+  className?: string;
+  aspectClass?: string;
+  fallbackLabel?: string;
+  eager?: boolean;
+  fit?: 'cover' | 'contain';
+  imgClassName?: string;
+}
+
+export function SafeImage({
+  src,
+  alt,
+  className = '',
+  aspectClass = 'aspect-[4/3]',
+  fallbackLabel,
+  eager = false,
+  fit = 'cover',
+  imgClassName = '',
+}: SafeImageProps) {
+  const [failed, setFailed] = useState(false);
+
+  if (!src || failed) {
+    return (
+      <div
+        role="img"
+        aria-label={alt}
+        className={`flex flex-col items-center justify-center bg-[#F8FAFC] border border-[#E2E8F0] text-[#64748B] px-4 text-center ${aspectClass} ${className}`}
+      >
+        <BookOpen className="w-7 h-7 text-[#0369A1] mb-2" aria-hidden="true" />
+        <span className="text-xs font-medium text-[#0F172A] line-clamp-2 max-w-[18ch]">
+          {fallbackLabel || alt}
+        </span>
+      </div>
+    );
+  }
+
+  return (
+    <div className={`overflow-hidden bg-[#F8FAFC] ${aspectClass} ${className}`}>
+      <img
+        src={src}
+        alt={alt}
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+        referrerPolicy="no-referrer"
+        onError={() => setFailed(true)}
+        className={`w-full h-full ${fit === 'contain' ? 'object-contain' : 'object-cover'} transition-transform duration-200 ease-out ${imgClassName}`}
+      />
+    </div>
+  );
+}

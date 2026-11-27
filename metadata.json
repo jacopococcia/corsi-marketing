@@ -1,0 +1,6 @@
+{
+  "name": "Digital Academy Hub",
+  "description": "Portale editoriale e comparativo per confrontare corsi online e manuali di digital marketing in lingua italiana.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
