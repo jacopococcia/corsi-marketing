@@ -1,12 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  AUTO_SYNC_ALLOWED_SOURCES,
   buildPersuasiveItalianDescription,
   computeNextWeeklyRun,
   DEFAULT_WEEKLY_SYNC_CONFIG,
   evaluateDigitalMarketingRelevance,
   extractCourseMetadataFromHtml,
   isWeeklySyncDue,
+  sanitizeWeeklySyncSources,
 } from './courseDiscovery';
 
 test('accepts authentic digital marketing courses across SEO, ads, copywriting, growth, personal branding and social', () => {
@@ -211,4 +213,12 @@ test('weekly schedule helpers compute 7-day cadence and due status accurately', 
     isWeeklySyncDue({ ...DEFAULT_WEEKLY_SYNC_CONFIG, enabled: false }, lastRun, new Date('2026-12-10T00:00:00.000Z')),
     false
   );
+});
+
+test('weekly automated discovery strictly excludes Udemy and allows only Corsi.it and Lezione Online', () => {
+  assert.deepEqual([...AUTO_SYNC_ALLOWED_SOURCES], ['corsi-it', 'lezione-online']);
+  assert.deepEqual(sanitizeWeeklySyncSources(['udemy']), ['corsi-it', 'lezione-online']);
+  assert.deepEqual(sanitizeWeeklySyncSources(['corsi-it', 'udemy']), ['corsi-it']);
+  assert.deepEqual(sanitizeWeeklySyncSources(['udemy', 'lezione-online', 'udemy']), ['lezione-online']);
+  assert.deepEqual(sanitizeWeeklySyncSources([]), ['corsi-it', 'lezione-online']);
 });

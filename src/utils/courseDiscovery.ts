@@ -611,11 +611,26 @@ export function buildPersuasiveItalianDescription(params: {
   return `${introByInstructor}${durationClause}, «${params.title}» offre un percorso pratico e strutturato nell’area ${topicsLabel}. Pensato per chi desidera passare dall’improvvisazione a un metodo replicabile, permette di approfondire strumenti e strategie operative direttamente sulla piattaforma ufficiale.`;
 }
 
+/**
+ * Automated weekly discovery is strictly limited to Corsi.it and Lezione Online.
+ * Udemy courses are intentionally excluded and must only be added manually by the user.
+ */
+export const AUTO_SYNC_ALLOWED_SOURCES = ['corsi-it', 'lezione-online'] as const;
+export type AutoSyncCourseSource = (typeof AUTO_SYNC_ALLOWED_SOURCES)[number];
+
+export function sanitizeWeeklySyncSources(sources?: readonly string[] | null): AutoSyncCourseSource[] {
+  const allowed = new Set<string>(AUTO_SYNC_ALLOWED_SOURCES);
+  const filtered = Array.from(
+    new Set((sources ?? []).filter((s): s is AutoSyncCourseSource => allowed.has(s)))
+  );
+  return filtered.length > 0 ? filtered : [...AUTO_SYNC_ALLOWED_SOURCES];
+}
+
 export const DEFAULT_WEEKLY_SYNC_CONFIG: WeeklySyncConfig = {
   enabled: true,
   intervalDays: 7,
   maxNewPerRun: 4,
-  sources: ['corsi-it', 'lezione-online'],
+  sources: [...AUTO_SYNC_ALLOWED_SOURCES],
 };
 
 export function computeNextWeeklyRun(

@@ -32,6 +32,7 @@ import {
   evaluateDigitalMarketingRelevance,
   extractCourseMetadataFromHtml,
   isWeeklySyncDue,
+  sanitizeWeeklySyncSources,
 } from './src/utils/courseDiscovery';
 import {
   buildLlmsFullTxt,
@@ -195,6 +196,11 @@ function loadSchedulerState(): PersistedSchedulerState {
     lastSummary: null,
   };
   const loaded = readJsonFile<PersistedSchedulerState>(SCHEDULER_FILE, fallback);
+  loaded.config = {
+    ...DEFAULT_WEEKLY_SYNC_CONFIG,
+    ...loaded.config,
+    sources: sanitizeWeeklySyncSources(loaded.config?.sources),
+  };
   if (!fs.existsSync(SCHEDULER_FILE)) {
     writeJsonFile(SCHEDULER_FILE, loaded);
   }
@@ -441,10 +447,8 @@ async function runWeeklyCourseSync(
   try {
     const existingUrlKeys = new Set(catalogState.courses.map((c) => normalizeUrlKey(c.originalUrl)));
     const existingSlugs = new Set(catalogState.courses.map((c) => c.slug.toLowerCase()));
-    const enabledSources: ('corsi-it' | 'lezione-online')[] =
-      schedulerState.config.sources.length > 0
-        ? schedulerState.config.sources
-        : ['corsi-it', 'lezione-online'];
+    // Strictly exclude Udemy from automated sync (Udemy courses are added manually by the user)
+    const enabledSources = sanitizeWeeklySyncSources(schedulerState.config.sources);
     const maxNewTotal = Math.min(12, Math.max(1, schedulerState.config.maxNewPerRun || 4));
     const perSourceLimit = Math.max(1, Math.ceil(maxNewTotal / enabledSources.length));
 
