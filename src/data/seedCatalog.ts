@@ -1,5 +1,6 @@
 import type { Book, Category, Course, ImportLog, Tag } from '../types/models';
 import { buildAmazonAffiliateUrl, buildCourseAffiliateUrl } from '../utils/affiliate';
+import { UDEMY_SEED_COURSES } from './udemyCourses';
 
 export const SEED_CATEGORIES: Category[] = [
   // 18 Main Categories from prompt Section 4.1
@@ -266,7 +267,7 @@ function makeImportedCourse(params: {
     originalDescription: params.originalDescription,
     rewrittenDescription: params.rewrittenDescription,
     editorialNote:
-      'Scheda editoriale redatta da Digital Academy Hub a partire dai dati pubblici della piattaforma. Verifica prezzo aggiornato, promozioni attive, programma integrale e condizioni dell’attestato direttamente sulla pagina ufficiale.',
+      'Scheda editoriale redatta da Corsi Digital Marketing online a partire dai dati pubblici della piattaforma. Verifica prezzo aggiornato, promozioni attive, programma integrale e condizioni dell’attestato direttamente sulla pagina ufficiale.',
     price: params.price,
     previousPrice: params.previousPrice ?? null,
     currency: 'EUR',
@@ -1514,6 +1515,7 @@ export const SEED_COURSES: Course[] = [
     isRecommended: false,
     updatedAt: '2026-11-27T08:40:00.000Z',
   }),
+  ...UDEMY_SEED_COURSES,
 ];
 
 function makeImportedBook(params: {
@@ -2093,6 +2095,18 @@ export const SEED_IMPORT_LOGS: ImportLog[] = [
     startedAt: '2026-11-27T10:00:00.000Z',
     completedAt: '2026-11-27T11:30:00.000Z',
     importedItems: 29,
+    updatedItems: 0,
+    skippedItems: 0,
+    failedItems: 0,
+    errors: [],
+  },
+  {
+    id: 'log-import-udemy-01',
+    source: 'udemy',
+    mode: 'manual-json',
+    startedAt: '2026-11-28T07:00:00.000Z',
+    completedAt: '2026-11-28T07:10:00.000Z',
+    importedItems: 48,
     updatedItems: 0,
     skippedItems: 0,
     failedItems: 0,

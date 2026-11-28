@@ -9,7 +9,7 @@ import { Breadcrumbs, ErrorState, LoadingState } from '../components/PortalPrimi
 export function CategoriesPage() {
   const { categories, mainCategories, courses, books, loading, error, reloadCatalog } = usePortal();
 
-  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://digitalacademyhub.example';
+  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://corsidigitalmarketingonline.example';
   const jsonLd = useMemo(
     () => buildCategoriesJsonLdGraph(origin, { categories, courses, books }),
     [origin, categories, courses, books]

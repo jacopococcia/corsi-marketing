@@ -957,6 +957,7 @@ export function AdminPage() {
                     >
                       <option value="corsi-it">Corsi.it (?ap_id=123147)</option>
                       <option value="lezione-online">Lezione Online (?ref=2593497)</option>
+                      <option value="udemy">Udemy (link affiliato diretto)</option>
                     </select>
                   </div>
                   <div className="sm:col-span-2">
@@ -1087,7 +1088,7 @@ export function AdminPage() {
               </button>
             </div>
             <p className="text-xs text-[#64748B]">
-              Verifica che ogni corso Corsi.it includa <code className="font-mono">ap_id=123147</code>, ogni corso Lezione Online includa <code className="font-mono">ref=2593497</code> e ogni libro Amazon Italia includa <code className="font-mono">tag=280177-21</code> su URL di prodotto validi.
+              Verifica che ogni corso Corsi.it includa <code className="font-mono">ap_id=123147</code>, ogni corso Lezione Online includa <code className="font-mono">ref=2593497</code>, ogni corso Udemy conservi intatto il proprio link affiliato e ogni libro Amazon Italia includa <code className="font-mono">tag=280177-21</code> su URL di prodotto validi.
             </p>
             {auditResult && (
               <div className="p-4 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-sm space-y-2">

@@ -133,6 +133,37 @@ function loadCatalog(): PersistedCatalog {
     dirty = true;
   }
 
+  // Merge any newly curated SEED_COURSES (e.g. Udemy batch) matched by ID or slug
+  // while preserving all existing courses (including weekly-synced courses).
+  const existingCourseIds = new Set(loaded.courses.map((c) => c.id));
+  const existingCourseSlugs = new Set(loaded.courses.map((c) => c.slug.toLowerCase()));
+  const missingSeedCourses = SEED_COURSES.filter(
+    (seedCourse) =>
+      !existingCourseIds.has(seedCourse.id) &&
+      !existingCourseSlugs.has(seedCourse.slug.toLowerCase())
+  );
+  if (missingSeedCourses.length > 0) {
+    loaded.courses = [...loaded.courses, ...missingSeedCourses];
+    const seedUdemyLog = SEED_IMPORT_LOGS.find((l) => l.id === 'log-import-udemy-01');
+    if (seedUdemyLog) {
+      const idx = loaded.importLogs.findIndex((l) => l.id === 'log-import-udemy-01');
+      if (idx >= 0) {
+        loaded.importLogs[idx] = { ...seedUdemyLog };
+      } else {
+        loaded.importLogs.push({ ...seedUdemyLog });
+      }
+    }
+    dirty = true;
+  }
+
+  // Normalize any legacy brand references in persisted course editorial notes
+  for (const course of loaded.courses) {
+    if (course.editorialNote && course.editorialNote.includes('Digital Academy Hub')) {
+      course.editorialNote = course.editorialNote.replace(/Digital Academy Hub/g, SITE_CONFIG.name);
+      dirty = true;
+    }
+  }
+
   if (dirty) {
     writeJsonFile(CATALOG_FILE, loaded);
   }
@@ -325,7 +356,7 @@ async function checkRobotsAllowed(targetUrl: URL): Promise<{ allowed: boolean; n
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 5000);
     const response = await fetch(robotsUrl.toString(), {
-      headers: { 'User-Agent': 'DigitalAcademyHubBot/1.0 (+editorial-catalog-checker)' },
+      headers: { 'User-Agent': 'CorsiDigitalMarketingOnlineBot/1.0 (+editorial-catalog-checker)' },
       signal: controller.signal,
     });
     clearTimeout(timeout);
@@ -371,7 +402,7 @@ async function fetchAllowedText(
   try {
     const response = await fetch(targetUrl.toString(), {
       headers: {
-        'User-Agent': 'DigitalAcademyHubBot/1.0 (+editorial-catalog-checker)',
+        'User-Agent': 'CorsiDigitalMarketingOnlineBot/1.0 (+editorial-catalog-checker)',
         Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9',
       },
       signal: controller.signal,
@@ -410,7 +441,7 @@ async function runWeeklyCourseSync(
   try {
     const existingUrlKeys = new Set(catalogState.courses.map((c) => normalizeUrlKey(c.originalUrl)));
     const existingSlugs = new Set(catalogState.courses.map((c) => c.slug.toLowerCase()));
-    const enabledSources: CourseSource[] =
+    const enabledSources: ('corsi-it' | 'lezione-online')[] =
       schedulerState.config.sources.length > 0
         ? schedulerState.config.sources
         : ['corsi-it', 'lezione-online'];
@@ -657,16 +688,19 @@ async function runWeeklyCourseSync(
   }
 }
 
-function sourceNameLabel(source: CourseSource): string {
-  return source === 'corsi-it' ? 'Corsi.it' : 'Lezione Online';
+function sourceNameLabel(source: CourseSource): 'Corsi.it' | 'Lezione Online' | 'Udemy' {
+  if (source === 'corsi-it') return 'Corsi.it';
+  if (source === 'lezione-online') return 'Lezione Online';
+  return 'Udemy';
 }
 
 // --- Zod Validation Schemas ---
 
 const courseInputSchema = z.object({
   title: z.string().trim().min(4).max(200),
-  source: z.enum(['corsi-it', 'lezione-online']),
+  source: z.enum(['corsi-it', 'lezione-online', 'udemy']),
   originalUrl: z.string().trim().url(),
+  affiliateUrl: z.string().trim().url().optional(),
   imageUrl: z.string().trim().max(500).optional().default(''),
   videoUrl: z.string().trim().max(500).nullable().optional().default(null),
   originalDescription: z.string().trim().max(3000).optional().default(''),
@@ -839,7 +873,7 @@ async function startServer() {
       const timeout = setTimeout(() => controller.abort(), 8000);
       const response = await fetch(targetUrl.toString(), {
         headers: {
-          'User-Agent': 'Mozilla/5.0 (compatible; DigitalAcademyHub/1.0)',
+          'User-Agent': 'Mozilla/5.0 (compatible; CorsiDigitalMarketingOnline/1.0)',
           Accept: 'text/html,application/xhtml+xml',
         },
         signal: controller.signal,
@@ -1096,7 +1130,7 @@ async function startServer() {
       return;
     }
     const data = parsed.data;
-    const affiliate = buildCourseAffiliateUrl(data.originalUrl, data.source);
+    const affiliate = buildCourseAffiliateUrl(data.originalUrl, data.source, data.affiliateUrl);
     if (!affiliate.valid || !affiliate.affiliateUrl) {
       res.status(400).json({ error: affiliate.error ?? 'URL corso non conforme.' });
       return;
@@ -1108,7 +1142,7 @@ async function startServer() {
       title: sanitizePlainText(data.title),
       slug: slugify(data.title),
       source: data.source,
-      sourceName: data.source === 'corsi-it' ? 'Corsi.it' : 'Lezione Online',
+      sourceName: sourceNameLabel(data.source),
       originalUrl: affiliate.originalUrl,
       affiliateUrl: affiliate.affiliateUrl,
       imageUrl: data.imageUrl || '/src/assets/images/course_seo_analytics_1795772185334.jpg',
@@ -1309,7 +1343,7 @@ async function startServer() {
       const timeout = setTimeout(() => controller.abort(), 8000);
       const response = await fetch(targetUrl.toString(), {
         headers: {
-          'User-Agent': 'DigitalAcademyHubBot/1.0 (+editorial-catalog-checker)',
+          'User-Agent': 'CorsiDigitalMarketingOnlineBot/1.0 (+editorial-catalog-checker)',
           Accept: 'text/html,application/xhtml+xml',
         },
         signal: controller.signal,
@@ -1399,7 +1433,7 @@ async function startServer() {
 
     for (const c of catalogState.courses) {
       checked += 1;
-      const check = buildCourseAffiliateUrl(c.originalUrl, c.source);
+      const check = buildCourseAffiliateUrl(c.originalUrl, c.source, c.affiliateUrl);
       if (!check.valid || check.affiliateUrl !== c.affiliateUrl) {
         issues.push(`Corso "${c.title}": ${check.error ?? 'URL affiliato non allineato.'}`);
       }

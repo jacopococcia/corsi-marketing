@@ -153,6 +153,7 @@ export function CourseFilters({
           <option value="all">Tutte le piattaforme</option>
           <option value="corsi-it">Corsi.it</option>
           <option value="lezione-online">Lezione Online</option>
+          <option value="udemy">Udemy</option>
         </select>
       </div>
 

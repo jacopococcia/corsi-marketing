@@ -152,15 +152,15 @@ export const HOW_TO_CHOOSE_STEPS: HowToStepEntry[] = [
     num: '05.',
     title: 'Controlla i dettagli sulla pagina ufficiale',
     detail:
-      'Prima di completare l’iscrizione sulla piattaforma partner (Corsi.it o Lezione Online), verifica prezzo aggiornato, eventuale attestato, data di revisione del programma e condizioni di accesso.',
+      'Prima di completare l’iscrizione sulla piattaforma partner (Corsi.it, Lezione Online o Udemy), verifica prezzo aggiornato, eventuale attestato, data di revisione del programma e condizioni di accesso.',
   },
 ];
 
 export const HOME_FAQS: FaqEntry[] = [
   {
-    question: 'Cos’è Digital Academy Hub e come funziona?',
+    question: 'Cos’è Corsi Digital Marketing online e come funziona?',
     answer:
-      'Digital Academy Hub è un portale editoriale e comparativo indipendente in lingua italiana dedicato alla formazione sul digital marketing. Ti permette di cercare, filtrare e confrontare corsi online (da Corsi.it e Lezione Online) e manuali cartacei verificati su Amazon Italia in un unico catalogo organizzato in 18 categorie.',
+      'Corsi Digital Marketing online è un portale editoriale e comparativo indipendente in lingua italiana dedicato alla formazione sul digital marketing. Ti permette di cercare, filtrare e confrontare corsi online (da Corsi.it, Lezione Online e Udemy) e manuali cartacei verificati su Amazon Italia in un unico catalogo organizzato in 18 categorie.',
   },
   {
     question: 'Quali ambiti del digital marketing sono coperti nel catalogo?',
@@ -168,9 +168,9 @@ export const HOME_FAQS: FaqEntry[] = [
       'Il catalogo copre 18 discipline operative: digital marketing strategico, SEO, SEM e Google Ads, Meta Ads e advertising, social media marketing e management, copywriting, content marketing, email marketing, personal branding, e-commerce, analytics e misurazione, marketing automation, creazione siti web, grafica e video, intelligenza artificiale applicata al marketing e soft skill digitali.',
   },
   {
-    question: 'Digital Academy Hub vende direttamente i corsi o i libri?',
+    question: 'Corsi Digital Marketing online vende direttamente i corsi o i libri?',
     answer:
-      'No. Il portale non effettua vendita diretta e non richiede registrazione per confrontare le schede o salvare i preferiti. I pulsanti di accesso rimandano tramite link affiliati alle pagine ufficiali di Corsi.it, Lezione Online e Amazon Italia, dove vanno sempre verificati prezzo aggiornato, programma completo e disponibilità.',
+      'No. Il portale non effettua vendita diretta e non richiede registrazione per confrontare le schede o salvare i preferiti. I pulsanti di accesso rimandano tramite link affiliati alle pagine ufficiali di Corsi.it, Lezione Online, Udemy e Amazon Italia, dove vanno sempre verificati prezzo aggiornato, programma completo e disponibilità.',
   },
   {
     question: 'Quali case editrici sono incluse nella sezione Guide e manuali?',

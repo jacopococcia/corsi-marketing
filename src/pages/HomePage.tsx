@@ -61,7 +61,7 @@ export function HomePage() {
   const homeGraph = useMemo(
     () =>
       buildHomeJsonLdGraph(
-        typeof window !== 'undefined' ? window.location.origin : 'https://digitalacademyhub.example',
+        typeof window !== 'undefined' ? window.location.origin : 'https://corsidigitalmarketingonline.example',
         { categories, courses, books }
       ),
     [categories, courses, books]
@@ -183,8 +183,9 @@ export function HomePage() {
           {/* Sources & Transparency Strip */}
           <div className="mt-10 pt-6 border-t border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#64748B]">
             <p>
-              Catalogo corsi acquisito da <strong className="text-[#0F172A] font-medium">Corsi.it</strong> e{' '}
-              <strong className="text-[#0F172A] font-medium">Lezione Online</strong> · Manuali via{' '}
+              Catalogo corsi acquisito da <strong className="text-[#0F172A] font-medium">Corsi.it</strong>,{' '}
+              <strong className="text-[#0F172A] font-medium">Lezione Online</strong> e{' '}
+              <strong className="text-[#0F172A] font-medium">Udemy</strong> · Manuali via{' '}
               <strong className="text-[#0F172A] font-medium">Amazon Italia</strong>.
             </p>
             <p className="text-[#475569]">

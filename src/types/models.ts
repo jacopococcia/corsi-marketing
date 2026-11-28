@@ -1,4 +1,4 @@
-export type CourseSource = 'corsi-it' | 'lezione-online';
+export type CourseSource = 'corsi-it' | 'lezione-online' | 'udemy';
 
 export type CourseLevel = 'Base' | 'Intermedio' | 'Avanzato' | 'Tutti i livelli';
 
@@ -29,7 +29,7 @@ export interface Course {
   title: string; // Titolo originale esatto, mai alterato
   slug: string;
   source: CourseSource;
-  sourceName: 'Corsi.it' | 'Lezione Online';
+  sourceName: 'Corsi.it' | 'Lezione Online' | 'Udemy';
   originalUrl: string;
   affiliateUrl: string;
   imageUrl: string;
@@ -108,7 +108,7 @@ export interface WeeklySyncConfig {
   enabled: boolean;
   intervalDays: number;
   maxNewPerRun: number;
-  sources: CourseSource[];
+  sources: ('corsi-it' | 'lezione-online')[];
 }
 
 export interface WeeklySyncSummary {

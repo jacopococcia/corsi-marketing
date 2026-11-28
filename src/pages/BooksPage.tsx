@@ -23,7 +23,7 @@ export function BooksPage() {
     [books, categories, query, categorySlug]
   );
 
-  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://digitalacademyhub.example';
+  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://corsidigitalmarketingonline.example';
   const jsonLd = useMemo(() => buildBooksJsonLdGraph(origin, books), [origin, books]);
 
   usePageMeta({

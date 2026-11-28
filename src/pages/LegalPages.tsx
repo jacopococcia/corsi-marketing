@@ -17,7 +17,7 @@ function LegalLayout({
   canonicalPath: string;
   children: React.ReactNode;
 }) {
-  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://digitalacademyhub.example';
+  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://corsidigitalmarketingonline.example';
   const jsonLd = useMemo(
     () =>
       buildStaticPageJsonLdGraph(
@@ -74,7 +74,7 @@ export function PrivacyPolicyPage() {
       <section className="space-y-2">
         <h2 className="font-display text-lg font-bold text-[#0F172A]">3. Link verso piattaforme esterne</h2>
         <p>
-          Cliccando sui pulsanti verso Corsi.it, Lezione Online o Amazon Italia l’utente lascia questo portale e accede a siti di terze parti regolati dalle rispettive informative privacy e cookie policy.
+          Cliccando sui pulsanti verso Corsi.it, Lezione Online, Udemy o Amazon Italia l’utente lascia questo portale e accede a siti di terze parti regolati dalle rispettive informative privacy e cookie policy.
         </p>
       </section>
       <section className="space-y-2">
@@ -174,7 +174,7 @@ export function AffiliateDisclaimerPage() {
   return (
     <LegalLayout
       title="Disclaimer Affiliazioni e Trasparenza"
-      description="Informativa trasparente sui programmi di affiliazione Corsi.it, Lezione Online e Amazon Italia."
+      description="Informativa trasparente sui programmi di affiliazione Corsi.it, Lezione Online, Udemy e Amazon Italia."
       canonicalPath="/disclaimer-affiliazioni"
     >
       <div className="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-[#0F172A] font-medium">
@@ -184,7 +184,7 @@ export function AffiliateDisclaimerPage() {
       <section className="space-y-2">
         <h2 className="font-display text-lg font-bold text-[#0F172A]">1. Programmi di affiliazione corsi</h2>
         <p>
-          Le schede dei corsi rimandano alle singole pagine ufficiali dei corsi su <strong>Corsi.it</strong> e <strong>Lezione Online</strong> mediante link affiliati dedicati, contrassegnati tecnicamente con <code className="font-mono text-xs">rel="noopener noreferrer sponsored"</code> e aperti in una nuova scheda del browser.
+          Le schede dei corsi rimandano alle singole pagine ufficiali dei corsi su <strong>Corsi.it</strong>, <strong>Lezione Online</strong> e <strong>Udemy</strong> mediante link affiliati dedicati, contrassegnati tecnicamente con <code className="font-mono text-xs">rel="noopener noreferrer sponsored"</code> e aperti in una nuova scheda del browser.
         </p>
         <p>
           L’eventuale commissione riconosciuta al portale non comporta alcun sovrapprezzo per l’utente. Le descrizioni editoriali distinguono chiaramente la sintesi redazionale dai dati provenienti dalla fonte e non promettono risultati economici o professionali garantiti.

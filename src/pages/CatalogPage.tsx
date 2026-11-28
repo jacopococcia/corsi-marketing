@@ -46,11 +46,13 @@ export function CatalogPage() {
     const qParam = searchParams.get('q') ?? '';
     const catParam = categorySlug ?? searchParams.get('categoria') ?? 'all';
     const levelParam = (searchParams.get('livello') as CourseFilterState['level']) || 'all';
+    const sourceParam = (searchParams.get('fonte') as CourseFilterState['source']) || 'all';
     setFilters((prev) => ({
       ...prev,
       query: qParam,
       categorySlug: catParam,
       level: levelParam,
+      source: sourceParam,
       subcategorySlug: catParam !== prev.categorySlug ? 'all' : prev.subcategorySlug,
     }));
     setPage(1);
@@ -67,7 +69,7 @@ export function CatalogPage() {
     }
   }, [activeCategory, trackEvent]);
 
-  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://digitalacademyhub.example';
+  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://corsidigitalmarketingonline.example';
   const pageTitle = activeCategory
     ? `Corsi di ${activeCategory.name} online`
     : 'Tutti i corsi di digital marketing';
@@ -163,8 +165,14 @@ export function CatalogPage() {
       items.push({ label: `Sottocategoria: ${name}`, clear: () => updateFilters({ subcategorySlug: 'all' }) });
     }
     if (filters.source !== 'all') {
+      const sourceLabel =
+        filters.source === 'corsi-it'
+          ? 'Corsi.it'
+          : filters.source === 'lezione-online'
+            ? 'Lezione Online'
+            : 'Udemy';
       items.push({
-        label: `Piattaforma: ${filters.source === 'corsi-it' ? 'Corsi.it' : 'Lezione Online'}`,
+        label: `Piattaforma: ${sourceLabel}`,
         clear: () => updateFilters({ source: 'all' }),
       });
     }

@@ -1,15 +1,15 @@
 export const SITE_CONFIG = {
-  name: 'Digital Academy Hub',
+  name: 'Corsi Digital Marketing online',
   claim: 'Trova il corso giusto per far crescere le tue competenze digitali.',
   heroHeadline: 'Impara il digital marketing con i corsi più interessanti online.',
   heroSubtitle:
     'Confronta corsi di SEO, social media, advertising, email marketing, personal branding e molto altro in un unico portale editoriale indipendente.',
-  metaTitle: 'Digital Academy Hub – Corsi e Manuali di Digital Marketing in Italia',
+  metaTitle: 'Corsi Digital Marketing online – Confronta Corsi e Manuali in Italia',
   metaDescription:
     'Confronta corsi online di SEO, social media, advertising, email marketing, personal branding e manuali italiani di digital marketing in un unico portale.',
   language: 'it',
   locale: 'it_IT',
-  contactEmail: 'redazione@digitalacademyhub.example',
+  contactEmail: 'redazione@corsidigitalmarketingonline.example',
   location: 'Italia',
   colors: {
     white: '#FFFFFF',
@@ -44,6 +44,12 @@ export const SITE_CONFIG = {
       paramValue: '2593497',
       allowedHosts: ['www.lezione-online.it', 'lezione-online.it'],
     },
+    udemy: {
+      source: 'udemy' as const,
+      name: 'Udemy',
+      baseUrl: 'https://www.udemy.com/',
+      allowedHosts: ['trk.udemy.com', 'www.udemy.com', 'udemy.com'],
+    },
     amazonIt: {
       name: 'Amazon Italia',
       baseUrl: 'https://www.amazon.it/',
@@ -57,7 +63,7 @@ export const SITE_CONFIG = {
     general:
       'Questo portale può contenere link affiliati. Se acquisti un prodotto o accedi a un servizio tramite alcuni link presenti sul sito, potremmo ricevere una commissione, senza costi aggiuntivi per te.',
     courses:
-      'Digital Academy Hub è un aggregatore editoriale e comparativo: non vende direttamente corsi. I pulsanti di accesso rimandano alle piattaforme ufficiali tramite link affiliati. Prezzi, programmi e disponibilità devono sempre essere verificati sulla pagina originale.',
+      'Corsi Digital Marketing online è un aggregatore editoriale e comparativo: non vende direttamente corsi. I pulsanti di accesso rimandano alle piattaforme ufficiali tramite link affiliati. Prezzi, programmi e disponibilità devono sempre essere verificati sulla pagina originale.',
     amazon:
       'Alcuni link presenti in questa pagina sono link affiliati Amazon Italia. In qualità di Affiliato Amazon, questo portale riceve un guadagno dagli acquisti idonei, senza costi aggiuntivi per te. Prezzi e disponibilità dei libri possono cambiare nel tempo e vanno verificati direttamente su Amazon.it.',
     demoNotice:

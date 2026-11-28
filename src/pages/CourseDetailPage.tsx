@@ -63,7 +63,7 @@ export function CourseDetailPage() {
     [course, categories]
   );
 
-  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://digitalacademyhub.example';
+  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://corsidigitalmarketingonline.example';
   const canonicalPath = course
     ? primaryCategory
       ? `/corsi/${primaryCategory.slug}/${course.slug}`

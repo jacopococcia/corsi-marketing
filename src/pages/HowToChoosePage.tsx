@@ -14,7 +14,7 @@ export function HowToChoosePage() {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [selectedLevel, setSelectedLevel] = useState<CourseLevel | 'all'>('all');
 
-  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://digitalacademyhub.example';
+  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://corsidigitalmarketingonline.example';
   const jsonLd = useMemo(() => buildHowToChooseJsonLdGraph(origin), [origin]);
 
   usePageMeta({

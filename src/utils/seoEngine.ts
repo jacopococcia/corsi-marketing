@@ -11,7 +11,7 @@ import type { Book, Category, Course } from '../types/models';
 
 export const DEFAULT_OG_IMAGE_PATH = '/src/assets/images/hero_digital_academy_1795772183193.jpg';
 export const DEFAULT_OG_IMAGE_ALT =
-  'Digital Academy Hub – Portale editoriale italiano di corsi online e manuali di digital marketing';
+  'Corsi Digital Marketing online – Portale editoriale italiano di corsi online e manuali di digital marketing';
 
 export interface SeoCatalogSnapshot {
   categories: Category[];
@@ -260,7 +260,12 @@ export function buildRichCourseSchema(
     provider: {
       '@type': 'Organization',
       name: course.sourceName,
-      sameAs: course.source === 'corsi-it' ? 'https://www.corsi.it/' : 'https://www.lezione-online.it/',
+      sameAs:
+        course.source === 'corsi-it'
+          ? 'https://www.corsi.it/'
+          : course.source === 'lezione-online'
+            ? 'https://www.lezione-online.it/'
+            : 'https://www.udemy.com/',
     },
     publisher: { '@id': `${base}/#organization` },
     hasCourseInstance: {
@@ -933,7 +938,7 @@ export function resolveRouteSeo(
       robots: INDEX_ROBOTS,
       ogType: 'website',
       ogImage: defaultOgImage,
-      ogImageAlt: 'Manuali e libri italiani di digital marketing selezionati da Digital Academy Hub',
+      ogImageAlt: 'Manuali e libri italiani di digital marketing selezionati da Corsi Digital Marketing online',
       jsonLd: buildBooksJsonLdGraph(base, activeBooks),
       noscriptHtml: buildNoscriptSummary(
         'Guide e manuali di digital marketing in italiano',
@@ -983,7 +988,7 @@ export function resolveRouteSeo(
       robots: INDEX_ROBOTS,
       ogType: 'article',
       ogImage: defaultOgImage,
-      ogImageAlt: 'Sezione editoriale e glossario di Digital Academy Hub',
+      ogImageAlt: 'Sezione editoriale e glossario di Corsi Digital Marketing online',
       jsonLd: buildEditorialJsonLdGraph(base),
       noscriptHtml: buildNoscriptSummary(
         'Guide pratiche, percorsi e glossario del digital marketing',
@@ -999,27 +1004,27 @@ export function resolveRouteSeo(
     '/privacy': {
       title: 'Informativa Privacy e Trattamento dei Dati',
       description:
-        'Informativa sul trattamento dei dati personali, archiviazione locale dei preferiti senza registrazione e diritti dell’interessato su Digital Academy Hub.',
+        'Informativa sul trattamento dei dati personali, archiviazione locale dei preferiti senza registrazione e diritti dell’interessato su Corsi Digital Marketing online.',
     },
     '/cookie-policy': {
       title: 'Cookie Policy e Gestione Preferenze',
       description:
-        'Dettagli sull’uso dello storage locale per preferiti, comparatore e statistiche aggregate con consenso esplicito su Digital Academy Hub.',
+        'Dettagli sull’uso dello storage locale per preferiti, comparatore e statistiche aggregate con consenso esplicito su Corsi Digital Marketing online.',
     },
     '/termini': {
       title: 'Termini e Condizioni di Utilizzo',
       description:
-        'Condizioni d’uso del portale editoriale comparativo Digital Academy Hub: natura informativa, link esterni e verifica su siti ufficiali.',
+        'Condizioni d’uso del portale editoriale comparativo Corsi Digital Marketing online: natura informativa, link esterni e verifica su siti ufficiali.',
     },
     '/disclaimer-affiliazioni': {
       title: 'Disclaimer Affiliazioni e Trasparenza Editoriale',
       description:
-        'Informativa trasparente sui programmi di affiliazione Corsi.it, Lezione Online e Amazon Italia adottati da Digital Academy Hub.',
+        'Informativa trasparente sui programmi di affiliazione Corsi.it, Lezione Online, Udemy e Amazon Italia adottati da Corsi Digital Marketing online.',
     },
     '/contatti': {
       title: 'Contatti e Segnalazioni Redazionali',
       description:
-        'Contatta la redazione di Digital Academy Hub per segnalare aggiornamenti, correzioni sui corsi o proporre risorse di digital marketing.',
+        'Contatta la redazione di Corsi Digital Marketing online per segnalare aggiornamenti, correzioni sui corsi o proporre risorse di digital marketing.',
       pageType: 'ContactPage',
     },
   };
@@ -1087,10 +1092,10 @@ export function resolveRouteSeo(
     ogType: 'website',
     ogImage: defaultOgImage,
     ogImageAlt: DEFAULT_OG_IMAGE_ALT,
-    jsonLd: buildStaticPageJsonLdGraph(base, '/', 'Pagina non trovata', 'Risorsa non disponibile su Digital Academy Hub.'),
+    jsonLd: buildStaticPageJsonLdGraph(base, '/', 'Pagina non trovata', 'Risorsa non disponibile su Corsi Digital Marketing online.'),
     noscriptHtml: buildNoscriptSummary(
       'Pagina non trovata',
-      'La pagina richiesta non esiste o è stata spostata. Esplora i corsi e i manuali di Digital Academy Hub.',
+      'La pagina richiesta non esiste o è stata spostata. Esplora i corsi e i manuali di Corsi Digital Marketing online.',
       base
     ),
   };
@@ -1151,7 +1156,7 @@ export function injectSeoIntoHtml(htmlTemplate: string, seo: RouteSeoPayload): s
 export function buildRobotsTxt(origin: string): string {
   const base = normalizeOrigin(origin);
   return [
-    '# Digital Academy Hub – robots.txt (SEO / GEO / AEO)',
+    '# Corsi Digital Marketing online – robots.txt (SEO / GEO / AEO)',
     'User-agent: *',
     'Allow: /',
     'Disallow: /admin',
@@ -1287,7 +1292,7 @@ export function buildLlmsTxt(origin: string, catalog: SeoCatalogSnapshot): strin
   const lines: string[] = [
     `# ${SITE_CONFIG.name}`,
     '',
-    `> Portale editoriale e comparativo indipendente in lingua italiana dedicato alla selezione e al confronto di corsi online di digital marketing (Corsi.it e Lezione Online) e manuali italiani verificati su Amazon Italia. Catalogo attivo: ${activeCourses.length} corsi e ${activeBooks.length} manuali in ${mainCategories.length} categorie.`,
+    `> Portale editoriale e comparativo indipendente in lingua italiana dedicato alla selezione e al confronto di corsi online di digital marketing (Corsi.it, Lezione Online e Udemy) e manuali italiani verificati su Amazon Italia. Catalogo attivo: ${activeCourses.length} corsi e ${activeBooks.length} manuali in ${mainCategories.length} categorie.`,
     '',
     '## Informazioni editoriali e trasparenza',
     `- [Home](${base}/): Panoramica del portale, ricerca corsi, categorie principali e FAQ.`,

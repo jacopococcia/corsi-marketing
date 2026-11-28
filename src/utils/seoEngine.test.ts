@@ -15,7 +15,7 @@ import {
   type SeoCatalogSnapshot,
 } from './seoEngine';
 
-const ORIGIN = 'https://digitalacademyhub.it';
+const ORIGIN = 'https://corsidigitalmarketingonline.it';
 const CATALOG: SeoCatalogSnapshot = {
   categories: SEED_CATEGORIES,
   courses: SEED_COURSES,
@@ -131,7 +131,7 @@ test('robots.txt, sitemap.xml, llms.txt, and llms-full.txt output valid SEO/GEO/
   assert.ok(!sitemap.includes('/confronta'));
 
   const llms = buildLlmsTxt(ORIGIN, CATALOG);
-  assert.ok(llms.includes('# Digital Academy Hub'));
+  assert.ok(llms.includes('# Corsi Digital Marketing online'));
   assert.ok(llms.includes(`${ORIGIN}/llms-full.txt`));
   assert.ok(llms.includes('Hoepli'));
   assert.ok(llms.includes('Il Mulino'));

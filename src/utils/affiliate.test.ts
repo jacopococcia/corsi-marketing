@@ -42,13 +42,31 @@ test('Lezione Online affiliate URL appends ref=2593497 to specific course path',
   );
 });
 
-test('Rejects bare homepage URLs for both course providers', () => {
+test('Udemy preserves pre-tagged trk.udemy.com affiliate URL verbatim without appending any tag', () => {
+  const res = buildCourseAffiliateUrl(
+    'https://www.udemy.com/course/web-marketing-40-il-corso-completo-di-digital-marketing/',
+    'udemy',
+    'https://trk.udemy.com/2RvjkG'
+  );
+  assert.equal(res.valid, true);
+  assert.equal(
+    res.originalUrl,
+    'https://www.udemy.com/course/web-marketing-40-il-corso-completo-di-digital-marketing/'
+  );
+  assert.equal(res.affiliateUrl, 'https://trk.udemy.com/2RvjkG');
+  assert.equal(res.affiliateUrl?.includes('?'), false);
+});
+
+test('Rejects bare homepage URLs for all course providers', () => {
   const corsiHome = buildCourseAffiliateUrl('https://www.corsi.it/', 'corsi-it');
   const lezioneHome = buildCourseAffiliateUrl('https://www.lezione-online.it/', 'lezione-online');
+  const udemyHome = buildCourseAffiliateUrl('https://www.udemy.com/', 'udemy', 'https://trk.udemy.com/');
   assert.equal(corsiHome.valid, false);
   assert.equal(corsiHome.affiliateUrl, null);
   assert.equal(lezioneHome.valid, false);
   assert.equal(lezioneHome.affiliateUrl, null);
+  assert.equal(udemyHome.valid, false);
+  assert.equal(udemyHome.affiliateUrl, null);
 });
 
 test('Rejects mismatched domains and unsafe protocols', () => {

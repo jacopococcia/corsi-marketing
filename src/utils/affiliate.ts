@@ -28,7 +28,8 @@ function hasSpecificPath(pathname: string): boolean {
 }
 
 /**
- * Builds an affiliate URL for Corsi.it (?ap_id=123147) or Lezione Online (?ref=2593497).
+ * Builds or validates an affiliate URL for Corsi.it (?ap_id=123147), Lezione Online (?ref=2593497),
+ * or Udemy (pre-tagged coupon affiliate links on trk.udemy.com preserved verbatim without adding tags).
  * Enforces:
  * - HTTPS only (blocks javascript:, data:, http:)
  * - Exact domain match with the declared source
@@ -37,7 +38,8 @@ function hasSpecificPath(pathname: string): boolean {
  */
 export function buildCourseAffiliateUrl(
   rawOriginalUrl: string,
-  source: CourseSource
+  source: CourseSource,
+  prebuiltAffiliateUrl?: string
 ): AffiliateBuildResult {
   const parsed = isSafeHttpsUrl(rawOriginalUrl);
   if (!parsed) {
@@ -46,6 +48,54 @@ export function buildCourseAffiliateUrl(
       originalUrl: rawOriginalUrl,
       affiliateUrl: null,
       error: 'URL non valido o protocollo HTTPS mancante.',
+    };
+  }
+
+  if (source === 'udemy') {
+    const udemy = SITE_CONFIG.affiliate.udemy;
+    const origHost = parsed.hostname.toLowerCase();
+    if (!(udemy.allowedHosts as readonly string[]).includes(origHost)) {
+      return {
+        valid: false,
+        originalUrl: rawOriginalUrl,
+        affiliateUrl: null,
+        error: `Il dominio ${origHost} non corrisponde alla fonte ${udemy.name}.`,
+      };
+    }
+    if (!hasSpecificPath(parsed.pathname)) {
+      return {
+        valid: false,
+        originalUrl: rawOriginalUrl,
+        affiliateUrl: null,
+        error: 'Specifica l’URL del singolo corso Udemy, non la homepage generica.',
+      };
+    }
+
+    const rawAffiliate = prebuiltAffiliateUrl?.trim() || rawOriginalUrl.trim();
+    const parsedAffiliate = isSafeHttpsUrl(rawAffiliate);
+    if (!parsedAffiliate) {
+      return {
+        valid: false,
+        originalUrl: rawOriginalUrl,
+        affiliateUrl: null,
+        error: 'URL affiliato Udemy non valido o protocollo HTTPS mancante.',
+      };
+    }
+    const affHost = parsedAffiliate.hostname.toLowerCase();
+    if (!(udemy.allowedHosts as readonly string[]).includes(affHost) || !hasSpecificPath(parsedAffiliate.pathname)) {
+      return {
+        valid: false,
+        originalUrl: rawOriginalUrl,
+        affiliateUrl: null,
+        error: 'Il link affiliato Udemy deve puntare a una risorsa valida su trk.udemy.com o udemy.com.',
+      };
+    }
+
+    // Preserve pre-tagged Udemy coupon affiliate link verbatim without appending any extra tag
+    return {
+      valid: true,
+      originalUrl: rawOriginalUrl.trim(),
+      affiliateUrl: rawAffiliate,
     };
   }
 

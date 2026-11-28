@@ -25,17 +25,17 @@ export function Header() {
         Salta al contenuto principale
       </a>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3 sm:gap-6 lg:gap-8">
         {/* Zone 1: Single-element Brand Wordmark */}
         <Link
           to="/"
-          className="font-display text-lg font-bold tracking-tight text-[#0F172A] hover:text-[#0369A1] transition-colors whitespace-nowrap shrink-0"
+          className="font-display text-[15px] sm:text-lg font-bold tracking-tight text-[#0F172A] hover:text-[#0369A1] transition-colors whitespace-nowrap shrink-0"
         >
           {SITE_CONFIG.name}
         </Link>
 
         {/* Zone 2: Clean single-line typography navigation */}
-        <nav aria-label="Navigazione principale" className="hidden lg:flex items-center gap-7">
+        <nav aria-label="Navigazione principale" className="hidden lg:flex items-center gap-6">
           {NAV_ITEMS.map((item) => (
             <NavLink
               key={item.to}
@@ -54,11 +54,11 @@ export function Header() {
         </nav>
 
         {/* Zone 3: Single Primary Utility Action (+ mobile drawer toggle) */}
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <Link
             to="/preferiti"
             aria-label={`Preferiti (${favoriteIds.length} corsi salvati)`}
-            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#0F172A] bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg hover:border-[#38BDF8] hover:text-[#0369A1] transition-colors whitespace-nowrap shrink-0 min-h-[40px]"
+            className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 text-sm font-medium text-[#0F172A] bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg hover:border-[#38BDF8] hover:text-[#0369A1] transition-colors whitespace-nowrap shrink-0 min-h-[40px]"
           >
             <Bookmark className="w-4 h-4 text-[#0369A1]" aria-hidden="true" />
             <span>Preferiti</span>

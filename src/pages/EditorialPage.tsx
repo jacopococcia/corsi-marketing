@@ -10,7 +10,7 @@ export function EditorialPage() {
   const [glossaryQuery, setGlossaryQuery] = useState('');
   const [glossaryCategory, setGlossaryCategory] = useState('Tutte');
 
-  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://digitalacademyhub.example';
+  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://corsidigitalmarketingonline.example';
   const jsonLd = useMemo(() => buildEditorialJsonLdGraph(origin), [origin]);
 
   usePageMeta({
