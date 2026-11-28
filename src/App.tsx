@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom';
 import { PortalProvider, usePortal } from './context/PortalContext';
 import { usePageMeta } from './hooks/usePageMeta';
+import { getRouterBasename } from './utils/basePath';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { CompareDrawer } from './components/CompareDrawer';
@@ -107,7 +108,7 @@ function AppShell() {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={getRouterBasename()}>
       <PortalProvider>
         <AppShell />
       </PortalProvider>

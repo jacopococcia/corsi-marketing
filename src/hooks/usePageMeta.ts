@@ -6,6 +6,7 @@ import {
   DEFAULT_OG_IMAGE_PATH,
   toAbsoluteUrl,
 } from '../utils/seoEngine';
+import { getPublicSiteOrigin } from '../utils/basePath';
 
 export interface PageMetaOptions {
   title: string;
@@ -57,9 +58,11 @@ export function usePageMeta({
       ? title
       : `${title} – ${SITE_CONFIG.name}`;
     const cleanDesc = clampMetaDescription(description);
-    const origin = window.location.origin;
-    const canonicalHref = `${origin}${canonicalPath ?? window.location.pathname}`;
-    const resolvedImage = toAbsoluteUrl(ogImage || DEFAULT_OG_IMAGE_PATH, origin);
+    const siteOrigin = getPublicSiteOrigin();
+    const canonicalHref = canonicalPath
+      ? `${siteOrigin}${canonicalPath}`
+      : `${window.location.origin}${window.location.pathname}`;
+    const resolvedImage = toAbsoluteUrl(ogImage || DEFAULT_OG_IMAGE_PATH, siteOrigin);
     const resolvedImageAlt = ogImageAlt || DEFAULT_OG_IMAGE_ALT;
 
     document.title = fullTitle;

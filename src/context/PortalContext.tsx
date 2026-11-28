@@ -1,5 +1,7 @@
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { SEED_BOOKS, SEED_CATEGORIES, SEED_COURSES, SEED_TAGS } from '../data/seedCatalog';
 import type { Book, Category, Course, Tag } from '../types/models';
+import { getBaseUrl, resolvePublicAssetUrl } from '../utils/basePath';
 
 const FAVORITES_KEY = 'dah_favorites_v1';
 const COMPARE_KEY = 'dah_compare_v1';
@@ -73,20 +75,64 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
   const [compareDrawerOpen, setCompareDrawerOpen] = useState<boolean>(false);
   const [consentStatus, setConsentState] = useState<ConsentStatus>(() => readStoredConsent());
   const [noticeMessage, setNoticeMessage] = useState<string | null>(null);
+  const hasBackendApiRef = useRef<boolean>(false);
 
   const reloadCatalog = useCallback(async () => {
     setLoading(true);
     setError(null);
-    try {
-      const res = await fetch('/api/catalog');
-      if (!res.ok) {
-        throw new Error('Impossibile caricare il catalogo in questo momento.');
-      }
-      const data = await res.json();
+
+    const applyPayload = (data: {
+      categories?: Category[];
+      tags?: Tag[];
+      courses?: Course[];
+      books?: Book[];
+    }) => {
       setCategories(data.categories ?? []);
       setTags(data.tags ?? []);
       setCourses(data.courses ?? []);
       setBooks(data.books ?? []);
+    };
+
+    const isSubpathStaticBuild = getBaseUrl() !== '/';
+
+    try {
+      // 1. Live full-stack Express API (only when deployed at root '/')
+      if (!isSubpathStaticBuild) {
+        try {
+          const res = await fetch('/api/catalog');
+          const contentType = res.headers.get('content-type') || '';
+          if (res.ok && contentType.includes('application/json')) {
+            const data = await res.json();
+            hasBackendApiRef.current = true;
+            applyPayload(data);
+            return;
+          }
+        } catch {
+          // Fall through to static catalog.json
+        }
+      }
+
+      // 2. Static generated catalog.json (GitHub Pages / CDN hosting)
+      hasBackendApiRef.current = false;
+      try {
+        const staticRes = await fetch(resolvePublicAssetUrl('/catalog.json'));
+        const contentType = staticRes.headers.get('content-type') || '';
+        if (staticRes.ok && contentType.includes('application/json')) {
+          const staticData = await staticRes.json();
+          applyPayload(staticData);
+          return;
+        }
+      } catch {
+        // Fall through to bundled seed catalog
+      }
+
+      // 3. Guaranteed client-side bundled fallback
+      applyPayload({
+        categories: SEED_CATEGORIES,
+        tags: SEED_TAGS,
+        courses: SEED_COURSES.filter((c) => c.isActive),
+        books: SEED_BOOKS.filter((b) => b.isActive),
+      });
     } catch (err) {
       setError(
         err instanceof Error
@@ -171,7 +217,7 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
       query?: string;
       categorySlug?: string;
     }) => {
-      if (consentStatus !== 'accepted') return;
+      if (consentStatus !== 'accepted' || !hasBackendApiRef.current) return;
       void fetch('/api/analytics/event', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

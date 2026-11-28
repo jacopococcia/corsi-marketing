@@ -5,6 +5,7 @@ import { usePortal } from '../context/PortalContext';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { formatEuroPrice, formatItalianDate } from '../utils/catalog';
 import { buildCourseDetailJsonLdGraph, clampMetaDescription } from '../utils/seoEngine';
+import { getBaseUrl, getPublicSiteOrigin } from '../utils/basePath';
 import { getSafeVideoMedia, isSafeExternalHref } from '../utils/affiliate';
 import { SafeImage } from '../components/SafeImage';
 import { CompareButton, CourseCard, FavoriteButton } from '../components/CourseCard';
@@ -37,10 +38,19 @@ export function CourseDetailPage() {
       return;
     }
     if (videoMedia.kind !== 'api-preview') return;
+    if (getBaseUrl() !== '/') {
+      setVideoFailed(true);
+      return;
+    }
 
     const controller = new AbortController();
     fetch(videoMedia.endpoint, { signal: controller.signal })
-      .then((res) => (res.ok ? res.json() : Promise.reject(new Error('Preview non disponibile'))))
+      .then((res) => {
+        const ct = res.headers.get('content-type') || '';
+        return res.ok && ct.includes('application/json')
+          ? res.json()
+          : Promise.reject(new Error('Preview non disponibile'));
+      })
       .then((data: { mp4Url?: string; posterUrl?: string }) => {
         if (data.mp4Url) {
           setResolvedMp4Url(data.mp4Url);
@@ -63,7 +73,7 @@ export function CourseDetailPage() {
     [course, categories]
   );
 
-  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://corsidigitalmarketingonline.example';
+  const origin = getPublicSiteOrigin();
   const canonicalPath = course
     ? primaryCategory
       ? `/corsi/${primaryCategory.slug}/${course.slug}`

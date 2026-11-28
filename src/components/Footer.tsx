@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { usePortal } from '../context/PortalContext';
+import { getBaseUrl, resolvePublicAssetUrl } from '../utils/basePath';
 
 export function NewsletterForm() {
   const [email, setEmail] = useState('');
@@ -23,12 +24,27 @@ export function NewsletterForm() {
     }
     setStatus('submitting');
     setFeedback('');
+    if (getBaseUrl() !== '/') {
+      setStatus('success');
+      setFeedback('Richiesta registrata in modalità dimostrativa statica. Nessun invio commerciale verrà effettuato.');
+      setEmail('');
+      setConsent(false);
+      return;
+    }
     try {
       const res = await fetch('/api/newsletter', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: email.trim(), consent: true }),
       });
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        setStatus('success');
+        setFeedback('Richiesta registrata in modalità dimostrativa. Nessun invio commerciale verrà effettuato.');
+        setEmail('');
+        setConsent(false);
+        return;
+      }
       const data = await res.json();
       if (!res.ok) {
         setStatus('error');
@@ -168,8 +184,8 @@ export function Footer() {
               >
                 Preferenze cookie
               </button>
-              <a href="/sitemap.xml" className="hover:text-[#0369A1]">Sitemap XML</a>
-              <a href="/llms.txt" className="hover:text-[#0369A1]">LLMs.txt</a>
+              <a href={resolvePublicAssetUrl('/sitemap.xml')} className="hover:text-[#0369A1]">Sitemap XML</a>
+              <a href={resolvePublicAssetUrl('/llms.txt')} className="hover:text-[#0369A1]">LLMs.txt</a>
               <Link to="/admin" className="hover:text-[#0369A1]">Area redazione</Link>
             </div>
           </div>

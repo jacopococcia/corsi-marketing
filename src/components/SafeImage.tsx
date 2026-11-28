@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { BookOpen } from 'lucide-react';
+import { resolvePublicAssetUrl } from '../utils/basePath';
 
 interface SafeImageProps {
   src: string | null | undefined;
@@ -24,7 +25,9 @@ export function SafeImage({
 }: SafeImageProps) {
   const [failed, setFailed] = useState(false);
 
-  if (!src || failed) {
+  const resolvedSrc = resolvePublicAssetUrl(src);
+
+  if (!resolvedSrc || failed) {
     return (
       <div
         role="img"
@@ -42,7 +45,7 @@ export function SafeImage({
   return (
     <div className={`overflow-hidden bg-[#F8FAFC] ${aspectClass} ${className}`}>
       <img
-        src={src}
+        src={resolvedSrc}
         alt={alt}
         loading={eager ? 'eager' : 'lazy'}
         decoding="async"
