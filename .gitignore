@@ -8,3 +8,5 @@ coverage/
 !.env.example
 data/admin.json
 data/analytics.json
+data/newsletter.json
+

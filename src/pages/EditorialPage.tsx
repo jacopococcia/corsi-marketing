@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { EDITORIAL_ARTICLES, GLOSSARY_TERMS } from '../data/editorialContent';
 import { usePageMeta } from '../hooks/usePageMeta';
+import { getPublicSiteOrigin } from '../utils/basePath';
 import { buildEditorialJsonLdGraph } from '../utils/seoEngine';
 import { Breadcrumbs } from '../components/PortalPrimitives';
 
@@ -10,7 +11,7 @@ export function EditorialPage() {
   const [glossaryQuery, setGlossaryQuery] = useState('');
   const [glossaryCategory, setGlossaryCategory] = useState('Tutte');
 
-  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://corsidigitalmarketingonline.example';
+  const origin = getPublicSiteOrigin();
   const jsonLd = useMemo(() => buildEditorialJsonLdGraph(origin), [origin]);
 
   usePageMeta({

@@ -4,6 +4,7 @@ import { ArrowRight, BookOpen, Compass } from 'lucide-react';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { usePortal } from '../context/PortalContext';
 import { usePageMeta } from '../hooks/usePageMeta';
+import { getPublicSiteOrigin } from '../utils/basePath';
 import { buildHomeJsonLdGraph } from '../utils/seoEngine';
 import { EDITORIAL_ARTICLES, HOME_FAQS } from '../data/editorialContent';
 import { SearchBar } from '../components/SearchBar';
@@ -60,10 +61,7 @@ export function HomePage() {
 
   const homeGraph = useMemo(
     () =>
-      buildHomeJsonLdGraph(
-        typeof window !== 'undefined' ? window.location.origin : 'https://corsidigitalmarketingonline.example',
-        { categories, courses, books }
-      ),
+      buildHomeJsonLdGraph(getPublicSiteOrigin(), { categories, courses, books }),
     [categories, courses, books]
   );
 

@@ -125,13 +125,14 @@ export function buildOrganizationSchema(origin: string): Record<string, unknown>
     '@type': 'Organization',
     '@id': `${base}/#organization`,
     name: SITE_CONFIG.name,
+    alternateName: ['Corsi di Marketing Digitale Online', 'Corsidigitalmarketing.com'],
     url: `${base}/`,
     logo: {
       '@type': 'ImageObject',
       url: toAbsoluteUrl(DEFAULT_OG_IMAGE_PATH, base),
     },
     description:
-      'Portale editoriale e comparativo indipendente in lingua italiana dedicato a corsi online e manuali di digital marketing.',
+      'Portale editoriale e comparativo indipendente in lingua italiana dedicato ai corsi di marketing digitale online e ai manuali di digital marketing.',
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'editorial support',
@@ -144,7 +145,9 @@ export function buildOrganizationSchema(origin: string): Record<string, unknown>
     },
     publishingPrinciples: `${base}/disclaimer-affiliazioni`,
     knowsAbout: [
+      'Marketing Digitale',
       'Digital Marketing',
+      'Corsi di Marketing Digitale Online',
       'SEO (Search Engine Optimization)',
       'GEO (Generative Engine Optimization)',
       'AEO (Answer Engine Optimization)',
@@ -155,7 +158,10 @@ export function buildOrganizationSchema(origin: string): Record<string, unknown>
       'Email Marketing e Marketing Automation',
       'E-commerce e CRO',
       'Web Analytics e Google Analytics 4',
+      'Intelligenza Artificiale applicata al Marketing',
+      'Affiliate Marketing',
       'Personal Branding',
+      'Formazione Digitale Online in Italia',
     ],
   };
 }
@@ -211,6 +217,29 @@ export function buildFaqPageSchema(faqs: FaqEntry[], pageUrl?: string): Record<s
       },
     })),
   };
+}
+
+/**
+ * Generates factual, category-specific AEO FAQs synced 1:1 between visible Category UI and FAQPage JSON-LD.
+ */
+export function buildCategoryFaqs(category: Category, courses: Course[]): FaqEntry[] {
+  const platforms = Array.from(new Set(courses.map((c) => c.sourceName))).join(', ');
+  const levels = Array.from(new Set(courses.map((c) => c.level).filter(Boolean))).join(', ');
+  const count = courses.length;
+
+  return [
+    {
+      question: `Quali corsi di ${category.name} online in italiano sono inclusi nel catalogo?`,
+      answer:
+        count > 0
+          ? `Nella sezione ${category.name} sono raccolti ${count} corsi online di marketing digitale in lingua italiana selezionati da ${platforms}. Ogni scheda permette di confrontare programma, livello${levels ? ` (${levels})` : ''}, durata stimata e piattaforma di erogazione.`
+          : `La sezione ${category.name} raccoglie corsi online e risorse formative di marketing digitale in italiano dedicati a questa disciplina, con link diretto alle piattaforme ufficiali.`,
+    },
+    {
+      question: `Come scegliere il miglior corso di ${category.name} per il proprio livello?`,
+      answer: `Per scegliere il corso di ${category.name} più adatto, valuta prima il tuo livello di partenza (Base, Intermedio o Avanzato), confronta gli argomenti pratici del programma, verifica il formato di fruizione (video on-demand o live) e controlla sulla pagina ufficiale eventuale attestato e aggiornamento dei contenuti.`,
+    },
+  ];
 }
 
 export function buildHowToSchema(origin: string): Record<string, unknown> {
@@ -308,6 +337,20 @@ export function buildRichCourseSchema(
   if (course.certificate === true) {
     schema.educationalCredentialAwarded = 'Attestato di partecipazione (verificare dettagli sulla piattaforma ufficiale)';
   }
+  schema.audience = {
+    '@type': 'EducationalAudience',
+    educationalRole: 'student',
+    audienceType: course.level
+      ? `Studenti, freelance e professionisti di livello ${course.level}`
+      : 'Studenti, freelance, imprenditori e professionisti del marketing digitale',
+  };
+  schema.keywords = [
+    ...courseCategories.map((c) => c.name),
+    'corso di marketing digitale',
+    'corso digital marketing online',
+    'corso online in italiano',
+    course.sourceName,
+  ];
   if (course.price !== null && Number.isFinite(course.price)) {
     schema.offers = {
       '@type': 'Offer',
@@ -458,6 +501,7 @@ export function buildCatalogJsonLdGraph(
           name: course.title,
         })),
       },
+      ...(activeCategory ? [buildFaqPageSchema(buildCategoryFaqs(activeCategory, activeCourses), pageUrl)] : []),
     ],
   };
 }
@@ -728,36 +772,70 @@ export function buildStaticPageJsonLdGraph(
   };
 }
 
+interface PrerenderSection {
+  heading: string;
+  paragraphs?: string[];
+  listItems?: string[];
+  links?: { label: string; href: string; meta?: string }[];
+}
+
 function buildNoscriptSummary(
   h1: string,
   summary: string,
   origin: string,
-  links: { label: string; href: string }[] = []
+  links: { label: string; href: string; meta?: string }[] = [],
+  extraSections: PrerenderSection[] = []
 ): string {
   const base = normalizeOrigin(origin);
   const navLinks = [
     { label: 'Home', href: '/' },
-    { label: 'Tutti i corsi', href: '/corsi' },
+    { label: 'Tutti i corsi di marketing digitale', href: '/corsi' },
     { label: 'Categorie', href: '/categorie' },
-    { label: 'Guide e manuali', href: '/guide-e-manuali' },
-    { label: 'Come scegliere', href: '/come-scegliere' },
+    { label: 'Guide e manuali in italiano', href: '/guide-e-manuali' },
+    { label: 'Come scegliere un corso', href: '/come-scegliere' },
     { label: 'Editoriale e glossario', href: '/editoriale' },
+    { label: 'Contatti', href: '/contatti' },
     { label: 'Sitemap XML', href: '/sitemap.xml' },
     { label: 'LLMs.txt', href: '/llms.txt' },
   ];
-  const itemLinksHtml =
-    links.length > 0
-      ? `<ul>${links
-          .slice(0, 20)
-          .map((l) => `<li><a href="${escapeHtmlAttr(toAbsoluteUrl(l.href, base))}">${escapeHtmlAttr(l.label)}</a></li>`)
+
+  const renderLinks = (items: { label: string; href: string; meta?: string }[], limit = 80) =>
+    items.length > 0
+      ? `<ul>${items
+          .slice(0, limit)
+          .map(
+            (l) =>
+              `<li><a href="${escapeHtmlAttr(toAbsoluteUrl(l.href, base))}">${escapeHtmlAttr(l.label)}</a>${
+                l.meta ? ` — ${escapeHtmlAttr(l.meta)}` : ''
+              }</li>`
+          )
           .join('')}</ul>`
       : '';
 
-  return `<noscript data-seo-fallback="true"><main><h1>${escapeHtmlAttr(h1)}</h1><p>${escapeHtmlAttr(
+  const sectionsHtml = extraSections
+    .map((sec) => {
+      const pHtml = (sec.paragraphs ?? []).map((p) => `<p>${escapeHtmlAttr(p)}</p>`).join('');
+      const liHtml =
+        sec.listItems && sec.listItems.length > 0
+          ? `<ul>${sec.listItems.map((it) => `<li>${escapeHtmlAttr(it)}</li>`).join('')}</ul>`
+          : '';
+      const lHtml = sec.links ? renderLinks(sec.links, 80) : '';
+      return `<section><h2>${escapeHtmlAttr(sec.heading)}</h2>${pHtml}${liHtml}${lHtml}</section>`;
+    })
+    .join('');
+
+  const itemLinksHtml = renderLinks(links, 80);
+
+  // Rendered directly inside #root so zero-JS AI crawlers (OAI-SearchBot, PerplexityBot, ClaudeBot, GPTBot)
+  // and Search Engine Wave-1 indexers read complete semantic HTML without stripping <noscript>.
+  // React cleanly replaces #root on client mount via createRoot().
+  return `<div data-seo-prerender="true"><main><h1>${escapeHtmlAttr(h1)}</h1><p>${escapeHtmlAttr(
     summary
-  )}</p>${itemLinksHtml}<nav aria-label="Navigazione portale"><ul>${navLinks
+  )}</p>${itemLinksHtml}${sectionsHtml}<nav aria-label="Navigazione portale"><ul>${navLinks
     .map((l) => `<li><a href="${escapeHtmlAttr(toAbsoluteUrl(l.href, base))}">${escapeHtmlAttr(l.label)}</a></li>`)
-    .join('')}</ul></nav></main></noscript>`;
+    .join('')}</ul></nav></main></div><noscript data-seo-fallback="true"><p>${escapeHtmlAttr(
+    SITE_CONFIG.name
+  )} – portale editoriale italiano di corsi di marketing digitale e manuali.</p></noscript>`;
 }
 
 const INDEX_ROBOTS = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
@@ -783,6 +861,7 @@ export function resolveRouteSeo(
   // 1. Homepage
   if (pathname === '/') {
     const activeCourses = catalog.courses.filter((c) => c.isActive);
+    const mainCats = catalog.categories.filter((c) => c.parentId === null && c.isActive);
     return {
       statusCode: 200,
       title: SITE_CONFIG.metaTitle,
@@ -796,21 +875,37 @@ export function resolveRouteSeo(
       jsonLd: buildHomeJsonLdGraph(base, catalog),
       noscriptHtml: buildNoscriptSummary(
         SITE_CONFIG.heroHeadline,
-        SITE_CONFIG.metaDescription,
+        SITE_CONFIG.heroSubtitle,
         base,
-        activeCourses.slice(0, 12).map((c) => ({
+        activeCourses.slice(0, 18).map((c) => ({
           label: `${c.title} (${c.sourceName})`,
           href: getCourseCanonicalPath(c, catalog.categories),
-        }))
+          meta: [c.level, c.duration, c.format].filter(Boolean).join(' · '),
+        })),
+        [
+          {
+            heading: 'Categorie di corsi di marketing digitale online',
+            links: mainCats.map((cat) => ({
+              label: `Corsi di ${cat.name}`,
+              href: `/categorie/${cat.slug}`,
+              meta: cat.description,
+            })),
+          },
+          {
+            heading: 'Domande frequenti sui corsi di marketing digitale online',
+            listItems: HOME_FAQS.map((f) => `${f.question} ${f.answer}`),
+          },
+        ]
       ),
     };
   }
 
   // 2. Full Course Catalog (/corsi)
   if (pathname === '/corsi') {
-    const title = `Tutti i corsi di digital marketing online – ${SITE_CONFIG.name}`;
+    const activeCourses = catalog.courses.filter((c) => c.isActive);
+    const title = `Corsi di Marketing Digitale Online (${activeCourses.length}) – ${SITE_CONFIG.name}`;
     const description = clampMetaDescription(
-      `Confronta ${catalog.courses.filter((c) => c.isActive).length} corsi online di SEO, social media, Google Ads, Meta Ads, copywriting, email marketing ed e-commerce in italiano.`
+      `Confronta ${activeCourses.length} corsi di marketing digitale online in italiano: SEO, social media, Google Ads, Meta Ads, AI, copywriting, email marketing ed e-commerce.`
     );
     return {
       statusCode: 200,
@@ -824,24 +919,23 @@ export function resolveRouteSeo(
       ogImageAlt: DEFAULT_OG_IMAGE_ALT,
       jsonLd: buildCatalogJsonLdGraph(base, catalog),
       noscriptHtml: buildNoscriptSummary(
-        'Tutti i corsi di digital marketing online',
+        'Tutti i corsi di marketing digitale online',
         description,
         base,
-        catalog.courses
-          .filter((c) => c.isActive)
-          .map((c) => ({
-            label: `${c.title} – ${c.sourceName}`,
-            href: getCourseCanonicalPath(c, catalog.categories),
-          }))
+        activeCourses.map((c) => ({
+          label: `${c.title} – ${c.sourceName}`,
+          href: getCourseCanonicalPath(c, catalog.categories),
+          meta: [c.level, c.duration, c.format].filter(Boolean).join(' · '),
+        }))
       ),
     };
   }
 
   // 3. Categories Hub (/categorie)
   if (pathname === '/categorie') {
-    const title = `Categorie e sottocategorie del digital marketing – ${SITE_CONFIG.name}`;
+    const title = `Categorie Corsi Marketing Digitale – ${SITE_CONFIG.name}`;
     const description = clampMetaDescription(
-      'Esplora tutte le 18 categorie del digital marketing: SEO, social media, Google Ads, Meta Ads, copywriting, email marketing, e-commerce e analytics.'
+      'Esplora tutte le 18 categorie di corsi di marketing digitale: SEO, social media, Google Ads, Meta Ads, AI, copywriting, email marketing, e-commerce e analytics.'
     );
     const mainCats = catalog.categories.filter((c) => c.parentId === null && c.isActive);
     return {
@@ -856,10 +950,14 @@ export function resolveRouteSeo(
       ogImageAlt: DEFAULT_OG_IMAGE_ALT,
       jsonLd: buildCategoriesJsonLdGraph(base, catalog),
       noscriptHtml: buildNoscriptSummary(
-        'Categorie e tassonomia del digital marketing',
+        'Categorie e tassonomia del marketing digitale',
         description,
         base,
-        mainCats.map((cat) => ({ label: cat.name, href: `/categorie/${cat.slug}` }))
+        mainCats.map((cat) => ({
+          label: `Corsi di ${cat.name}`,
+          href: `/categorie/${cat.slug}`,
+          meta: cat.description,
+        }))
       ),
     };
   }
@@ -871,9 +969,10 @@ export function resolveRouteSeo(
     const category = catalog.categories.find((c) => c.slug === catSlug && c.isActive);
     if (category) {
       const catCourses = catalog.courses.filter((c) => c.isActive && c.categoryIds.includes(category.id));
-      const title = `Corsi di ${category.name} online in italiano – ${SITE_CONFIG.name}`;
+      const catFaqs = buildCategoryFaqs(category, catCourses);
+      const title = `Corsi di ${category.name} online in italiano – Marketing Digitale`;
       const description = clampMetaDescription(
-        `${category.description} Confronta programmi, durata, livello e piattaforme dei corsi di ${category.name}.`
+        `${category.description} Confronta ${catCourses.length} corsi online di ${category.name} per programma, durata, livello e piattaforma.`
       );
       return {
         statusCode: 200,
@@ -893,7 +992,14 @@ export function resolveRouteSeo(
           catCourses.map((c) => ({
             label: `${c.title} (${c.sourceName})`,
             href: getCourseCanonicalPath(c, catalog.categories),
-          }))
+            meta: [c.level, c.duration, c.rewrittenDescription].filter(Boolean).join(' · '),
+          })),
+          [
+            {
+              heading: `Domande frequenti sui corsi di ${category.name}`,
+              listItems: catFaqs.map((f) => `${f.question} ${f.answer}`),
+            },
+          ]
         ),
       };
     }
@@ -908,6 +1014,17 @@ export function resolveRouteSeo(
       const canonicalPath = getCourseCanonicalPath(course, catalog.categories);
       const title = `${course.title} – ${SITE_CONFIG.name}`;
       const description = clampMetaDescription(course.rewrittenDescription);
+      const courseCats = catalog.categories.filter((c) => course.categoryIds.includes(c.id));
+      const metaFacts = [
+        `Piattaforma: ${course.sourceName}`,
+        course.level ? `Livello: ${course.level}` : null,
+        course.duration ? `Durata: ${course.duration}` : null,
+        course.format ? `Formato: ${course.format}` : null,
+        course.instructor ? `Docente: ${course.instructor}` : null,
+        `Lingua: ${course.language}`,
+        course.certificate === true ? 'Attestato: previsto (verificare sulla piattaforma ufficiale)' : null,
+      ].filter((x): x is string => Boolean(x));
+
       return {
         statusCode: 200,
         title,
@@ -919,10 +1036,33 @@ export function resolveRouteSeo(
         ogImage: toAbsoluteUrl(course.imageUrl, base),
         ogImageAlt: `${course.title} – corso online su ${course.sourceName}`,
         jsonLd: buildCourseDetailJsonLdGraph(base, course, catalog.categories),
-        noscriptHtml: buildNoscriptSummary(course.title, course.rewrittenDescription, base, [
-          { label: `Vai al corso su ${course.sourceName}`, href: course.affiliateUrl },
-          { label: 'Torna al catalogo corsi', href: '/corsi' },
-        ]),
+        noscriptHtml: buildNoscriptSummary(
+          course.title,
+          course.rewrittenDescription,
+          base,
+          [
+            { label: `Vai al corso su ${course.sourceName}`, href: course.affiliateUrl },
+            ...courseCats.map((cat) => ({
+              label: `Altri corsi di ${cat.name}`,
+              href: `/categorie/${cat.slug}`,
+            })),
+            { label: 'Torna al catalogo corsi', href: '/corsi' },
+          ],
+          [
+            {
+              heading: 'Dettagli del corso',
+              listItems: metaFacts,
+            },
+            ...(course.syllabus.length > 0
+              ? [
+                  {
+                    heading: 'Programma e argomenti principali',
+                    listItems: course.syllabus,
+                  },
+                ]
+              : []),
+          ]
+        ),
       };
     }
   }
@@ -930,9 +1070,9 @@ export function resolveRouteSeo(
   // 6. Books (/guide-e-manuali)
   if (pathname === '/guide-e-manuali') {
     const activeBooks = catalog.books.filter((b) => b.isActive);
-    const title = `Guide e manuali di digital marketing in italiano – ${SITE_CONFIG.name}`;
+    const title = `Libri e Manuali di Marketing Digitale – ${SITE_CONFIG.name}`;
     const description = clampMetaDescription(
-      `Selezione di ${activeBooks.length} libri e manuali italiani su SEO, social media, copywriting, ads ed e-commerce: Apogeo, Flaccovio, Hoepli, Tecniche Nuove, Maggioli, LSWR e Il Mulino.`
+      `Selezione di ${activeBooks.length} libri e manuali italiani di marketing digitale su SEO, social media, copywriting, ads ed e-commerce: Apogeo, Flaccovio, Hoepli e Il Mulino.`
     );
     return {
       statusCode: 200,
@@ -943,15 +1083,16 @@ export function resolveRouteSeo(
       robots: INDEX_ROBOTS,
       ogType: 'website',
       ogImage: defaultOgImage,
-      ogImageAlt: 'Manuali e libri italiani di digital marketing selezionati da Corsi Digital Marketing online',
+      ogImageAlt: 'Manuali e libri italiani di marketing digitale selezionati da Corsi Digital Marketing online',
       jsonLd: buildBooksJsonLdGraph(base, activeBooks),
       noscriptHtml: buildNoscriptSummary(
-        'Guide e manuali di digital marketing in italiano',
+        'Guide e manuali di marketing digitale in italiano',
         description,
         base,
         activeBooks.map((b) => ({
           label: `${b.title} – ${b.author}${b.publisher ? ` (${b.publisher})` : ''}`,
           href: `/guide-e-manuali#${b.slug}`,
+          meta: b.description,
         }))
       ),
     };
@@ -959,9 +1100,9 @@ export function resolveRouteSeo(
 
   // 7. How To Choose (/come-scegliere)
   if (pathname === '/come-scegliere') {
-    const title = `Come scegliere un corso di digital marketing – ${SITE_CONFIG.name}`;
+    const title = `Come scegliere un corso di marketing digitale – ${SITE_CONFIG.name}`;
     const description = clampMetaDescription(
-      'Percorso guidato in 5 passaggi per scegliere il corso di digital marketing più adatto al tuo livello, obiettivo professionale e formato di studio.'
+      'Guida pratica in 5 passaggi per scegliere il corso di marketing digitale online più adatto al tuo livello, obiettivo professionale e formato di studio.'
     );
     return {
       statusCode: 200,
@@ -972,17 +1113,32 @@ export function resolveRouteSeo(
       robots: INDEX_ROBOTS,
       ogType: 'article',
       ogImage: defaultOgImage,
-      ogImageAlt: 'Guida in 5 passaggi per scegliere un corso di digital marketing',
+      ogImageAlt: 'Guida in 5 passaggi per scegliere un corso di marketing digitale',
       jsonLd: buildHowToChooseJsonLdGraph(base),
-      noscriptHtml: buildNoscriptSummary('Come scegliere il corso di digital marketing giusto', description, base),
+      noscriptHtml: buildNoscriptSummary(
+        'Come scegliere il corso di marketing digitale giusto',
+        description,
+        base,
+        [{ label: 'Esplora tutti i corsi online', href: '/corsi' }],
+        [
+          {
+            heading: 'I 5 passaggi per scegliere il corso giusto',
+            listItems: HOW_TO_CHOOSE_STEPS.map((s) => `${s.num} ${s.title}: ${s.detail}`),
+          },
+          {
+            heading: 'Domande frequenti sulla scelta del corso',
+            listItems: HOW_TO_CHOOSE_FAQS.map((f) => `${f.question} ${f.answer}`),
+          },
+        ]
+      ),
     };
   }
 
   // 8. Editorial & Glossary (/editoriale)
   if (pathname === '/editoriale') {
-    const title = `Guide pratiche, percorsi e glossario digital marketing – ${SITE_CONFIG.name}`;
+    const title = `Guide, Percorsi e Glossario Marketing Digitale – ${SITE_CONFIG.name}`;
     const description = clampMetaDescription(
-      'Percorsi di studio per principianti e professionisti, confronti tra formati e glossario essenziale di SEO, GEO, AEO, Google Ads, CRO e analytics.'
+      'Percorsi di studio per principianti e professionisti del marketing digitale, confronti tra formati e glossario essenziale di SEO, GEO, AEO, Google Ads, CRO e analytics.'
     );
     return {
       statusCode: 200,
@@ -996,10 +1152,20 @@ export function resolveRouteSeo(
       ogImageAlt: 'Sezione editoriale e glossario di Corsi Digital Marketing online',
       jsonLd: buildEditorialJsonLdGraph(base),
       noscriptHtml: buildNoscriptSummary(
-        'Guide pratiche, percorsi e glossario del digital marketing',
+        'Guide pratiche, percorsi e glossario del marketing digitale',
         description,
         base,
-        EDITORIAL_ARTICLES.map((a) => ({ label: a.title, href: `/editoriale#${a.slug}` }))
+        EDITORIAL_ARTICLES.map((a) => ({ label: a.title, href: `/editoriale#${a.slug}`, meta: a.summary })),
+        [
+          ...EDITORIAL_ARTICLES.map((article) => ({
+            heading: article.title,
+            paragraphs: [article.summary, ...article.sections.map((s) => `${s.heading}: ${s.body}`)],
+          })),
+          {
+            heading: 'Glossario essenziale del marketing digitale (SEO, GEO, AEO, Advertising, Analytics)',
+            listItems: GLOSSARY_TERMS.map((g) => `${g.term} (${g.category}): ${g.definition}`),
+          },
+        ]
       ),
     };
   }
@@ -1150,7 +1316,12 @@ export function injectSeoIntoHtml(htmlTemplate: string, seo: RouteSeoPayload): s
     out = out.replace('</head>', `    ${seoHeadBlock}\n  </head>`);
   }
 
-  // Inject zero-JS crawler fallback inside <div id="root"> (cleanly replaced when React mounts via createRoot)
+  // Normalize relative discovery links so nested routes always point to root
+  out = out
+    .replace(/href="\.\/sitemap\.xml"/g, 'href="/sitemap.xml"')
+    .replace(/href="\.\/llms\.txt"/g, 'href="/llms.txt"');
+
+  // Inject zero-JS crawler prerender inside <div id="root"> (cleanly replaced when React mounts via createRoot)
   out = out.replace('<div id="root"></div>', `<div id="root">${seo.noscriptHtml}</div>`);
   return out;
 }
@@ -1160,43 +1331,32 @@ export function injectSeoIntoHtml(htmlTemplate: string, seo: RouteSeoPayload): s
  */
 export function buildRobotsTxt(origin: string): string {
   const base = normalizeOrigin(origin);
+  const sharedDisallows = ['Disallow: /admin', 'Disallow: /api/', 'Disallow: /preferiti', 'Disallow: /confronta'];
+  const aiCrawlers = [
+    'Googlebot',
+    'Bingbot',
+    'OAI-SearchBot',
+    'ChatGPT-User',
+    'GPTBot',
+    'PerplexityBot',
+    'ClaudeBot',
+    'Google-Extended',
+    'Applebot-Extended',
+  ];
+
+  const blocks = aiCrawlers.flatMap((agent) => [`User-agent: ${agent}`, 'Allow: /', ...sharedDisallows, '']);
+
   return [
     '# Corsi Digital Marketing online – robots.txt (SEO / GEO / AEO)',
     'User-agent: *',
     'Allow: /',
-    'Disallow: /admin',
-    'Disallow: /api/',
-    'Disallow: /preferiti',
-    'Disallow: /confronta',
+    ...sharedDisallows,
     '',
-    '# Generative & Answer Engine Crawlers (explicitly welcome on editorial/catalog content)',
-    'User-agent: OAI-SearchBot',
-    'Allow: /',
-    'Disallow: /admin',
-    'Disallow: /api/',
-    '',
-    'User-agent: ChatGPT-User',
-    'Allow: /',
-    'Disallow: /admin',
-    'Disallow: /api/',
-    '',
-    'User-agent: PerplexityBot',
-    'Allow: /',
-    'Disallow: /admin',
-    'Disallow: /api/',
-    '',
-    'User-agent: ClaudeBot',
-    'Allow: /',
-    'Disallow: /admin',
-    'Disallow: /api/',
-    '',
-    'User-agent: Google-Extended',
-    'Allow: /',
-    'Disallow: /admin',
-    'Disallow: /api/',
-    '',
+    '# Search, Generative & Answer Engine Crawlers (explicitly welcome on editorial/catalog content)',
+    ...blocks,
     `Sitemap: ${base}/sitemap.xml`,
     `# AI Knowledge Index: ${base}/llms.txt`,
+    `# AI Full Catalog: ${base}/llms-full.txt`,
     '',
   ].join('\n');
 }
@@ -1295,19 +1455,19 @@ export function buildLlmsTxt(origin: string, catalog: SeoCatalogSnapshot): strin
   const publishers = Array.from(new Set(activeBooks.map((b) => b.publisher).filter(Boolean)));
 
   const lines: string[] = [
-    `# ${SITE_CONFIG.name}`,
+    `# ${SITE_CONFIG.name} (Corsi di Marketing Digitale Online)`,
     '',
-    `> Portale editoriale e comparativo indipendente in lingua italiana dedicato alla selezione e al confronto di corsi online di digital marketing (Corsi.it, Lezione Online e Udemy) e manuali italiani verificati su Amazon Italia. Catalogo attivo: ${activeCourses.length} corsi e ${activeBooks.length} manuali in ${mainCategories.length} categorie.`,
+    `> Portale editoriale e comparativo indipendente in lingua italiana dedicato alla selezione e al confronto di corsi di marketing digitale online (Corsi.it, Lezione Online e Udemy) e manuali italiani verificati su Amazon Italia. Catalogo attivo: ${activeCourses.length} corsi e ${activeBooks.length} manuali in ${mainCategories.length} categorie.`,
     '',
     '## Informazioni editoriali e trasparenza',
-    `- [Home](${base}/): Panoramica del portale, ricerca corsi, categorie principali e FAQ.`,
-    `- [Catalogo completo corsi](${base}/corsi): Tutti i ${activeCourses.length} corsi online di digital marketing filtrabili per disciplina, livello, durata, formato e piattaforma.`,
+    `- [Home](${base}/): Panoramica del portale, ricerca corsi di marketing digitale, categorie principali e FAQ.`,
+    `- [Catalogo completo corsi](${base}/corsi): Tutti i ${activeCourses.length} corsi di marketing digitale online filtrabili per disciplina, livello, durata, formato e piattaforma.`,
     `- [Guide e manuali in italiano](${base}/guide-e-manuali): ${activeBooks.length} libri e manuali di riferimento editi da ${publishers.join(', ')}.`,
     `- [Come scegliere un corso](${base}/come-scegliere): Metodo pratico in 5 passaggi per valutare programmi, formati e attestati.`,
     `- [Sezione editoriale e glossario](${base}/editoriale): Percorsi per principianti e professionisti e glossario con ${GLOSSARY_TERMS.length} termini (inclusi SEO, GEO, AEO, CRO, GA4).`,
     `- [Disclaimer affiliazioni](${base}/disclaimer-affiliazioni): Informativa trasparente sui programmi di affiliazione (nessuna vendita diretta; prezzi e disponibilità sempre da verificare sui siti ufficiali).`,
     '',
-    '## Categorie di digital marketing',
+    '## Categorie di marketing digitale',
     ...mainCategories.map((cat) => `- [${cat.name}](${base}/categorie/${cat.slug}): ${cat.description}`),
     '',
     '## Risorse machine-readable',
@@ -1329,11 +1489,11 @@ export function buildLlmsFullTxt(origin: string, catalog: SeoCatalogSnapshot): s
   const catMap = new Map(catalog.categories.map((c) => [c.id, c.name]));
 
   const lines: string[] = [
-    `# ${SITE_CONFIG.name} – Catalogo Completo per Motori AI (GEO / AEO)`,
+    `# ${SITE_CONFIG.name} – Catalogo Completo Corsi di Marketing Digitale per Motori AI (GEO / AEO)`,
     '',
     `> Fonte: ${base}/ · Lingua: Italiano (it-IT) · Modello: portale editoriale comparativo indipendente con link affiliati trasparenti. Prezzi, programmi e disponibilità vanno sempre verificati sulla piattaforma ufficiale di destinazione.`,
     '',
-    `## Corsi online di digital marketing (${activeCourses.length})`,
+    `## Corsi online di digital marketing e marketing digitale (${activeCourses.length})`,
     '',
   ];
 

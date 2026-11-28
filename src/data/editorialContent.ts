@@ -182,6 +182,16 @@ export const HOME_FAQS: FaqEntry[] = [
     answer:
       'In ogni scheda corso e nella tabella di confronto fino a 4 corsi indichiamo se l’attestato è previsto, insieme a livello, durata stimata, formato (on-demand, live o misto) e docente. Prima dell’iscrizione consigliamo sempre di confermare requisiti ed eventuale certificazione direttamente sulla piattaforma ufficiale del corso.',
   },
+  {
+    question: 'Quali sono i migliori corsi di marketing digitale online per iniziare da zero?',
+    answer:
+      'Per iniziare da zero nel marketing digitale conviene partire da un corso introduttivo di livello Base che spieghi strategia, canali organici e a pagamento, funnel e metriche principali, per poi scegliere una prima specializzazione operativa tra SEO, Social Media Marketing, Copywriting, Google Ads, Meta Ads o Intelligenza Artificiale applicata al marketing. Su Corsi Digital Marketing online puoi filtrare subito i percorsi per livello Base e confrontare programmi e durata.',
+  },
+  {
+    question: 'Quanto dura e come scegliere un corso di marketing digitale online in italiano?',
+    answer:
+      'La durata dei corsi di marketing digitale online varia in genere da 2–5 ore per moduli verticali su un singolo strumento fino a 15–40+ ore per percorsi completi. Per scegliere bene confronta sempre il programma dettagliato, la data di aggiornamento su strumenti come GA4, Google Ads e Meta Ads, la modalità di fruizione (video on-demand o live) e il rapporto tra ore pratiche e obiettivi professionali.',
+  },
 ];
 
 export const HOW_TO_CHOOSE_FAQS: FaqEntry[] = [

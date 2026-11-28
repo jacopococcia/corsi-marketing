@@ -8,14 +8,16 @@ import type {
   Course,
   CourseSource,
   ImportLog,
+  NewsletterAdminOverview,
   WeeklySyncStatus,
 } from '../types/models';
 import { usePortal } from '../context/PortalContext';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { formatItalianDate } from '../utils/catalog';
 import { Breadcrumbs, LoadingState } from '../components/PortalPrimitives';
+import { AdminNewsletterPanel } from '../components/AdminNewsletterPanel';
 
-type AdminTab = 'courses' | 'books' | 'import' | 'audit';
+type AdminTab = 'courses' | 'books' | 'import' | 'newsletter' | 'audit';
 
 export function AdminPage() {
   const { reloadCatalog } = usePortal();
@@ -75,6 +77,7 @@ export function AdminPage() {
 
   const [auditResult, setAuditResult] = useState<{ checked: number; issues: string[] } | null>(null);
   const [scheduler, setScheduler] = useState<WeeklySyncStatus | null>(null);
+  const [newsletter, setNewsletter] = useState<NewsletterAdminOverview | null>(null);
   const [syncRunning, setSyncRunning] = useState(false);
   const [savingSchedule, setSavingSchedule] = useState(false);
 
@@ -114,6 +117,7 @@ export function AdminPage() {
       setImportLogs(data.importLogs ?? []);
       setAnalytics(data.analytics ?? null);
       setScheduler(data.scheduler ?? null);
+      setNewsletter(data.newsletter ?? null);
     } catch {
       setErrorMessage('Errore nel caricamento dei dati redazionali.');
     }
@@ -495,6 +499,7 @@ export function AdminPage() {
             { id: 'courses', label: `Corsi (${courses.length})` },
             { id: 'books', label: `Libri (${books.length})` },
             { id: 'import', label: 'Importazione e Sync' },
+            { id: 'newsletter', label: `Newsletter (${newsletter?.activeCount ?? 0})` },
             { id: 'audit', label: 'Link Audit e Statistiche' },
           ] as const
         ).map((item) => (
@@ -1144,6 +1149,23 @@ export function AdminPage() {
             )}
           </div>
         </div>
+      )}
+
+      {/* TAB 5: Newsletter Subscribers & Monthly Digest */}
+      {tab === 'newsletter' && newsletter && token && (
+        <AdminNewsletterPanel
+          token={token}
+          overview={newsletter}
+          onRefresh={setNewsletter}
+          onStatus={(msg) => {
+            setErrorMessage(null);
+            setStatusMessage(msg);
+          }}
+          onError={(msg) => {
+            setStatusMessage(null);
+            setErrorMessage(msg);
+          }}
+        />
       )}
     </div>
   );

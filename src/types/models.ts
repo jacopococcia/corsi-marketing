@@ -186,3 +186,57 @@ export interface AnalyticsSummary {
   topCategories: { slug: string; count: number }[];
   topSearches: { query: string; count: number }[];
 }
+
+export interface NewsletterSubscriber {
+  id: string;
+  email: string;
+  status: 'active' | 'unsubscribed';
+  subscribedAt: string;
+  unsubscribedAt: string | null;
+  lastDigestSentAt: string | null;
+  consentVersion: string;
+  sourcePath: string;
+}
+
+export interface NewsletterDigestConfig {
+  enabled: boolean;
+  intervalDays: number;
+  windowDays: number;
+}
+
+export interface NewsletterDigestItem {
+  id: string;
+  kind: 'course' | 'book';
+  title: string;
+  shortDescription: string;
+  url: string;
+  sourceLabel: string;
+  createdAt: string;
+}
+
+export interface NewsletterDigestRun {
+  id: string;
+  runAt: string;
+  trigger: 'scheduled' | 'manual' | 'cron-webhook';
+  status: 'sent' | 'skipped-no-new-items' | 'skipped-no-subscribers' | 'skipped-smtp-unconfigured' | 'partial-error';
+  subject: string;
+  itemCount: number;
+  recipientCount: number;
+  sentCount: number;
+  failedCount: number;
+  note: string;
+}
+
+export interface NewsletterAdminOverview {
+  subscribers: NewsletterSubscriber[];
+  activeCount: number;
+  unsubscribedCount: number;
+  config: NewsletterDigestConfig;
+  smtpConfigured: boolean;
+  alertRecipient: string;
+  lastRunAt: string | null;
+  nextRunAt: string | null;
+  previewItems: NewsletterDigestItem[];
+  recentRuns: NewsletterDigestRun[];
+}
+

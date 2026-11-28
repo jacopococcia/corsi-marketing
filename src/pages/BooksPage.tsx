@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { usePortal } from '../context/PortalContext';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { filterBooks } from '../utils/catalog';
+import { getPublicSiteOrigin } from '../utils/basePath';
 import { buildBooksJsonLdGraph } from '../utils/seoEngine';
 import { SearchBar } from '../components/SearchBar';
 import { BookCard } from '../components/BookCard';
@@ -23,7 +24,7 @@ export function BooksPage() {
     [books, categories, query, categorySlug]
   );
 
-  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://corsidigitalmarketingonline.example';
+  const origin = getPublicSiteOrigin();
   const jsonLd = useMemo(() => buildBooksJsonLdGraph(origin, books), [origin, books]);
 
   usePageMeta({

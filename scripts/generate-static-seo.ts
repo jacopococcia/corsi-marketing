@@ -7,6 +7,9 @@ import {
   buildLlmsTxt,
   buildRobotsTxt,
   buildSitemapXml,
+  getCourseCanonicalPath,
+  injectSeoIntoHtml,
+  resolveRouteSeo,
 } from '../src/utils/seoEngine';
 
 interface StaticCatalogPayload {
@@ -16,14 +19,18 @@ interface StaticCatalogPayload {
   books: Book[];
 }
 
+const DEFAULT_PRODUCTION_ORIGIN = 'https://corsidigitalmarketing.com';
+
 function resolveStaticOrigin(): string {
   const explicitOrigin = process.env.SITE_ORIGIN?.trim();
   if (explicitOrigin && /^https?:\/\//i.test(explicitOrigin)) {
     return explicitOrigin.replace(/\/+$/, '');
   }
-  const appUrl = process.env.APP_URL?.trim();
-  if (appUrl && /^https?:\/\//i.test(appUrl) && !appUrl.includes('MY_APP_URL')) {
-    return appUrl.replace(/\/+$/, '');
+  if (
+    fs.existsSync(path.resolve(process.cwd(), 'CNAME')) ||
+    fs.existsSync(path.resolve(process.cwd(), 'public/CNAME'))
+  ) {
+    return DEFAULT_PRODUCTION_ORIGIN;
   }
   if (process.env.GITHUB_ACTIONS === 'true' && process.env.GITHUB_REPOSITORY) {
     const [owner, repo] = process.env.GITHUB_REPOSITORY.split('/');
@@ -33,7 +40,7 @@ function resolveStaticOrigin(): string {
         : `https://${owner}.github.io/${repo}`;
     }
   }
-  return 'https://corsidigitalmarketing.com';
+  return DEFAULT_PRODUCTION_ORIGIN;
 }
 
 function loadMergedCatalog(): StaticCatalogPayload {
@@ -78,6 +85,12 @@ function loadMergedCatalog(): StaticCatalogPayload {
   };
 }
 
+function writePrerenderedFile(distDir: string, relativeFile: string, html: string) {
+  const fullPath = path.join(distDir, relativeFile);
+  fs.mkdirSync(path.dirname(fullPath), { recursive: true });
+  fs.writeFileSync(fullPath, html, 'utf-8');
+}
+
 function main() {
   const distDir = path.resolve(process.cwd(), 'dist');
   if (!fs.existsSync(distDir)) {
@@ -91,10 +104,72 @@ function main() {
   // 1. Disable Jekyll processing on GitHub Pages
   fs.writeFileSync(path.join(distDir, '.nojekyll'), '', 'utf-8');
 
-  // 2. Copy built index.html to 404.html so client-side BrowserRouter deep links work on GitHub Pages
+  // 2. Pre-render every indexable route with route-specific <title>, <meta>, canonical, hreflang,
+  //    Schema.org JSON-LD @graph, and zero-JS semantic HTML so GitHub Pages returns HTTP 200
+  //    for all sitemap URLs and AI crawlers (OAI-SearchBot, PerplexityBot, ClaudeBot) read full content.
   const distIndex = path.join(distDir, 'index.html');
+  let prerenderedCount = 0;
+
   if (fs.existsSync(distIndex)) {
-    fs.copyFileSync(distIndex, path.join(distDir, '404.html'));
+    const baseTemplate = fs.readFileSync(distIndex, 'utf-8');
+
+    // 404 fallback for unmatched SPA routes on GitHub Pages
+    const notFoundSeo = resolveRouteSeo('/404', {}, origin, catalog);
+    writePrerenderedFile(distDir, '404.html', injectSeoIntoHtml(baseTemplate, notFoundSeo));
+
+    // Homepage (/)
+    const homeSeo = resolveRouteSeo('/', {}, origin, catalog);
+    writePrerenderedFile(distDir, 'index.html', injectSeoIntoHtml(baseTemplate, homeSeo));
+    prerenderedCount += 1;
+
+    // Parent directory hub routes (/corsi and /categorie also host nested route directories)
+    const dirHubRoutes = [
+      { routePath: '/corsi', outFile: 'corsi/index.html' },
+      { routePath: '/categorie', outFile: 'categorie/index.html' },
+    ];
+    for (const hub of dirHubRoutes) {
+      const seo = resolveRouteSeo(hub.routePath, {}, origin, catalog);
+      writePrerenderedFile(distDir, hub.outFile, injectSeoIntoHtml(baseTemplate, seo));
+      prerenderedCount += 1;
+    }
+
+    // Leaf editorial & trust routes (direct extensionless HTTP 200 on GitHub Pages, zero redirect)
+    const leafRoutes = [
+      '/guide-e-manuali',
+      '/come-scegliere',
+      '/editoriale',
+      '/contatti',
+      '/privacy',
+      '/cookie-policy',
+      '/termini',
+      '/disclaimer-affiliazioni',
+    ];
+    for (const routePath of leafRoutes) {
+      const seo = resolveRouteSeo(routePath, {}, origin, catalog);
+      writePrerenderedFile(distDir, `${routePath.replace(/^\/+/, '')}.html`, injectSeoIntoHtml(baseTemplate, seo));
+      prerenderedCount += 1;
+    }
+
+    // Category pages (/categorie/:slug)
+    const mainCategories = catalog.categories.filter((c) => c.parentId === null && c.isActive);
+    for (const category of mainCategories) {
+      const routePath = `/categorie/${category.slug}`;
+      const seo = resolveRouteSeo(routePath, {}, origin, catalog);
+      writePrerenderedFile(distDir, `categorie/${category.slug}.html`, injectSeoIntoHtml(baseTemplate, seo));
+      prerenderedCount += 1;
+    }
+
+    // Course detail pages (/corsi/:categorySlug/:courseSlug)
+    for (const course of catalog.courses) {
+      const canonicalPath = getCourseCanonicalPath(course, catalog.categories);
+      const seo = resolveRouteSeo(canonicalPath, {}, origin, catalog);
+      writePrerenderedFile(
+        distDir,
+        `${canonicalPath.replace(/^\/+/, '')}.html`,
+        injectSeoIntoHtml(baseTemplate, seo)
+      );
+      prerenderedCount += 1;
+    }
   }
 
   // 3. Emit static catalog.json for zero-backend static hosting fallback
@@ -107,7 +182,7 @@ function main() {
   fs.writeFileSync(path.join(distDir, 'llms-full.txt'), buildLlmsFullTxt(origin, catalog), 'utf-8');
 
   console.log(
-    `Static Pages artifacts generated in dist/ (${catalog.courses.length} courses, ${catalog.books.length} books, origin=${origin})`
+    `Static SEO/GEO/AEO artifacts generated in dist/ (${prerenderedCount} prerendered HTML routes, ${catalog.courses.length} courses, ${catalog.books.length} books, origin=${origin})`
   );
 }
 

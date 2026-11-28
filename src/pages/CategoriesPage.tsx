@@ -3,13 +3,14 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { usePortal } from '../context/PortalContext';
 import { usePageMeta } from '../hooks/usePageMeta';
+import { getPublicSiteOrigin } from '../utils/basePath';
 import { buildCategoriesJsonLdGraph } from '../utils/seoEngine';
 import { Breadcrumbs, ErrorState, LoadingState } from '../components/PortalPrimitives';
 
 export function CategoriesPage() {
   const { categories, mainCategories, courses, books, loading, error, reloadCatalog } = usePortal();
 
-  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://corsidigitalmarketingonline.example';
+  const origin = getPublicSiteOrigin();
   const jsonLd = useMemo(
     () => buildCategoriesJsonLdGraph(origin, { categories, courses, books }),
     [origin, categories, courses, books]

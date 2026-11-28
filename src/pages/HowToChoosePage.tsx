@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import { usePortal } from '../context/PortalContext';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { HOW_TO_CHOOSE_FAQS, HOW_TO_CHOOSE_STEPS } from '../data/editorialContent';
+import { getPublicSiteOrigin } from '../utils/basePath';
 import { buildHowToChooseJsonLdGraph } from '../utils/seoEngine';
 import type { CourseLevel } from '../types/models';
 import { CourseCard } from '../components/CourseCard';
@@ -14,7 +15,7 @@ export function HowToChoosePage() {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [selectedLevel, setSelectedLevel] = useState<CourseLevel | 'all'>('all');
 
-  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://corsidigitalmarketingonline.example';
+  const origin = getPublicSiteOrigin();
   const jsonLd = useMemo(() => buildHowToChooseJsonLdGraph(origin), [origin]);
 
   usePageMeta({

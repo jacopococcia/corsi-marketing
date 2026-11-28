@@ -9,7 +9,8 @@ import {
   filterAndSortCourses,
   filterBooks,
 } from '../utils/catalog';
-import { buildCatalogJsonLdGraph } from '../utils/seoEngine';
+import { getPublicSiteOrigin } from '../utils/basePath';
+import { buildCatalogJsonLdGraph, buildCategoryFaqs } from '../utils/seoEngine';
 import { SearchBar } from '../components/SearchBar';
 import { CourseFilters, SortSelect } from '../components/CourseFilters';
 import { CourseCard } from '../components/CourseCard';
@@ -69,13 +70,13 @@ export function CatalogPage() {
     }
   }, [activeCategory, trackEvent]);
 
-  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://corsidigitalmarketingonline.example';
+  const origin = getPublicSiteOrigin();
   const pageTitle = activeCategory
     ? `Corsi di ${activeCategory.name} online`
-    : 'Tutti i corsi di digital marketing';
+    : 'Tutti i corsi di marketing digitale online';
   const pageDescription = activeCategory
     ? activeCategory.description
-    : 'Cerca, filtra e confronta i corsi online di digital marketing per categoria, livello, durata, formato e piattaforma.';
+    : 'Cerca, filtra e confronta i corsi di marketing digitale online in italiano per categoria, livello, durata, formato e piattaforma.';
 
   const breadcrumbItems = useMemo(
     () =>
@@ -124,6 +125,12 @@ export function CatalogPage() {
     if (filters.contentType === 'courses') return [];
     return filterBooks(books, categories, filters.query, filters.categorySlug);
   }, [books, categories, filters.query, filters.categorySlug, filters.contentType]);
+
+  const categoryFaqs = useMemo(() => {
+    if (!activeCategory) return [];
+    const catCourses = courses.filter((c) => c.isActive && c.categoryIds.includes(activeCategory.id));
+    return buildCategoryFaqs(activeCategory, catCourses);
+  }, [activeCategory, courses]);
 
   const totalPages = Math.max(1, Math.ceil(filteredCourses.length / ITEMS_PER_PAGE));
   const paginatedCourses = filteredCourses.slice((page - 1) * ITEMS_PER_PAGE, page * ITEMS_PER_PAGE);
@@ -364,6 +371,36 @@ export function CatalogPage() {
                 suggestions={SEARCH_SUGGESTIONS}
                 onSuggestionClick={(term) => updateFilters({ query: term })}
               />
+            )}
+
+            {activeCategory && categoryFaqs.length > 0 && (
+              <section
+                aria-labelledby="category-faq-heading"
+                className="pt-6 border-t border-[#E2E8F0] space-y-4"
+              >
+                <h2
+                  id="category-faq-heading"
+                  className="font-display text-lg font-bold text-[#0F172A]"
+                >
+                  Domande frequenti sui corsi di {activeCategory.name}
+                </h2>
+                <div className="divide-y divide-[#E2E8F0] bg-white border border-[#E2E8F0] rounded-xl">
+                  {categoryFaqs.map((faq, idx) => (
+                    <details key={faq.question} open={idx === 0} className="group p-4 sm:p-5">
+                      <summary className="font-display text-sm sm:text-base font-semibold text-[#0F172A] cursor-pointer list-none flex items-center justify-between gap-4">
+                        <span>{faq.question}</span>
+                        <span
+                          aria-hidden="true"
+                          className="font-mono text-sm text-[#0369A1] shrink-0 transition-transform group-open:rotate-45"
+                        >
+                          +
+                        </span>
+                      </summary>
+                      <p className="text-sm text-[#475569] leading-relaxed mt-2.5 pr-4">{faq.answer}</p>
+                    </details>
+                  ))}
+                </div>
+              </section>
             )}
 
             <div className="pt-4">

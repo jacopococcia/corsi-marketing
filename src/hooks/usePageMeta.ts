@@ -54,9 +54,10 @@ export function usePageMeta({
   jsonLd,
 }: PageMetaOptions) {
   useEffect(() => {
-    const fullTitle = title.includes(SITE_CONFIG.name)
-      ? title
-      : `${title} – ${SITE_CONFIG.name}`;
+    const fullTitle =
+      title.includes(SITE_CONFIG.name) || title.toLowerCase().includes('digital marketing online')
+        ? title
+        : `${title} – ${SITE_CONFIG.name}`;
     const cleanDesc = clampMetaDescription(description);
     const siteOrigin = getPublicSiteOrigin();
     const canonicalHref = canonicalPath

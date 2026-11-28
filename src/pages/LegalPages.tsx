@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { usePortal } from '../context/PortalContext';
+import { getPublicSiteOrigin } from '../utils/basePath';
 import { buildStaticPageJsonLdGraph } from '../utils/seoEngine';
 import { Breadcrumbs } from '../components/PortalPrimitives';
 
@@ -17,7 +18,7 @@ function LegalLayout({
   canonicalPath: string;
   children: React.ReactNode;
 }) {
-  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://corsidigitalmarketingonline.example';
+  const origin = getPublicSiteOrigin();
   const jsonLd = useMemo(
     () =>
       buildStaticPageJsonLdGraph(

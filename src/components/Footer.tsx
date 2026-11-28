@@ -10,9 +10,30 @@ export function NewsletterForm() {
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [feedback, setFeedback] = useState('');
 
+  async function sendStaticSubscriptionAlert(trimmedEmail: string): Promise<boolean> {
+    const res = await fetch(SITE_CONFIG.newsletter.alertEndpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({
+        _subject: SITE_CONFIG.newsletter.alertSubject,
+        _template: 'table',
+        _captcha: 'false',
+        email_iscritto: trimmedEmail,
+        consenso_privacy: 'Accettato',
+        data_iscrizione: new Date().toLocaleString('it-IT'),
+        pagina_origine: typeof window !== 'undefined' ? window.location.href : '/',
+      }),
+    });
+    return res.ok;
+  }
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!email.trim()) {
+    const trimmedEmail = email.trim().toLowerCase();
+    if (!trimmedEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(trimmedEmail)) {
       setStatus('error');
       setFeedback('Inserisci un indirizzo email valido.');
       return;
@@ -24,23 +45,41 @@ export function NewsletterForm() {
     }
     setStatus('submitting');
     setFeedback('');
-    if (isStaticHostingBuild()) {
-      setStatus('success');
-      setFeedback('Richiesta registrata in modalità dimostrativa statica. Nessun invio commerciale verrà effettuato.');
-      setEmail('');
-      setConsent(false);
-      return;
-    }
+
     try {
+      if (isStaticHostingBuild()) {
+        const sent = await sendStaticSubscriptionAlert(trimmedEmail);
+        if (!sent) {
+          setStatus('error');
+          setFeedback('Impossibile registrare l’iscrizione al momento. Riprova tra qualche istante.');
+          return;
+        }
+        setStatus('success');
+        setFeedback('Iscrizione completata! Riceverai i nostri aggiornamenti mensili quando aggiungeremo nuovi corsi.');
+        setEmail('');
+        setConsent(false);
+        return;
+      }
+
       const res = await fetch('/api/newsletter', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email.trim(), consent: true }),
+        body: JSON.stringify({
+          email: trimmedEmail,
+          consent: true,
+          sourcePath: typeof window !== 'undefined' ? window.location.pathname : '/',
+        }),
       });
       const contentType = res.headers.get('content-type') || '';
       if (!contentType.includes('application/json')) {
+        const sent = await sendStaticSubscriptionAlert(trimmedEmail);
+        if (!sent) {
+          setStatus('error');
+          setFeedback('Impossibile completare la richiesta. Riprova tra qualche istante.');
+          return;
+        }
         setStatus('success');
-        setFeedback('Richiesta registrata in modalità dimostrativa. Nessun invio commerciale verrà effettuato.');
+        setFeedback('Iscrizione completata! Riceverai i nostri aggiornamenti mensili quando aggiungeremo nuovi corsi.');
         setEmail('');
         setConsent(false);
         return;
@@ -52,7 +91,7 @@ export function NewsletterForm() {
         return;
       }
       setStatus('success');
-      setFeedback(data.message || 'Iscrizione registrata correttamente.');
+      setFeedback(data.message || 'Iscrizione completata correttamente.');
       setEmail('');
       setConsent(false);
     } catch {

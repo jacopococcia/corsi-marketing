@@ -57,6 +57,8 @@ test('resolveRouteSeo builds complete @graph schemas for homepage, category, cou
   assert.equal(seoCat.statusCode, 200);
   assert.equal(seoCat.canonicalUrl, `${ORIGIN}/categorie/seo`);
   assert.ok(seoCat.title.includes('SEO'));
+  const seoCatGraph = (seoCat.jsonLd as { '@graph': Array<{ '@type': string }> })['@graph'];
+  assert.ok(seoCatGraph.some((n) => n['@type'] === 'FAQPage'));
 
   const firstCourse = SEED_COURSES[0];
   const courseSeo = resolveRouteSeo(`/corsi/${firstCourse.slug}`, {}, ORIGIN, CATALOG);
@@ -102,15 +104,17 @@ test('resolveRouteSeo prevents faceted duplicate indexing, protects private rout
   assert.equal(missing.robots, 'noindex, nofollow');
 });
 
-test('injectSeoIntoHtml injects meta tags, canonical, hreflang, JSON-LD, and noscript cleanly', () => {
+test('injectSeoIntoHtml injects meta tags, canonical, hreflang, JSON-LD, and zero-JS prerender HTML cleanly', () => {
   const template =
-    '<!doctype html><html lang="it"><head><!-- SEO_HEAD_START --><title>Old</title><!-- SEO_HEAD_END --></head><body><div id="root"></div></body></html>';
+    '<!doctype html><html lang="it"><head><!-- SEO_HEAD_START --><title>Old</title><!-- SEO_HEAD_END --><link rel="sitemap" href="./sitemap.xml" /></head><body><div id="root"></div></body></html>';
   const seo = resolveRouteSeo('/guide-e-manuali', {}, ORIGIN, CATALOG);
   const rendered = injectSeoIntoHtml(template, seo);
   assert.ok(rendered.includes(`<link rel="canonical" href="${ORIGIN}/guide-e-manuali" />`));
   assert.ok(rendered.includes(`hreflang="it-IT"`));
   assert.ok(rendered.includes(`id="dah-ssr-jsonld"`));
+  assert.ok(rendered.includes(`data-seo-prerender="true"`));
   assert.ok(rendered.includes(`<noscript data-seo-fallback="true">`));
+  assert.ok(rendered.includes('href="/sitemap.xml"'));
   assert.ok(!rendered.includes('<title>Old</title>'));
 });
 
@@ -118,7 +122,10 @@ test('robots.txt, sitemap.xml, llms.txt, and llms-full.txt output valid SEO/GEO/
   const robots = buildRobotsTxt(ORIGIN);
   assert.ok(robots.includes('Disallow: /admin'));
   assert.ok(robots.includes('User-agent: OAI-SearchBot'));
+  assert.ok(robots.includes('User-agent: GPTBot'));
   assert.ok(robots.includes('User-agent: PerplexityBot'));
+  assert.ok(robots.includes('User-agent: ClaudeBot'));
+  assert.ok(robots.includes('User-agent: Applebot-Extended'));
   assert.ok(robots.includes(`Sitemap: ${ORIGIN}/sitemap.xml`));
 
   const sitemap = buildSitemapXml(ORIGIN, CATALOG);
@@ -132,12 +139,13 @@ test('robots.txt, sitemap.xml, llms.txt, and llms-full.txt output valid SEO/GEO/
 
   const llms = buildLlmsTxt(ORIGIN, CATALOG);
   assert.ok(llms.includes('# Corsi Digital Marketing online'));
+  assert.ok(llms.includes('corsi di marketing digitale online'));
   assert.ok(llms.includes(`${ORIGIN}/llms-full.txt`));
   assert.ok(llms.includes('Hoepli'));
   assert.ok(llms.includes('Il Mulino'));
 
   const llmsFull = buildLlmsFullTxt(ORIGIN, CATALOG);
-  assert.ok(llmsFull.includes('## Corsi online di digital marketing'));
+  assert.ok(llmsFull.includes('## Corsi online di digital marketing e marketing digitale'));
   assert.ok(llmsFull.includes('## Guide e manuali in italiano'));
   assert.ok(llmsFull.includes('## Domande frequenti (AEO)'));
   assert.ok(llmsFull.includes('GEO (Generative Engine Optimization)'));

@@ -5,6 +5,7 @@ import path from 'path';
 import crypto from 'crypto';
 import dns from 'dns/promises';
 import * as cheerio from 'cheerio';
+import nodemailer from 'nodemailer';
 import { z } from 'zod';
 import { createServer as createViteServer } from 'vite';
 import { SITE_CONFIG } from './src/config/siteConfig';
@@ -16,6 +17,10 @@ import type {
   Course,
   CourseSource,
   ImportLog,
+  NewsletterAdminOverview,
+  NewsletterDigestConfig,
+  NewsletterDigestRun,
+  NewsletterSubscriber,
   Tag,
   WeeklySyncConfig,
   WeeklySyncStatus,
@@ -52,6 +57,14 @@ import {
   isSafeImageUrl,
   sanitizeOriginHeader,
 } from './src/utils/serverSecurity';
+import {
+  buildMonthlyDigestEmail,
+  buildSubscriptionAlertEmail,
+  computeNextMonthlyRun,
+  isMonthlyDigestDue,
+  normalizeSubscriberEmail,
+  selectRecentNewsletterItems,
+} from './src/utils/newsletter';
 
 const PORT = Number(process.env.PORT) || 3000;
 const DATA_DIR = path.resolve(process.cwd(), 'data');
@@ -59,6 +72,7 @@ const CATALOG_FILE = path.join(DATA_DIR, 'catalog.json');
 const ADMIN_FILE = path.join(DATA_DIR, 'admin.json');
 const ANALYTICS_FILE = path.join(DATA_DIR, 'analytics.json');
 const SCHEDULER_FILE = path.join(DATA_DIR, 'scheduler.json');
+const NEWSLETTER_FILE = path.join(DATA_DIR, 'newsletter.json');
 
 interface PersistedCatalog {
   categories: Category[];
@@ -224,10 +238,323 @@ function loadSchedulerState(): PersistedSchedulerState {
   return loaded;
 }
 
+interface StoredNewsletterSubscriber extends NewsletterSubscriber {
+  unsubscribeToken: string;
+}
+
+interface PersistedNewsletterState {
+  subscribers: StoredNewsletterSubscriber[];
+  config: NewsletterDigestConfig;
+  lastRunAt: string | null;
+  recentRuns: NewsletterDigestRun[];
+}
+
+const DEFAULT_NEWSLETTER_CONFIG: NewsletterDigestConfig = {
+  enabled: true,
+  intervalDays: SITE_CONFIG.newsletter.digestIntervalDays,
+  windowDays: SITE_CONFIG.newsletter.recencyWindowDays,
+};
+
+function loadNewsletterState(): PersistedNewsletterState {
+  const nowIso = new Date().toISOString();
+  const fallback: PersistedNewsletterState = {
+    subscribers: [],
+    config: { ...DEFAULT_NEWSLETTER_CONFIG },
+    lastRunAt: nowIso,
+    recentRuns: [],
+  };
+  const loaded = readJsonFile<PersistedNewsletterState>(NEWSLETTER_FILE, fallback);
+  const normalized: PersistedNewsletterState = {
+    subscribers: Array.isArray(loaded.subscribers) ? loaded.subscribers : [],
+    config: {
+      ...DEFAULT_NEWSLETTER_CONFIG,
+      ...(loaded.config ?? {}),
+    },
+    lastRunAt: loaded.lastRunAt ?? nowIso,
+    recentRuns: Array.isArray(loaded.recentRuns) ? loaded.recentRuns.slice(0, 25) : [],
+  };
+  if (!fs.existsSync(NEWSLETTER_FILE)) {
+    writeJsonFile(NEWSLETTER_FILE, normalized, 0o600);
+  }
+  return normalized;
+}
+
 let catalogState: PersistedCatalog = loadCatalog();
 let analyticsState: AnalyticsStore = loadAnalytics();
 let schedulerState: PersistedSchedulerState = loadSchedulerState();
+let newsletterState: PersistedNewsletterState = loadNewsletterState();
 let isWeeklySyncRunning = false;
+let isNewsletterDigestRunning = false;
+
+function getNewsletterAlertRecipient(): string {
+  const envEmail = normalizeSubscriberEmail(process.env.NEWSLETTER_ALERT_EMAIL ?? '');
+  return envEmail ?? SITE_CONFIG.newsletter.alertRecipient;
+}
+
+function isSmtpConfigured(): boolean {
+  return Boolean(
+    process.env.SMTP_HOST?.trim() &&
+      process.env.SMTP_USER?.trim() &&
+      process.env.SMTP_PASS?.trim()
+  );
+}
+
+function createSmtpTransport() {
+  const host = process.env.SMTP_HOST?.trim();
+  const port = Number(process.env.SMTP_PORT) || 587;
+  const secure = process.env.SMTP_SECURE === 'true' || port === 465;
+  const user = process.env.SMTP_USER?.trim();
+  const pass = process.env.SMTP_PASS?.trim();
+  if (!host || !user || !pass) return null;
+  return nodemailer.createTransport({
+    host,
+    port,
+    secure,
+    auth: { user, pass },
+    connectionTimeout: 10_000,
+    greetingTimeout: 10_000,
+    socketTimeout: 15_000,
+  });
+}
+
+function getSmtpFromAddress(): string {
+  const from = process.env.SMTP_FROM?.trim();
+  if (from && !/[\r\n]/.test(from)) return from;
+  const user = process.env.SMTP_USER?.trim();
+  if (user && !/[\r\n]/.test(user)) return `${SITE_CONFIG.name} <${user}>`;
+  return `${SITE_CONFIG.name} <noreply@corsidigitalmarketing.com>`;
+}
+
+async function sendAdminSubscriptionAlert(params: {
+  subscriberEmail: string;
+  subscribedAt: string;
+  totalActiveSubscribers: number;
+  siteOrigin: string;
+}): Promise<{ delivered: boolean; channel: 'smtp' | 'formsubmit' | 'failed' }> {
+  const recipient = getNewsletterAlertRecipient();
+  const composed = buildSubscriptionAlertEmail(params);
+
+  // 1. Prefer configured SMTP transport when available
+  const transport = createSmtpTransport();
+  if (transport) {
+    try {
+      await transport.sendMail({
+        from: getSmtpFromAddress(),
+        to: recipient,
+        subject: composed.subject,
+        text: composed.text,
+        html: composed.html,
+      });
+      return { delivered: true, channel: 'smtp' };
+    } catch (err) {
+      console.error('Errore invio alert newsletter via SMTP:', err);
+    }
+  }
+
+  // 2. Fallback to FormSubmit AJAX endpoint so alert reaches close2me@tiscali.it even before SMTP setup
+  try {
+    const endpoint = `https://formsubmit.co/ajax/${encodeURIComponent(recipient)}`;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 10_000);
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({
+        _subject: composed.subject,
+        _template: 'table',
+        _captcha: 'false',
+        email_iscritto: params.subscriberEmail,
+        data_iscrizione: new Date(params.subscribedAt).toLocaleString('it-IT'),
+        iscritti_attivi: String(params.totalActiveSubscribers),
+        sito: params.siteOrigin,
+      }),
+      signal: controller.signal,
+    });
+    clearTimeout(timer);
+    if (res.ok) {
+      return { delivered: true, channel: 'formsubmit' };
+    }
+  } catch (err) {
+    console.error('Errore invio alert newsletter via FormSubmit:', err);
+  }
+
+  return { delivered: false, channel: 'failed' };
+}
+
+function getNewsletterAdminOverview(siteOrigin: string): NewsletterAdminOverview {
+  const publicSubscribers: NewsletterSubscriber[] = newsletterState.subscribers.map(
+    ({ unsubscribeToken: _hidden, ...pub }) => pub
+  );
+  const activeCount = publicSubscribers.filter((s) => s.status === 'active').length;
+  const unsubscribedCount = publicSubscribers.filter((s) => s.status === 'unsubscribed').length;
+  const preview = selectRecentNewsletterItems(
+    catalogState.courses,
+    catalogState.books,
+    catalogState.categories,
+    siteOrigin,
+    { windowDays: newsletterState.config.windowDays }
+  );
+  const nextRunAt = newsletterState.config.enabled
+    ? computeNextMonthlyRun(newsletterState.lastRunAt, newsletterState.config.intervalDays)
+    : null;
+
+  return {
+    subscribers: publicSubscribers,
+    activeCount,
+    unsubscribedCount,
+    config: newsletterState.config,
+    smtpConfigured: isSmtpConfigured(),
+    alertRecipient: getNewsletterAlertRecipient(),
+    lastRunAt: newsletterState.lastRunAt,
+    nextRunAt,
+    previewItems: preview.items,
+    recentRuns: newsletterState.recentRuns,
+  };
+}
+
+async function runMonthlyNewsletterDigest(
+  trigger: 'scheduled' | 'manual' | 'cron-webhook',
+  siteOrigin: string
+): Promise<NewsletterDigestRun> {
+  if (isNewsletterDigestRunning) {
+    throw new Error('Invio newsletter mensile già in corso.');
+  }
+  isNewsletterDigestRunning = true;
+  const runAt = new Date().toISOString();
+
+  try {
+    const activeSubscribers = newsletterState.subscribers.filter((s) => s.status === 'active');
+    const selection = selectRecentNewsletterItems(
+      catalogState.courses,
+      catalogState.books,
+      catalogState.categories,
+      siteOrigin,
+      { windowDays: newsletterState.config.windowDays }
+    );
+
+    const recordRun = (run: NewsletterDigestRun, updateLastRun: boolean): NewsletterDigestRun => {
+      if (updateLastRun) {
+        newsletterState.lastRunAt = runAt;
+      }
+      newsletterState.recentRuns = [run, ...newsletterState.recentRuns].slice(0, 25);
+      writeJsonFile(NEWSLETTER_FILE, newsletterState, 0o600);
+      return run;
+    };
+
+    // Strict rule: if no new courses or manuals were added in the last 14 days, do NOT send anything
+    if (!selection.shouldSend) {
+      return recordRun(
+        {
+          id: `nl-run-${crypto.randomUUID().slice(0, 8)}`,
+          runAt,
+          trigger,
+          status: 'skipped-no-new-items',
+          subject: SITE_CONFIG.newsletter.digestSubject,
+          itemCount: 0,
+          recipientCount: activeSubscribers.length,
+          sentCount: 0,
+          failedCount: 0,
+          note: `Nessun nuovo corso o manuale aggiunto negli ultimi ${newsletterState.config.windowDays} giorni: invio evitato come richiesto.`,
+        },
+        trigger !== 'manual'
+      );
+    }
+
+    if (activeSubscribers.length === 0) {
+      return recordRun(
+        {
+          id: `nl-run-${crypto.randomUUID().slice(0, 8)}`,
+          runAt,
+          trigger,
+          status: 'skipped-no-subscribers',
+          subject: SITE_CONFIG.newsletter.digestSubject,
+          itemCount: selection.items.length,
+          recipientCount: 0,
+          sentCount: 0,
+          failedCount: 0,
+          note: 'Nessun iscritto attivo in lista: nessuna email inviata.',
+        },
+        trigger !== 'manual'
+      );
+    }
+
+    const transport = createSmtpTransport();
+    if (!transport) {
+      return recordRun(
+        {
+          id: `nl-run-${crypto.randomUUID().slice(0, 8)}`,
+          runAt,
+          trigger,
+          status: 'skipped-smtp-unconfigured',
+          subject: SITE_CONFIG.newsletter.digestSubject,
+          itemCount: selection.items.length,
+          recipientCount: activeSubscribers.length,
+          sentCount: 0,
+          failedCount: 0,
+          note: `Pronte ${selection.items.length} novità per ${activeSubscribers.length} iscritti, ma SMTP non è configurato sul server (imposta SMTP_HOST, SMTP_USER e SMTP_PASS).`,
+        },
+        false
+      );
+    }
+
+    let sentCount = 0;
+    let failedCount = 0;
+    const fromAddr = getSmtpFromAddress();
+
+    for (const subscriber of activeSubscribers) {
+      const unsubscribeUrl = `${siteOrigin.replace(/\/+$/, '')}/api/newsletter/unsubscribe?token=${encodeURIComponent(
+        subscriber.unsubscribeToken
+      )}`;
+      const composed = buildMonthlyDigestEmail({
+        items: selection.items,
+        siteOrigin,
+        unsubscribeUrl,
+      });
+
+      try {
+        await transport.sendMail({
+          from: fromAddr,
+          to: subscriber.email,
+          subject: composed.subject,
+          text: composed.text,
+          html: composed.html,
+          headers: {
+            'List-Unsubscribe': `<${unsubscribeUrl}>`,
+          },
+        });
+        subscriber.lastDigestSentAt = runAt;
+        sentCount += 1;
+      } catch (err) {
+        failedCount += 1;
+        console.error('Errore invio newsletter a iscritto:', err);
+      }
+    }
+
+    return recordRun(
+      {
+        id: `nl-run-${crypto.randomUUID().slice(0, 8)}`,
+        runAt,
+        trigger,
+        status: failedCount === 0 ? 'sent' : 'partial-error',
+        subject: SITE_CONFIG.newsletter.digestSubject,
+        itemCount: selection.items.length,
+        recipientCount: activeSubscribers.length,
+        sentCount,
+        failedCount,
+        note:
+          failedCount === 0
+            ? `Inviate ${sentCount} email con ${selection.items.length} novità aggiunte negli ultimi ${newsletterState.config.windowDays} giorni.`
+            : `Inviate ${sentCount} email su ${activeSubscribers.length} (${failedCount} errori di recapito).`,
+      },
+      sentCount > 0
+    );
+  } finally {
+    isNewsletterDigestRunning = false;
+  }
+}
 
 function getWeeklySyncStatus(): WeeklySyncStatus {
   const nextRunAt = schedulerState.config.enabled
@@ -829,10 +1156,11 @@ const analyticsEventSchema = z.object({
 });
 
 const newsletterSchema = z.object({
-  email: z.string().trim().email('Inserisci un indirizzo email valido.'),
+  email: z.string().trim().max(254).email('Inserisci un indirizzo email valido.'),
   consent: z.literal(true, {
     message: 'È necessario accettare l’informativa privacy per iscriversi.',
   }),
+  sourcePath: z.string().trim().max(200).optional(),
 });
 
 async function startServer() {
@@ -844,6 +1172,7 @@ async function startServer() {
   const generalApiLimiter = createRateLimiter(120, 60_000);
   const authLimiter = createRateLimiter(15, 60_000);
   const scrapeLimiter = createRateLimiter(10, 60_000);
+  const newsletterLimiter = createRateLimiter(10, 15 * 60_000);
 
   // Basic security headers (avoid X-Frame-Options because preview runs inside AI Studio iframe)
   app.use((_req, res, next) => {
@@ -1058,19 +1387,114 @@ async function startServer() {
     res.json({ ok: true });
   });
 
-  app.post('/api/newsletter', generalApiLimiter, (req, res) => {
+  app.post('/api/newsletter', newsletterLimiter, async (req, res) => {
     const parsed = newsletterSchema.safeParse(req.body);
     if (!parsed.success) {
       res.status(400).json({ error: parsed.error.issues[0]?.message ?? 'Dati non validi.' });
       return;
     }
-    // Privacy-first demo subscription: records aggregate confirmation without storing PII in plaintext
-    catalogState.newsletterCount += 1;
+
+    const normalizedEmail = normalizeSubscriberEmail(parsed.data.email);
+    if (!normalizedEmail) {
+      res.status(400).json({ error: 'Inserisci un indirizzo email valido.' });
+      return;
+    }
+
+    const nowIso = new Date().toISOString();
+    const safeSourcePath =
+      parsed.data.sourcePath && parsed.data.sourcePath.startsWith('/')
+        ? parsed.data.sourcePath.slice(0, 120)
+        : '/';
+
+    const existing = newsletterState.subscribers.find((s) => s.email === normalizedEmail);
+    let isNewOrReactivated = false;
+
+    if (existing) {
+      if (existing.status === 'active') {
+        res.json({
+          ok: true,
+          alreadySubscribed: true,
+          message: 'Questo indirizzo risulta già iscritto agli aggiornamenti editoriali mensili.',
+        });
+        return;
+      }
+      existing.status = 'active';
+      existing.subscribedAt = nowIso;
+      existing.unsubscribedAt = null;
+      existing.unsubscribeToken = crypto.randomBytes(24).toString('hex');
+      existing.sourcePath = safeSourcePath;
+      isNewOrReactivated = true;
+    } else {
+      newsletterState.subscribers.unshift({
+        id: `sub-${crypto.randomUUID().slice(0, 12)}`,
+        email: normalizedEmail,
+        status: 'active',
+        subscribedAt: nowIso,
+        unsubscribedAt: null,
+        lastDigestSentAt: null,
+        consentVersion: '2026-11',
+        sourcePath: safeSourcePath,
+        unsubscribeToken: crypto.randomBytes(24).toString('hex'),
+      });
+      isNewOrReactivated = true;
+    }
+
+    writeJsonFile(NEWSLETTER_FILE, newsletterState, 0o600);
+    const activeCount = newsletterState.subscribers.filter((s) => s.status === 'active').length;
+    catalogState.newsletterCount = activeCount;
     writeJsonFile(CATALOG_FILE, catalogState);
+
+    let alertDelivered = false;
+    if (isNewOrReactivated) {
+      const origin = resolvePublicOrigin(req);
+      const alertRes = await sendAdminSubscriptionAlert({
+        subscriberEmail: normalizedEmail,
+        subscribedAt: nowIso,
+        totalActiveSubscribers: activeCount,
+        siteOrigin: origin,
+      });
+      alertDelivered = alertRes.delivered;
+    }
+
     res.json({
       ok: true,
-      message: 'Richiesta registrata in modalità dimostrativa. Nessun invio commerciale verrà effettuato.',
+      alertDelivered,
+      message: 'Iscrizione completata! Riceverai i nostri aggiornamenti mensili quando aggiungeremo nuovi corsi.',
     });
+  });
+
+  app.get('/api/newsletter/unsubscribe', generalApiLimiter, (req, res) => {
+    const rawToken = typeof req.query.token === 'string' ? req.query.token.trim() : '';
+    const isValidFormat = /^[a-f0-9]{48}$/.test(rawToken);
+    let matched: StoredNewsletterSubscriber | undefined;
+
+    if (isValidFormat) {
+      const providedBuf = Buffer.from(rawToken, 'utf-8');
+      matched = newsletterState.subscribers.find((sub) => {
+        if (sub.unsubscribeToken.length !== rawToken.length) return false;
+        return crypto.timingSafeEqual(Buffer.from(sub.unsubscribeToken, 'utf-8'), providedBuf);
+      });
+    }
+
+    if (matched && matched.status === 'active') {
+      matched.status = 'unsubscribed';
+      matched.unsubscribedAt = new Date().toISOString();
+      writeJsonFile(NEWSLETTER_FILE, newsletterState, 0o600);
+      catalogState.newsletterCount = newsletterState.subscribers.filter((s) => s.status === 'active').length;
+      writeJsonFile(CATALOG_FILE, catalogState);
+    }
+
+    const title = matched ? 'Disiscrizione completata' : 'Link di disiscrizione non valido';
+    const body = matched
+      ? 'Il tuo indirizzo è stato rimosso dalla lista degli aggiornamenti editoriali mensili.'
+      : 'Il link utilizzato non è valido o è già stato revocato.';
+
+    res
+      .status(matched ? 200 : 400)
+      .setHeader('Content-Type', 'text/html; charset=utf-8')
+      .send(
+        `<!doctype html><html lang="it"><head><meta charset="utf-8" /><meta name="robots" content="noindex, nofollow" /><title>${title}</title></head><body style="font-family:system-ui,sans-serif;max-width:520px;margin:64px auto;padding:24px;color:#0F172A;line-height:1.6;"><h1 style="font-size:22px;margin-bottom:12px;">${title}</h1><p style="color:#475569;">${body}</p><p style="margin-top:24px;"><a href="/" style="color:#0369A1;font-weight:600;">Torna alla homepage</a></p></body></html>`
+      );
   });
 
   // --- Admin Auth Routes ---
@@ -1171,7 +1595,81 @@ async function startServer() {
       importLogs: catalogState.importLogs,
       analytics,
       scheduler: getWeeklySyncStatus(),
+      newsletter: getNewsletterAdminOverview(resolvePublicOrigin(_req)),
     });
+  });
+
+  // --- Protected Admin Newsletter Routes ---
+  app.get('/api/admin/newsletter', requireAdmin, (req, res) => {
+    res.json(getNewsletterAdminOverview(resolvePublicOrigin(req)));
+  });
+
+  app.patch('/api/admin/newsletter/config', requireAdmin, (req, res) => {
+    const schema = z.object({
+      enabled: z.boolean().optional(),
+      intervalDays: z.number().int().min(7).max(60).optional(),
+      windowDays: z.number().int().min(1).max(31).optional(),
+    });
+    const parsed = schema.safeParse(req.body);
+    if (!parsed.success) {
+      res.status(400).json({ error: parsed.error.issues[0]?.message ?? 'Configurazione newsletter non valida.' });
+      return;
+    }
+    newsletterState.config = {
+      ...newsletterState.config,
+      ...parsed.data,
+    };
+    writeJsonFile(NEWSLETTER_FILE, newsletterState, 0o600);
+    res.json(getNewsletterAdminOverview(resolvePublicOrigin(req)));
+  });
+
+  app.delete('/api/admin/newsletter/subscribers/:id', requireAdmin, (req, res) => {
+    const before = newsletterState.subscribers.length;
+    newsletterState.subscribers = newsletterState.subscribers.filter((s) => s.id !== req.params.id);
+    if (newsletterState.subscribers.length === before) {
+      res.status(404).json({ error: 'Iscritto non trovato.' });
+      return;
+    }
+    writeJsonFile(NEWSLETTER_FILE, newsletterState, 0o600);
+    catalogState.newsletterCount = newsletterState.subscribers.filter((s) => s.status === 'active').length;
+    writeJsonFile(CATALOG_FILE, catalogState);
+    res.json(getNewsletterAdminOverview(resolvePublicOrigin(req)));
+  });
+
+  app.post('/api/admin/newsletter/send', requireAdmin, scrapeLimiter, async (req, res) => {
+    try {
+      const origin = resolvePublicOrigin(req);
+      const run = await runMonthlyNewsletterDigest('manual', origin);
+      res.json({ run, newsletter: getNewsletterAdminOverview(origin) });
+    } catch (err) {
+      res.status(409).json({
+        error: err instanceof Error ? err.message : 'Impossibile eseguire l’invio newsletter.',
+      });
+    }
+  });
+
+  // Optional external monthly newsletter cron trigger authenticated via CRON_SECRET
+  app.post('/api/cron/monthly-newsletter', scrapeLimiter, async (req, res) => {
+    const configuredSecret = process.env.CRON_SECRET?.trim();
+    if (!configuredSecret) {
+      res.status(503).json({ error: 'CRON_SECRET non configurato sul server.' });
+      return;
+    }
+    const authHeader = req.headers.authorization || '';
+    const bearer = authHeader.match(/^Bearer\s+(.+)$/i)?.[1] ?? '';
+    if (!bearer || !verifyEnvPassword(bearer, configuredSecret)) {
+      res.status(401).json({ error: 'Token cron non autorizzato.' });
+      return;
+    }
+    try {
+      const origin = resolvePublicOrigin(req);
+      const run = await runMonthlyNewsletterDigest('cron-webhook', origin);
+      res.json({ ok: true, run });
+    } catch (err) {
+      res.status(409).json({
+        error: err instanceof Error ? err.message : 'Invio mensile già in corso.',
+      });
+    }
   });
 
   // --- Weekly Automatic Course Sync Controls (Admin + Optional Secured Cron Webhook) ---
@@ -1634,16 +2132,27 @@ async function startServer() {
     console.log(`${SITE_CONFIG.name} server attivo su http://localhost:${PORT}`);
   });
 
-  // Periodic background check: triggers automatic weekly course discovery when 7+ days have elapsed
-  const maybeRunScheduledSync = () => {
+  // Periodic background check: triggers automatic weekly course discovery & monthly newsletter digest
+  const defaultPublicOrigin =
+    process.env.SITE_ORIGIN?.trim() ||
+    (process.env.APP_URL?.trim() && !process.env.APP_URL.includes('MY_APP_URL')
+      ? process.env.APP_URL.trim()
+      : 'https://corsidigitalmarketing.com');
+
+  const maybeRunScheduledTasks = () => {
     if (!isWeeklySyncRunning && isWeeklySyncDue(schedulerState.config, schedulerState.lastRunAt)) {
       void runWeeklyCourseSync('scheduled').catch((err) => {
         console.error('Errore controllo settimanale corsi:', err);
       });
     }
+    if (!isNewsletterDigestRunning && isMonthlyDigestDue(newsletterState.config, newsletterState.lastRunAt)) {
+      void runMonthlyNewsletterDigest('scheduled', defaultPublicOrigin).catch((err) => {
+        console.error('Errore invio mensile newsletter:', err);
+      });
+    }
   };
-  setTimeout(maybeRunScheduledSync, 20_000).unref();
-  setInterval(maybeRunScheduledSync, 6 * 60 * 60 * 1000).unref();
+  setTimeout(maybeRunScheduledTasks, 20_000).unref();
+  setInterval(maybeRunScheduledTasks, 6 * 60 * 60 * 1000).unref();
 }
 
 startServer().catch((err) => {

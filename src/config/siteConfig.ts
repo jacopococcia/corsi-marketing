@@ -3,15 +3,23 @@ export const SITE_CONFIG = {
   claim: 'Trova il corso giusto per far crescere le tue competenze digitali.',
   heroHeadline: 'Impara il digital marketing con i corsi più interessanti online.',
   heroSubtitle:
-    'Confronta corsi di SEO, social media, advertising, email marketing, personal branding e molto altro in un unico portale editoriale indipendente.',
-  metaTitle: 'Corsi Digital Marketing online – Confronta Corsi e Manuali in Italia',
+    'Confronta corsi di marketing digitale online su SEO, social media, advertising, AI, email marketing e personal branding in un unico portale editoriale indipendente.',
+  metaTitle: 'Corsi di Marketing Digitale e Digital Marketing Online',
   metaDescription:
-    'Confronta corsi online di SEO, social media, advertising, email marketing, personal branding e manuali italiani di digital marketing in un unico portale.',
+    'Confronta i migliori corsi di marketing digitale online in italiano: SEO, social media, Google Ads, Meta Ads, AI, copywriting e manuali selezionati.',
   language: 'it',
   locale: 'it_IT',
   contactForm: {
     endpoint: 'https://formsubmit.co/ajax/close2me@tiscali.it',
     subject: 'Contatti da "Corsidigitalmarketing.com"',
+  },
+  newsletter: {
+    alertEndpoint: 'https://formsubmit.co/ajax/close2me@tiscali.it',
+    alertRecipient: 'close2me@tiscali.it',
+    alertSubject: 'Iscrizione newsletter Corsi Digital Marketing',
+    digestSubject: 'Nuovi corsi disponibili per te!',
+    digestIntervalDays: 30,
+    recencyWindowDays: 14,
   },
   location: 'Italia',
   colors: {
