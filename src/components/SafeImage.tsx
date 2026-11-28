@@ -23,9 +23,17 @@ export function SafeImage({
   fit = 'cover',
   imgClassName = '',
 }: SafeImageProps) {
-  const [failed, setFailed] = useState(false);
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
 
-  const resolvedSrc = resolvePublicAssetUrl(src);
+  const rawResolved = resolvePublicAssetUrl(src);
+  const resolvedSrc =
+    rawResolved &&
+    (rawResolved.startsWith('/') ||
+      rawResolved.startsWith('https://') ||
+      rawResolved.startsWith('http://'))
+      ? rawResolved
+      : '';
+  const failed = Boolean(resolvedSrc && failedSrc === resolvedSrc);
 
   if (!resolvedSrc || failed) {
     return (
@@ -50,7 +58,7 @@ export function SafeImage({
         loading={eager ? 'eager' : 'lazy'}
         decoding="async"
         referrerPolicy="no-referrer"
-        onError={() => setFailed(true)}
+        onError={() => setFailedSrc(resolvedSrc)}
         className={`w-full h-full ${fit === 'contain' ? 'object-contain' : 'object-cover'} transition-transform duration-200 ease-out ${imgClassName}`}
       />
     </div>

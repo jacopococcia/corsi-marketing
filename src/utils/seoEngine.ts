@@ -132,7 +132,12 @@ export function buildOrganizationSchema(origin: string): Record<string, unknown>
     },
     description:
       'Portale editoriale e comparativo indipendente in lingua italiana dedicato a corsi online e manuali di digital marketing.',
-    email: SITE_CONFIG.contactEmail,
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'editorial support',
+      url: `${base}/contatti`,
+      availableLanguage: ['Italian'],
+    },
     areaServed: {
       '@type': 'Country',
       name: 'Italy',

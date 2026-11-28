@@ -4,7 +4,6 @@ import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
 import dns from 'dns/promises';
-import net from 'net';
 import * as cheerio from 'cheerio';
 import { z } from 'zod';
 import { createServer as createViteServer } from 'vite';
@@ -22,7 +21,12 @@ import type {
   WeeklySyncStatus,
   WeeklySyncSummary,
 } from './src/types/models';
-import { buildAmazonAffiliateUrl, buildCourseAffiliateUrl } from './src/utils/affiliate';
+import {
+  buildAmazonAffiliateUrl,
+  buildCourseAffiliateUrl,
+  getSafeVideoMedia,
+  isSafeExternalHref,
+} from './src/utils/affiliate';
 import { deduplicateCourses, normalizePrice, parseDurationHours, sanitizePlainText, slugify } from './src/utils/catalog';
 import {
   ALLOWED_DIGITAL_MARKETING_TOPICS,
@@ -42,6 +46,12 @@ import {
   injectSeoIntoHtml,
   resolveRouteSeo,
 } from './src/utils/seoEngine';
+import {
+  isForbiddenObjectKey,
+  isPrivateOrReservedIp,
+  isSafeImageUrl,
+  sanitizeOriginHeader,
+} from './src/utils/serverSecurity';
 
 const PORT = Number(process.env.PORT) || 3000;
 const DATA_DIR = path.resolve(process.cwd(), 'data');
@@ -94,10 +104,17 @@ function readJsonFile<T>(filePath: string, fallback: T): T {
   }
 }
 
-function writeJsonFile(filePath: string, payload: unknown) {
+function writeJsonFile(filePath: string, payload: unknown, mode?: number) {
   ensureDataDir();
   const tmpPath = `${filePath}.tmp`;
-  fs.writeFileSync(tmpPath, JSON.stringify(payload, null, 2), 'utf-8');
+  fs.writeFileSync(
+    tmpPath,
+    JSON.stringify(payload, null, 2),
+    mode !== undefined ? { encoding: 'utf-8', mode } : 'utf-8'
+  );
+  if (mode !== undefined) {
+    fs.chmodSync(tmpPath, mode);
+  }
   fs.renameSync(tmpPath, filePath);
 }
 
@@ -257,10 +274,20 @@ function getAdminAuthMode(): { configuredViaEnv: boolean; claimed: boolean } {
 }
 
 function issueSessionToken(): string {
+  const now = Date.now();
+  // Prune expired sessions and cap active in-memory sessions to avoid unbounded growth
+  for (const [existingToken, meta] of activeSessions.entries()) {
+    if (now > meta.expiresAt) {
+      activeSessions.delete(existingToken);
+    }
+  }
+  if (activeSessions.size >= 100) {
+    const oldestKey = activeSessions.keys().next().value;
+    if (oldestKey) activeSessions.delete(oldestKey);
+  }
   const raw = crypto.randomBytes(32).toString('hex');
   const sig = crypto.createHmac('sha256', SESSION_SECRET).update(raw).digest('hex');
   const token = `${raw}.${sig}`;
-  const now = Date.now();
   activeSessions.set(token, { createdAt: now, expiresAt: now + 1000 * 60 * 60 * 8 });
   return token;
 }
@@ -292,12 +319,22 @@ function requireAdmin(req: Request, res: Response, next: NextFunction) {
   next();
 }
 
-// Sliding window rate limiter
+// Sliding window rate limiter with bounded memory pruning
 function createRateLimiter(maxRequests: number, windowMs: number) {
   const hits = new Map<string, number[]>();
   return (req: Request, res: Response, next: NextFunction) => {
     const key = req.ip || req.socket.remoteAddress || 'unknown';
     const now = Date.now();
+    if (hits.size > 1000) {
+      for (const [storedKey, timestamps] of hits.entries()) {
+        const active = timestamps.filter((ts) => now - ts < windowMs);
+        if (active.length === 0) {
+          hits.delete(storedKey);
+        } else {
+          hits.set(storedKey, active);
+        }
+      }
+    }
     const recent = (hits.get(key) ?? []).filter((ts) => now - ts < windowMs);
     if (recent.length >= maxRequests) {
       res.status(429).json({ error: 'Troppe richieste. Attendi qualche secondo prima di riprovare.' });
@@ -316,24 +353,6 @@ const ALLOWED_SCRAPE_HOSTS = new Set([
   'www.lezione-online.it',
   'lezione-online.it',
 ]);
-
-function isPrivateOrReservedIp(ip: string): boolean {
-  if (net.isIPv4(ip)) {
-    const parts = ip.split('.').map(Number);
-    if (parts[0] === 10) return true;
-    if (parts[0] === 127) return true;
-    if (parts[0] === 169 && parts[1] === 254) return true;
-    if (parts[0] === 172 && parts[1] >= 16 && parts[1] <= 31) return true;
-    if (parts[0] === 192 && parts[1] === 168) return true;
-    if (parts[0] === 0) return true;
-    return false;
-  }
-  if (net.isIPv6(ip)) {
-    const lower = ip.toLowerCase();
-    return lower === '::1' || lower.startsWith('fc') || lower.startsWith('fd') || lower.startsWith('fe80');
-  }
-  return true;
-}
 
 async function assertAllowedPublicUrl(rawUrl: string): Promise<URL> {
   let parsed: URL;
@@ -356,20 +375,59 @@ async function assertAllowedPublicUrl(rawUrl: string): Promise<URL> {
   return parsed;
 }
 
+/**
+ * Fetches an allowlisted HTTPS URL while manually re-validating every HTTP redirect hop
+ * against the host allowlist and private/reserved IP blocklist (blocks redirect-based SSRF).
+ */
+async function fetchWithValidatedRedirects(
+  rawUrl: string,
+  headers: Record<string, string>,
+  timeoutMs = 8000,
+  maxRedirects = 3
+): Promise<{ response: globalThis.Response; finalUrl: string }> {
+  let currentUrl = await assertAllowedPublicUrl(rawUrl);
+
+  for (let hop = 0; hop <= maxRedirects; hop += 1) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const response = await fetch(currentUrl.toString(), {
+        headers,
+        redirect: 'manual',
+        signal: controller.signal,
+      });
+
+      if (response.status >= 300 && response.status < 400) {
+        const location = response.headers.get('location');
+        if (!location || hop === maxRedirects) {
+          throw new Error('Troppi reindirizzamenti o destinazione di redirect non valida.');
+        }
+        const nextUrl = new URL(location, currentUrl).toString();
+        currentUrl = await assertAllowedPublicUrl(nextUrl);
+        continue;
+      }
+
+      return { response, finalUrl: currentUrl.toString() };
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+
+  throw new Error('Troppi reindirizzamenti dalla risorsa remota.');
+}
+
 async function checkRobotsAllowed(targetUrl: URL): Promise<{ allowed: boolean; note: string }> {
   try {
     const robotsUrl = new URL('/robots.txt', targetUrl.origin);
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 5000);
-    const response = await fetch(robotsUrl.toString(), {
-      headers: { 'User-Agent': 'CorsiDigitalMarketingOnlineBot/1.0 (+editorial-catalog-checker)' },
-      signal: controller.signal,
-    });
-    clearTimeout(timeout);
+    const { response } = await fetchWithValidatedRedirects(
+      robotsUrl.toString(),
+      { 'User-Agent': 'CorsiDigitalMarketingOnlineBot/1.0 (+editorial-catalog-checker)' },
+      5000
+    );
     if (!response.ok) {
       return { allowed: true, note: 'robots.txt non trovato o non restrittivo.' };
     }
-    const text = await response.text();
+    const text = (await response.text()).slice(0, 200_000);
     const lines = text.split(/\r?\n/);
     let inWildcardAgent = false;
     for (const rawLine of lines) {
@@ -402,22 +460,16 @@ async function fetchAllowedText(
   rawUrl: string,
   maxBytes = 600_000
 ): Promise<{ ok: boolean; status: number; text: string; finalUrl: string }> {
-  const targetUrl = await assertAllowedPublicUrl(rawUrl);
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 8000);
-  try {
-    const response = await fetch(targetUrl.toString(), {
-      headers: {
-        'User-Agent': 'CorsiDigitalMarketingOnlineBot/1.0 (+editorial-catalog-checker)',
-        Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9',
-      },
-      signal: controller.signal,
-    });
-    const text = (await response.text()).slice(0, maxBytes);
-    return { ok: response.ok, status: response.status, text, finalUrl: response.url || targetUrl.toString() };
-  } finally {
-    clearTimeout(timeout);
-  }
+  const { response, finalUrl } = await fetchWithValidatedRedirects(
+    rawUrl,
+    {
+      'User-Agent': 'CorsiDigitalMarketingOnlineBot/1.0 (+editorial-catalog-checker)',
+      Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9',
+    },
+    8000
+  );
+  const text = (await response.text()).slice(0, maxBytes);
+  return { ok: response.ok, status: response.status, text, finalUrl };
 }
 
 function normalizeUrlKey(rawUrl: string): string {
@@ -705,8 +757,24 @@ const courseInputSchema = z.object({
   source: z.enum(['corsi-it', 'lezione-online', 'udemy']),
   originalUrl: z.string().trim().url(),
   affiliateUrl: z.string().trim().url().optional(),
-  imageUrl: z.string().trim().max(500).optional().default(''),
-  videoUrl: z.string().trim().max(500).nullable().optional().default(null),
+  imageUrl: z
+    .string()
+    .trim()
+    .max(500)
+    .refine(isSafeImageUrl, 'URL immagine non valido: sono consentiti solo URL HTTPS o asset locali.')
+    .optional()
+    .default(''),
+  videoUrl: z
+    .string()
+    .trim()
+    .max(500)
+    .nullable()
+    .refine(
+      (v) => !v || getSafeVideoMedia(v) !== null,
+      'URL video non autorizzato: sono consentiti solo embed YouTube/Vimeo o anteprime ufficiali.'
+    )
+    .optional()
+    .default(null),
   originalDescription: z.string().trim().max(3000).optional().default(''),
   rewrittenDescription: z.string().trim().min(20).max(3000),
   price: z.union([z.number(), z.string(), z.null()]).optional().default(null),
@@ -737,7 +805,13 @@ const bookInputSchema = z.object({
   title: z.string().trim().min(3).max(200),
   author: z.string().trim().min(2).max(140),
   publisher: z.string().trim().max(140).nullable().optional().default(null),
-  imageUrl: z.string().trim().max(500).optional().default(''),
+  imageUrl: z
+    .string()
+    .trim()
+    .max(500)
+    .refine(isSafeImageUrl, 'URL copertina non valido: sono consentiti solo URL HTTPS o asset locali.')
+    .optional()
+    .default(''),
   description: z.string().trim().min(15).max(2000),
   categoryIds: z.array(z.string().trim().min(1)).min(1).max(5),
   publicationDate: z.string().trim().max(30).nullable().optional().default(null),
@@ -763,6 +837,7 @@ const newsletterSchema = z.object({
 
 async function startServer() {
   const app = express();
+  app.disable('x-powered-by');
   app.set('trust proxy', 1);
   app.use(express.json({ limit: '512kb' }));
 
@@ -774,6 +849,7 @@ async function startServer() {
   app.use((_req, res, next) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
     next();
   });
 
@@ -783,14 +859,13 @@ async function startServer() {
     if (envUrl && /^https?:\/\/[^/\s]+/i.test(envUrl) && !envUrl.includes('MY_APP_URL')) {
       return envUrl.replace(/\/+$/, '');
     }
-    const forwardedProto = (req.headers['x-forwarded-proto'] as string | undefined)?.split(',')[0]?.trim();
-    const forwardedHost = (req.headers['x-forwarded-host'] as string | undefined)?.split(',')[0]?.trim();
-    const host = forwardedHost || req.get('host');
-    const proto = forwardedProto || req.protocol || 'http';
-    if (host) {
-      return `${proto}://${host}`;
-    }
-    return `http://localhost:${PORT}`;
+    const forwardedProto = req.headers['x-forwarded-proto'] as string | undefined;
+    const forwardedHost = req.headers['x-forwarded-host'] as string | undefined;
+    return sanitizeOriginHeader(
+      forwardedProto || req.protocol,
+      forwardedHost || req.get('host'),
+      `http://localhost:${PORT}`
+    );
   }
 
   // Prevent search engines from indexing JSON API routes
@@ -872,17 +947,14 @@ async function startServer() {
     }
 
     try {
-      const targetUrl = await assertAllowedPublicUrl(course.originalUrl);
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 8000);
-      const response = await fetch(targetUrl.toString(), {
-        headers: {
+      const { response } = await fetchWithValidatedRedirects(
+        course.originalUrl,
+        {
           'User-Agent': 'Mozilla/5.0 (compatible; CorsiDigitalMarketingOnline/1.0)',
           Accept: 'text/html,application/xhtml+xml',
         },
-        signal: controller.signal,
-      });
-      clearTimeout(timeout);
+        8000
+      );
 
       if (!response.ok) {
         res.status(404).json({ error: 'Anteprima video momentaneamente non disponibile.' });
@@ -891,20 +963,37 @@ async function startServer() {
 
       const html = (await response.text()).slice(0, 600_000);
       const $ = cheerio.load(html);
-      const mp4Url = $('#course-player').attr('data-src')?.trim() || null;
-      const posterUrl = $('#course-player').attr('poster')?.trim() || course.imageUrl || null;
+      const rawMp4Url = $('#course-player').attr('data-src')?.trim() || null;
+      const rawPosterUrl = $('#course-player').attr('poster')?.trim() || null;
+      const validatedMp4 = getSafeVideoMedia(rawMp4Url);
+      const safePoster =
+        rawPosterUrl && isSafeExternalHref(rawPosterUrl)
+          ? rawPosterUrl
+          : isSafeImageUrl(course.imageUrl)
+          ? course.imageUrl
+          : null;
 
-      if (!mp4Url || !mp4Url.startsWith('https://')) {
+      if (!validatedMp4 || validatedMp4.kind !== 'mp4') {
         res.status(404).json({ error: 'Nessun video di anteprima trovato sulla pagina ufficiale.' });
         return;
       }
 
+      // Prune expired cache entries and bound cache size
+      const now = Date.now();
+      for (const [slugKey, entry] of previewVideoCache.entries()) {
+        if (now >= entry.expiresAt) previewVideoCache.delete(slugKey);
+      }
+      if (previewVideoCache.size >= 200) {
+        const oldest = previewVideoCache.keys().next().value;
+        if (oldest) previewVideoCache.delete(oldest);
+      }
+
       previewVideoCache.set(course.slug, {
-        mp4Url,
-        posterUrl,
-        expiresAt: Date.now() + 1000 * 60 * 60 * 3, // 3 hours (signed URLs last 5 hours)
+        mp4Url: validatedMp4.src,
+        posterUrl: safePoster,
+        expiresAt: now + 1000 * 60 * 60 * 3, // 3 hours (signed URLs last 5 hours)
       });
-      res.json({ mp4Url, posterUrl });
+      res.json({ mp4Url: validatedMp4.src, posterUrl: safePoster });
     } catch {
       res.status(502).json({ error: 'Impossibile recuperare l’anteprima video dalla fonte.' });
     }
@@ -921,12 +1010,29 @@ async function startServer() {
     if (type === 'search') {
       analyticsState.searches += 1;
       if (query) {
-        const key = query.toLowerCase();
-        analyticsState.searchCounts[key] = (analyticsState.searchCounts[key] ?? 0) + 1;
+        const key = sanitizePlainText(query).toLowerCase().slice(0, 80);
+        if (key && !isForbiddenObjectKey(key)) {
+          const currentVal = Object.prototype.hasOwnProperty.call(analyticsState.searchCounts, key)
+            ? analyticsState.searchCounts[key]
+            : 0;
+          const keys = Object.keys(analyticsState.searchCounts);
+          if (currentVal > 0 || keys.length < 500) {
+            analyticsState.searchCounts[key] = currentVal + 1;
+          }
+        }
       }
     }
     if (type === 'category_view' && categorySlug) {
-      analyticsState.categoryCounts[categorySlug] = (analyticsState.categoryCounts[categorySlug] ?? 0) + 1;
+      const validCategory = catalogState.categories.find((c) => c.slug === categorySlug && c.isActive);
+      if (validCategory && !isForbiddenObjectKey(validCategory.slug)) {
+        const currentVal = Object.prototype.hasOwnProperty.call(
+          analyticsState.categoryCounts,
+          validCategory.slug
+        )
+          ? analyticsState.categoryCounts[validCategory.slug]
+          : 0;
+        analyticsState.categoryCounts[validCategory.slug] = currentVal + 1;
+      }
     }
     if (type === 'affiliate_course_click') {
       analyticsState.affiliateCourseClicks += 1;
@@ -999,7 +1105,7 @@ async function startServer() {
       salt,
       claimedAt: new Date().toISOString(),
     };
-    writeJsonFile(ADMIN_FILE, store);
+    writeJsonFile(ADMIN_FILE, store, 0o600);
     const token = issueSessionToken();
     res.json({ token, claimed: true });
   });
@@ -1343,16 +1449,14 @@ async function startServer() {
         return;
       }
 
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 8000);
-      const response = await fetch(targetUrl.toString(), {
-        headers: {
+      const { response } = await fetchWithValidatedRedirects(
+        targetUrl.toString(),
+        {
           'User-Agent': 'CorsiDigitalMarketingOnlineBot/1.0 (+editorial-catalog-checker)',
           Accept: 'text/html,application/xhtml+xml',
         },
-        signal: controller.signal,
-      });
-      clearTimeout(timeout);
+        8000
+      );
 
       if (!response.ok) {
         const msg = `La fonte ha risposto con stato HTTP ${response.status}. Usa l’importazione manuale se la pagina richiede accesso diretto.`;

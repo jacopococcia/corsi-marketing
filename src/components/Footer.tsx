@@ -118,7 +118,7 @@ export function NewsletterForm() {
 }
 
 export function Footer() {
-  const { mainCategories, setConsentStatus } = usePortal();
+  const { mainCategories } = usePortal();
   const topCategories = mainCategories.slice(0, 6);
 
   return (
@@ -177,13 +177,6 @@ export function Footer() {
               <Link to="/termini" className="hover:text-[#0369A1]">Termini e condizioni</Link>
               <Link to="/disclaimer-affiliazioni" className="hover:text-[#0369A1]">Disclaimer affiliazioni</Link>
               <Link to="/contatti" className="hover:text-[#0369A1]">Contatti</Link>
-              <button
-                type="button"
-                onClick={() => setConsentStatus('undecided')}
-                className="hover:text-[#0369A1] underline"
-              >
-                Preferenze cookie
-              </button>
               <a href={resolvePublicAssetUrl('/sitemap.xml')} className="hover:text-[#0369A1]">Sitemap XML</a>
               <a href={resolvePublicAssetUrl('/llms.txt')} className="hover:text-[#0369A1]">LLMs.txt</a>
               <Link to="/admin" className="hover:text-[#0369A1]">Area redazione</Link>
@@ -191,19 +184,8 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#64748B]">
+        <div className="pt-6 text-xs text-[#64748B]">
           <p>© {new Date().getFullYear()} {SITE_CONFIG.name}. Portale informativo: non effettua vendita diretta di corsi o libri.</p>
-          <div className="flex items-center gap-4">
-            <a href={SITE_CONFIG.social.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-[#0369A1]">
-              LinkedIn
-            </a>
-            <a href={SITE_CONFIG.social.youtube} target="_blank" rel="noopener noreferrer" className="hover:text-[#0369A1]">
-              YouTube
-            </a>
-            <a href={SITE_CONFIG.social.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-[#0369A1]">
-              Instagram
-            </a>
-          </div>
         </div>
       </div>
     </footer>

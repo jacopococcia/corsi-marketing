@@ -58,8 +58,11 @@ export function PrivacyPolicyPage() {
       <section className="space-y-2">
         <h2 className="font-display text-lg font-bold text-[#0F172A]">1. Titolare del trattamento</h2>
         <p>
-          Il portale {SITE_CONFIG.name} opera come aggregatore editoriale e comparativo dedicato alla formazione online in ambito digital marketing. Per richieste relative alla privacy è possibile scrivere a{' '}
-          <span className="font-mono text-xs text-[#0369A1]">{SITE_CONFIG.contactEmail}</span>.
+          Il portale {SITE_CONFIG.name} opera come aggregatore editoriale e comparativo dedicato alla formazione online in ambito digital marketing. Per richieste relative alla privacy è possibile inviare una comunicazione tramite il modulo dedicato nella pagina{' '}
+          <Link to="/contatti" className="text-[#0369A1] underline font-medium">
+            Contatti
+          </Link>
+          .
         </p>
       </section>
       <section className="space-y-2">
@@ -215,17 +218,67 @@ export function ContactPage() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
+  const [honeypot, setHoneypot] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState('');
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!name.trim() || !email.trim() || !email.includes('@') || message.trim().length < 10) {
-      setError('Compila nome, email valida e un messaggio di almeno 10 caratteri.');
+    const cleanName = name.trim();
+    const cleanEmail = email.trim();
+    const cleanMessage = message.trim();
+
+    if (!cleanName || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail) || cleanMessage.length < 10) {
+      setError('Compila nome, indirizzo email valido e un messaggio di almeno 10 caratteri.');
       return;
     }
+
+    // Ignore automated bot submissions silently
+    if (honeypot.trim().length > 0) {
+      setSubmitted(true);
+      return;
+    }
+
     setError('');
-    setSubmitted(true);
+    setSubmitting(true);
+    try {
+      const response = await fetch(SITE_CONFIG.contactForm.endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: cleanName,
+          email: cleanEmail,
+          message: cleanMessage,
+          _subject: SITE_CONFIG.contactForm.subject,
+          _replyto: cleanEmail,
+          _template: 'table',
+          _honey: '',
+        }),
+      });
+
+      const payload = await response.json().catch(() => null);
+      const isSuccess =
+        response.ok && (!payload || payload.success === true || payload.success === 'true');
+      if (!isSuccess) {
+        setError(
+          'Non è stato possibile inoltrare il messaggio in questo momento. Riprova tra qualche istante.'
+        );
+        return;
+      }
+
+      setSubmitted(true);
+      setName('');
+      setEmail('');
+      setMessage('');
+    } catch {
+      setError('Errore di connessione durante l’invio. Verifica la rete e riprova.');
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -235,26 +288,48 @@ export function ContactPage() {
       canonicalPath="/contatti"
     >
       <p>
-        Hai notato un link non funzionante, un programma modificato sulla piattaforma originale o vuoi segnalare una risorsa editoriale? Scrivi alla redazione all’indirizzo{' '}
-        <strong className="font-mono text-xs text-[#0369A1]">{SITE_CONFIG.contactEmail}</strong> oppure usa il modulo qui sotto.
+        Hai notato un link non funzionante, un programma modificato sulla piattaforma originale o vuoi segnalare una risorsa editoriale? Compila il modulo qui sotto per scrivere direttamente alla redazione.
       </p>
 
       {submitted ? (
-        <div role="status" className="p-5 rounded-xl bg-[#F8FAFC] border border-[#16A34A]/40 text-[#0F172A]">
-          <p className="font-semibold text-[#16A34A] mb-1">Messaggio registrato in anteprima locale</p>
-          <p className="text-sm text-[#475569]">
-            Grazie per la segnalazione. In ambiente dimostrativo il modulo conferma la validazione senza inviare email reali.
-          </p>
+        <div role="status" className="p-5 rounded-xl bg-[#F8FAFC] border border-[#16A34A]/40 text-[#0F172A] space-y-3">
+          <div>
+            <p className="font-semibold text-[#16A34A] mb-1">Messaggio inviato con successo</p>
+            <p className="text-sm text-[#475569]">
+              Grazie per averci scritto: la tua segnalazione è stata inoltrata alla redazione e ti risponderemo appena possibile.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setSubmitted(false)}
+            className="text-xs font-semibold text-[#0369A1] hover:text-[#075985] underline"
+          >
+            Invia un altro messaggio
+          </button>
         </div>
       ) : (
         <form onSubmit={handleSubmit} noValidate className="space-y-4 max-w-xl pt-2">
+          {/* Anti-spam honeypot field */}
+          <input
+            type="text"
+            name="_honey"
+            value={honeypot}
+            onChange={(e) => setHoneypot(e.target.value)}
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            className="hidden"
+          />
           <div>
             <label htmlFor="contatto-nome" className="block text-xs font-semibold text-[#0F172A] mb-1">
               Nome e cognome
             </label>
             <input
               id="contatto-nome"
+              name="name"
               type="text"
+              required
+              autoComplete="name"
               value={name}
               onChange={(e) => setName(e.target.value)}
               className="w-full min-h-[42px] px-3.5 py-2 text-sm bg-white border border-[#CBD5E1] rounded-lg text-[#0F172A]"
@@ -266,7 +341,10 @@ export function ContactPage() {
             </label>
             <input
               id="contatto-email"
+              name="email"
               type="email"
+              required
+              autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className="w-full min-h-[42px] px-3.5 py-2 text-sm bg-white border border-[#CBD5E1] rounded-lg text-[#0F172A]"
@@ -278,7 +356,9 @@ export function ContactPage() {
             </label>
             <textarea
               id="contatto-messaggio"
+              name="message"
               rows={4}
+              required
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               className="w-full px-3.5 py-2 text-sm bg-white border border-[#CBD5E1] rounded-lg text-[#0F172A]"
@@ -291,9 +371,10 @@ export function ContactPage() {
           )}
           <button
             type="submit"
-            className="px-5 py-2.5 min-h-[44px] text-sm font-semibold text-white bg-[#0369A1] hover:bg-[#075985] rounded-lg transition-colors"
+            disabled={submitting}
+            className="px-5 py-2.5 min-h-[44px] text-sm font-semibold text-white bg-[#0369A1] hover:bg-[#075985] disabled:opacity-60 rounded-lg transition-colors"
           >
-            Invia segnalazione
+            {submitting ? 'Invio in corso...' : 'Invia segnalazione'}
           </button>
           <p className="text-xs text-[#64748B]">
             Consulta la nostra <Link to="/privacy" className="underline text-[#0369A1]">Privacy Policy</Link>.

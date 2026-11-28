@@ -6,7 +6,7 @@ import { getRouterBasename } from './utils/basePath';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { CompareDrawer } from './components/CompareDrawer';
-import { CookieBanner } from './components/CookieBanner';
+import { WhatsAppButton } from './components/WhatsAppButton';
 import { HomePage } from './pages/HomePage';
 import { CatalogPage } from './pages/CatalogPage';
 import { CategoriesPage } from './pages/CategoriesPage';
@@ -101,7 +101,7 @@ function AppShell() {
       </main>
       <Footer />
       <CompareDrawer />
-      <CookieBanner />
+      <WhatsAppButton />
     </div>
   );
 }

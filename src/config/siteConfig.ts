@@ -9,7 +9,10 @@ export const SITE_CONFIG = {
     'Confronta corsi online di SEO, social media, advertising, email marketing, personal branding e manuali italiani di digital marketing in un unico portale.',
   language: 'it',
   locale: 'it_IT',
-  contactEmail: 'redazione@corsidigitalmarketingonline.example',
+  contactForm: {
+    endpoint: 'https://formsubmit.co/ajax/close2me@tiscali.it',
+    subject: 'Contatti da "Corsidigitalmarketing.com"',
+  },
   location: 'Italia',
   colors: {
     white: '#FFFFFF',
@@ -22,10 +25,9 @@ export const SITE_CONFIG = {
     border: '#E2E8F0',
     positive: '#16A34A',
   },
-  social: {
-    linkedin: 'https://www.linkedin.com',
-    youtube: 'https://www.youtube.com',
-    instagram: 'https://www.instagram.com',
+  whatsapp: {
+    phone: '573159530496',
+    defaultMessage: 'Ciao, vorrei maggiori informazioni su Corsi Digital Marketing online.',
   },
   affiliate: {
     corsiIt: {
