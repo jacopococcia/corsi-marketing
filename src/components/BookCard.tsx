@@ -2,7 +2,7 @@ import { ExternalLink } from 'lucide-react';
 import type { Book, Category } from '../types/models';
 import { usePortal } from '../context/PortalContext';
 import { formatItalianDate } from '../utils/catalog';
-import { isSafeExternalHref } from '../utils/affiliate';
+import { buildAmazonAffiliateUrl, isSafeExternalHref } from '../utils/affiliate';
 import { SafeImage } from './SafeImage';
 
 interface BookCardProps {
@@ -13,7 +13,24 @@ interface BookCardProps {
 export function BookCard({ book, categories }: BookCardProps) {
   const { trackEvent } = usePortal();
   const primaryCat = categories.find((c) => c.id === book.categoryIds[0]);
-  const safeHref = isSafeExternalHref(book.affiliateUrl) ? book.affiliateUrl : null;
+  const builtAffiliate = book.asin ? buildAmazonAffiliateUrl(book.asin, book.affiliateUrl) : null;
+  const resolvedAffiliateHref =
+    builtAffiliate?.valid && builtAffiliate.affiliateUrl
+      ? builtAffiliate.affiliateUrl
+      : book.affiliateUrl;
+  const safeHref = isSafeExternalHref(resolvedAffiliateHref) ? resolvedAffiliateHref : null;
+
+  const coverImage = (
+    <SafeImage
+      src={book.imageUrl}
+      alt={`Copertina del libro ${book.title}`}
+      fallbackLabel={book.title}
+      fit="contain"
+      aspectClass="w-36 sm:w-full aspect-[2/3]"
+      className="bg-transparent"
+      imgClassName="drop-shadow-sm transition-transform duration-200 group-hover:scale-[1.03]"
+    />
+  );
 
   return (
     <article
@@ -21,15 +38,20 @@ export function BookCard({ book, categories }: BookCardProps) {
       className="flex flex-col sm:flex-row bg-white border border-[#E2E8F0] hover:border-[#CBD5E1] rounded-xl overflow-hidden transition-colors"
     >
       <div className="sm:w-44 shrink-0 bg-[#F8FAFC] border-b sm:border-b-0 sm:border-r border-[#F1F5F9] p-4 flex items-center justify-center">
-        <SafeImage
-          src={book.imageUrl}
-          alt={`Copertina del libro ${book.title}`}
-          fallbackLabel={book.title}
-          fit="contain"
-          aspectClass="w-36 sm:w-full aspect-[2/3]"
-          className="bg-transparent"
-          imgClassName="drop-shadow-sm"
-        />
+        {safeHref ? (
+          <a
+            href={safeHref}
+            target="_blank"
+            rel="noopener noreferrer sponsored"
+            aria-label={`Vedi "${book.title}" su Amazon Italia (link affiliato)`}
+            onClick={() => trackEvent({ type: 'affiliate_book_click', targetId: book.id })}
+            className="group block w-36 sm:w-full rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0369A1]"
+          >
+            {coverImage}
+          </a>
+        ) : (
+          coverImage
+        )}
       </div>
 
       <div className="flex-1 flex flex-col p-5">
