@@ -7,8 +7,17 @@ import {defineConfig} from 'vite';
 function resolveViteBase(): string {
   const explicit = process.env.VITE_BASE_PATH?.trim();
   if (explicit) {
+    if (explicit === '/' || explicit === './' || explicit === '.') {
+      return '/';
+    }
     const withLeading = explicit.startsWith('/') ? explicit : `/${explicit}`;
     return withLeading.endsWith('/') ? withLeading : `${withLeading}/`;
+  }
+  if (
+    fs.existsSync(path.resolve(__dirname, 'CNAME')) ||
+    fs.existsSync(path.resolve(__dirname, 'public/CNAME'))
+  ) {
+    return '/';
   }
   if (process.env.GITHUB_ACTIONS === 'true' && process.env.GITHUB_REPOSITORY) {
     const repo = process.env.GITHUB_REPOSITORY.split('/')[1];

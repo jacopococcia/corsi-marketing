@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   getPublicSiteOrigin,
   getRouterBasename,
+  isStaticHostingBuild,
   normalizeBaseUrl,
   resolvePublicAssetUrl,
 } from './basePath';
@@ -45,4 +46,11 @@ test('getPublicSiteOrigin appends router basename cleanly', () => {
     'https://jacopococcia.github.io/corsi-marketing'
   );
   assert.equal(getPublicSiteOrigin('http://localhost:3000', '/'), 'http://localhost:3000');
+  assert.equal(getPublicSiteOrigin('https://corsidigitalmarketing.com', '/'), 'https://corsidigitalmarketing.com');
+});
+
+test('isStaticHostingBuild detects both custom-domain static builds and subpath builds', () => {
+  assert.equal(isStaticHostingBuild('true', '/'), true);
+  assert.equal(isStaticHostingBuild('false', '/corsi-marketing/'), true);
+  assert.equal(isStaticHostingBuild('false', '/'), false);
 });

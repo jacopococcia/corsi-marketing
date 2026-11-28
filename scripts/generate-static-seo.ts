@@ -33,7 +33,7 @@ function resolveStaticOrigin(): string {
         : `https://${owner}.github.io/${repo}`;
     }
   }
-  return 'https://jacopococcia.github.io/corsi-marketing';
+  return 'https://corsidigitalmarketing.com';
 }
 
 function loadMergedCatalog(): StaticCatalogPayload {

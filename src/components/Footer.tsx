@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { usePortal } from '../context/PortalContext';
-import { getBaseUrl, resolvePublicAssetUrl } from '../utils/basePath';
+import { isStaticHostingBuild, resolvePublicAssetUrl } from '../utils/basePath';
 
 export function NewsletterForm() {
   const [email, setEmail] = useState('');
@@ -24,7 +24,7 @@ export function NewsletterForm() {
     }
     setStatus('submitting');
     setFeedback('');
-    if (getBaseUrl() !== '/') {
+    if (isStaticHostingBuild()) {
       setStatus('success');
       setFeedback('Richiesta registrata in modalità dimostrativa statica. Nessun invio commerciale verrà effettuato.');
       setEmail('');

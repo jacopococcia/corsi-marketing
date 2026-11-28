@@ -27,6 +27,7 @@ jobs:
           node-version: 22
 
       - name: Setup Pages
+        id: pages
         uses: actions/configure-pages@v5
 
       - name: Install dependencies
@@ -34,8 +35,9 @@ jobs:
 
       - name: Build production bundle for GitHub Pages
         env:
-          VITE_BASE_PATH: /${{ github.event.repository.name }}/
-          SITE_ORIGIN: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+          VITE_BASE_PATH: ${{ steps.pages.outputs.base_path || '/' }}
+          VITE_STATIC_HOSTING: 'true'
+          SITE_ORIGIN: ${{ steps.pages.outputs.base_url || 'https://corsidigitalmarketing.com' }}
         run: npm run build
 
       - name: Upload Pages artifact

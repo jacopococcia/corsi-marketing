@@ -1,7 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { SEED_BOOKS, SEED_CATEGORIES, SEED_COURSES, SEED_TAGS } from '../data/seedCatalog';
 import type { Book, Category, Course, Tag } from '../types/models';
-import { getBaseUrl, resolvePublicAssetUrl } from '../utils/basePath';
+import { isStaticHostingBuild, resolvePublicAssetUrl } from '../utils/basePath';
 
 const FAVORITES_KEY = 'dah_favorites_v1';
 const COMPARE_KEY = 'dah_compare_v1';
@@ -93,11 +93,11 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
       setBooks(data.books ?? []);
     };
 
-    const isSubpathStaticBuild = getBaseUrl() !== '/';
+    const isStaticBuild = isStaticHostingBuild();
 
     try {
-      // 1. Live full-stack Express API (only when deployed at root '/')
-      if (!isSubpathStaticBuild) {
+      // 1. Live full-stack Express API (only when not built for static hosting)
+      if (!isStaticBuild) {
         try {
           const res = await fetch('/api/catalog');
           const contentType = res.headers.get('content-type') || '';

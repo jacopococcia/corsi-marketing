@@ -17,6 +17,17 @@ export function getBaseUrl(): string {
   return normalizeBaseUrl(metaEnv?.BASE_URL);
 }
 
+export function isStaticHostingBuild(staticFlag?: string, rawBase?: string): boolean {
+  const flag =
+    staticFlag ??
+    (import.meta as unknown as { env?: { VITE_STATIC_HOSTING?: string } }).env
+      ?.VITE_STATIC_HOSTING;
+  if (flag === 'true') {
+    return true;
+  }
+  return normalizeBaseUrl(rawBase ?? getBaseUrl()) !== '/';
+}
+
 export function getRouterBasename(rawBase?: string): string {
   const normalized = normalizeBaseUrl(rawBase ?? getBaseUrl());
   return normalized === '/' ? '/' : normalized.replace(/\/+$/, '');
@@ -48,7 +59,7 @@ export function resolvePublicAssetUrl(url: string | null | undefined, rawBase?: 
 export function getPublicSiteOrigin(windowOrigin?: string, rawBase?: string): string {
   const origin =
     windowOrigin ??
-    (typeof window !== 'undefined' ? window.location.origin : 'https://corsidigitalmarketingonline.example');
+    (typeof window !== 'undefined' ? window.location.origin : 'https://corsidigitalmarketing.com');
   const basename = getRouterBasename(rawBase);
   const cleanOrigin = origin.replace(/\/+$/, '');
   return basename === '/' ? cleanOrigin : `${cleanOrigin}${basename}`;

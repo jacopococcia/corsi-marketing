@@ -5,7 +5,7 @@ import { usePortal } from '../context/PortalContext';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { formatEuroPrice, formatItalianDate } from '../utils/catalog';
 import { buildCourseDetailJsonLdGraph, clampMetaDescription } from '../utils/seoEngine';
-import { getBaseUrl, getPublicSiteOrigin } from '../utils/basePath';
+import { getPublicSiteOrigin, isStaticHostingBuild } from '../utils/basePath';
 import { getSafeVideoMedia, isSafeExternalHref } from '../utils/affiliate';
 import { SafeImage } from '../components/SafeImage';
 import { CompareButton, CourseCard, FavoriteButton } from '../components/CourseCard';
@@ -38,7 +38,7 @@ export function CourseDetailPage() {
       return;
     }
     if (videoMedia.kind !== 'api-preview') return;
-    if (getBaseUrl() !== '/') {
+    if (isStaticHostingBuild()) {
       setVideoFailed(true);
       return;
     }
