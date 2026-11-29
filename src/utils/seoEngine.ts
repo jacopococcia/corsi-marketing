@@ -1218,7 +1218,7 @@ export function resolveRouteSeo(
     };
   }
 
-  // 10. Non-indexable User/Admin Utility Routes (/preferiti, /confronta, /admin)
+  // 10. Non-indexable User Utility Routes (/preferiti, /confronta)
   const privateUtilityPages: Record<string, { title: string; description: string }> = {
     '/preferiti': {
       title: `I tuoi corsi preferiti – ${SITE_CONFIG.name}`,
@@ -1227,10 +1227,6 @@ export function resolveRouteSeo(
     '/confronta': {
       title: `Confronta corsi di digital marketing – ${SITE_CONFIG.name}`,
       description: 'Confronto affiancato fino a 4 corsi online per piattaforma, durata, livello, formato e programma.',
-    },
-    '/admin': {
-      title: `Area redazione – ${SITE_CONFIG.name}`,
-      description: 'Pannello amministrativo protetto per la gestione del catalogo corsi e manuali.',
     },
   };
 

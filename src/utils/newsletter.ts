@@ -151,7 +151,7 @@ export function buildSubscriptionAlertEmail(params: {
     `Email iscritto: ${params.subscriberEmail}`,
     `Data e ora: ${dateIt}`,
     `Totale iscritti attivi in lista: ${params.totalActiveSubscribers}`,
-    `Gestisci la lista iscritti: ${base}/admin`,
+    `Portale: ${base}/`,
   ].join('\n');
 
   const html = `<!doctype html>
@@ -165,7 +165,7 @@ export function buildSubscriptionAlertEmail(params: {
     <p style="margin: 0;"><strong>Iscritti attivi in lista:</strong> ${params.totalActiveSubscribers}</p>
   </div>
   <p style="margin: 18px 0 0; font-size: 13px; color: #64748B;">
-    <a href="${escapeHtmlAttr(`${base}/admin`)}" style="color: #0369A1;">Apri l’area redazione per gestire la lista iscritti</a>
+    <a href="${escapeHtmlAttr(`${base}/`)}" style="color: #0369A1;">Visita ${escapeHtmlAttr(SITE_CONFIG.name)}</a>
   </p>
 </body>
 </html>`;

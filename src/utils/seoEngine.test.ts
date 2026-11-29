@@ -93,15 +93,17 @@ test('resolveRouteSeo prevents faceted duplicate indexing, protects private rout
   assert.equal(faceted.canonicalUrl, `${ORIGIN}/corsi`);
   assert.equal(faceted.robots, 'noindex, follow');
 
-  for (const privatePath of ['/admin', '/preferiti', '/confronta']) {
+  for (const privatePath of ['/preferiti', '/confronta']) {
     const res = resolveRouteSeo(privatePath, {}, ORIGIN, CATALOG);
     assert.equal(res.statusCode, 200);
     assert.equal(res.robots, 'noindex, nofollow');
   }
 
-  const missing = resolveRouteSeo('/pagina-inesistente-404', {}, ORIGIN, CATALOG);
-  assert.equal(missing.statusCode, 404);
-  assert.equal(missing.robots, 'noindex, nofollow');
+  for (const missingPath of ['/admin', '/pagina-inesistente-404']) {
+    const missing = resolveRouteSeo(missingPath, {}, ORIGIN, CATALOG);
+    assert.equal(missing.statusCode, 404);
+    assert.equal(missing.robots, 'noindex, nofollow');
+  }
 });
 
 test('injectSeoIntoHtml injects meta tags, canonical, hreflang, JSON-LD, and zero-JS prerender HTML cleanly', () => {

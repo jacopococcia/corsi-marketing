@@ -6,11 +6,6 @@ export function WhatsAppButton() {
   const { compareIds } = usePortal();
   const location = useLocation();
 
-  // Hide inside private editorial admin route
-  if (location.pathname.startsWith('/admin')) {
-    return null;
-  }
-
   const hasBottomCompareBar = compareIds.length > 0 && location.pathname !== '/confronta';
   const whatsappHref = `https://wa.me/${SITE_CONFIG.whatsapp.phone}?text=${encodeURIComponent(
     SITE_CONFIG.whatsapp.defaultMessage

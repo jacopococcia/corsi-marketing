@@ -164,8 +164,7 @@ export function CompareDrawer() {
   } = usePortal();
 
   const location = useLocation();
-  const hideFloatingBar =
-    location.pathname.startsWith('/confronta') || location.pathname.startsWith('/admin');
+  const hideFloatingBar = location.pathname.startsWith('/confronta');
   const comparedCourses = courses.filter((c) => compareIds.includes(c.id));
 
   return (

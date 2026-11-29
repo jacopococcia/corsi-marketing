@@ -22,7 +22,6 @@ import {
   PrivacyPolicyPage,
   TermsPage,
 } from './pages/LegalPages';
-import { AdminPage } from './pages/AdminPage';
 
 function RouteEffects() {
   const location = useLocation();
@@ -95,7 +94,6 @@ function AppShell() {
           <Route path="/termini" element={<TermsPage />} />
           <Route path="/disclaimer-affiliazioni" element={<AffiliateDisclaimerPage />} />
           <Route path="/contatti" element={<ContactPage />} />
-          <Route path="/admin" element={<AdminPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>

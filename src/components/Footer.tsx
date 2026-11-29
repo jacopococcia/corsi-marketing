@@ -218,7 +218,6 @@ export function Footer() {
               <Link to="/contatti" className="hover:text-[#0369A1]">Contatti</Link>
               <a href={resolvePublicAssetUrl('/sitemap.xml')} className="hover:text-[#0369A1]">Sitemap XML</a>
               <a href={resolvePublicAssetUrl('/llms.txt')} className="hover:text-[#0369A1]">LLMs.txt</a>
-              <Link to="/admin" className="hover:text-[#0369A1]">Area redazione</Link>
             </div>
           </div>
         </div>
