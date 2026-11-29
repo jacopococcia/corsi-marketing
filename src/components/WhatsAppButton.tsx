@@ -18,13 +18,13 @@ export function WhatsAppButton() {
       rel="noopener noreferrer"
       aria-label="Chatta su WhatsApp"
       title="Scrivici su WhatsApp"
-      className={`fixed right-5 z-40 inline-flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white shadow-lg shadow-[#25D366]/30 transition-all duration-200 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#128C7E] ${
-        hasBottomCompareBar ? 'bottom-24 sm:bottom-20' : 'bottom-5'
+      className={`fixed right-4 sm:right-5 z-40 inline-flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white shadow-lg shadow-[#25D366]/30 transition-all duration-200 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#128C7E] ${
+        hasBottomCompareBar ? 'bottom-24 sm:bottom-20' : 'bottom-4 sm:bottom-5'
       }`}
     >
       <svg
         viewBox="0 0 32 32"
-        className="w-7 h-7 fill-current"
+        className="w-6 h-6 sm:w-7 sm:h-7 fill-current"
         aria-hidden="true"
         focusable="false"
       >

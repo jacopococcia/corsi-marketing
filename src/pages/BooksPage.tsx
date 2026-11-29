@@ -69,7 +69,7 @@ export function BooksPage() {
           />
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2 w-full md:w-auto min-w-0">
           <label htmlFor="categoria-libri" className="text-xs font-medium text-[#475569] whitespace-nowrap">
             Categoria
           </label>
@@ -77,7 +77,7 @@ export function BooksPage() {
             id="categoria-libri"
             value={categorySlug}
             onChange={(e) => setCategorySlug(e.target.value)}
-            className="min-h-[42px] px-3 py-2 text-sm bg-white border border-[#CBD5E1] rounded-lg text-[#0F172A]"
+            className="w-full sm:w-auto max-w-full min-w-0 min-h-[44px] sm:min-h-[42px] px-3 py-2 text-base sm:text-sm bg-white border border-[#CBD5E1] rounded-lg text-[#0F172A]"
           >
             <option value="all">Tutte le categorie</option>
             {bookCategorySlugs.map((cat) => (

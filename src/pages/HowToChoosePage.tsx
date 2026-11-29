@@ -95,7 +95,7 @@ export function HowToChoosePage() {
               id="guida-argomento"
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value)}
-              className="w-full min-h-[42px] px-3 py-2 text-sm bg-white border border-[#CBD5E1] rounded-lg text-[#0F172A]"
+              className="w-full min-h-[44px] sm:min-h-[42px] px-3 py-2 text-base sm:text-sm bg-white border border-[#CBD5E1] rounded-lg text-[#0F172A]"
             >
               <option value="all">Qualsiasi area del digital marketing</option>
               {mainCategories.map((cat) => (
@@ -114,7 +114,7 @@ export function HowToChoosePage() {
               id="guida-livello"
               value={selectedLevel}
               onChange={(e) => setSelectedLevel(e.target.value as CourseLevel | 'all')}
-              className="w-full min-h-[42px] px-3 py-2 text-sm bg-white border border-[#CBD5E1] rounded-lg text-[#0F172A]"
+              className="w-full min-h-[44px] sm:min-h-[42px] px-3 py-2 text-base sm:text-sm bg-white border border-[#CBD5E1] rounded-lg text-[#0F172A]"
             >
               <option value="all">Tutti i livelli</option>
               <option value="Base">Base (parto da zero)</option>

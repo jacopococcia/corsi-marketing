@@ -276,7 +276,7 @@ export function HomePage() {
                       type="button"
                       aria-selected={featuredTab === tab.id}
                       onClick={() => setFeaturedTab(tab.id)}
-                      className={`px-3.5 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
+                      className={`px-3.5 py-2 min-h-[40px] text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                         featuredTab === tab.id
                           ? 'bg-[#0369A1] text-white'
                           : 'text-[#475569] hover:text-[#0F172A]'

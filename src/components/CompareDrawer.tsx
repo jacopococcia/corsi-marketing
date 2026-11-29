@@ -23,15 +23,19 @@ export function CourseComparisonTable({
       .join(', ') || 'Digital marketing';
 
   return (
-    <div className="overflow-x-auto border border-[#E2E8F0] rounded-xl bg-white">
-      <table className="w-full min-w-[680px] text-left border-collapse">
-        <thead>
-          <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC]">
-            <th scope="col" className="p-4 text-xs font-semibold text-[#475569] w-44">
-              Criterio
-            </th>
-            {courses.map((course) => (
-              <th key={course.id} scope="col" className="p-4 align-top min-w-[200px]">
+    <div className="space-y-2">
+      <p className="sm:hidden text-xs text-[#64748B]">
+        Scorri lateralmente la tabella per confrontare tutti i corsi selezionati.
+      </p>
+      <div className="overflow-x-auto border border-[#E2E8F0] rounded-xl bg-white">
+        <table className="w-full min-w-[600px] sm:min-w-[680px] text-left border-collapse">
+          <thead>
+            <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC]">
+              <th scope="col" className="p-3 sm:p-4 text-xs font-semibold text-[#475569] w-28 sm:w-44">
+                Criterio
+              </th>
+              {courses.map((course) => (
+                <th key={course.id} scope="col" className="p-3 sm:p-4 align-top min-w-[180px] sm:min-w-[200px]">
                 <div className="flex items-start justify-between gap-2">
                   <Link
                     to={`/corsi/${course.slug}`}
@@ -146,6 +150,7 @@ export function CourseComparisonTable({
           </tr>
         </tbody>
       </table>
+      </div>
     </div>
   );
 }

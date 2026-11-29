@@ -114,7 +114,7 @@ export function NewsletterForm() {
             onChange={(e) => setEmail(e.target.value)}
             placeholder="nome@esempio.it"
             autoComplete="email"
-            className="flex-1 min-h-[42px] px-3.5 py-2 text-sm bg-white border border-[#CBD5E1] rounded-lg text-[#0F172A] placeholder:text-[#64748B] focus:border-[#0369A1]"
+            className="flex-1 min-h-[44px] sm:min-h-[42px] px-3.5 py-2 text-base sm:text-sm bg-white border border-[#CBD5E1] rounded-lg text-[#0F172A] placeholder:text-[#64748B] focus:border-[#0369A1]"
           />
           <button
             type="submit"
@@ -162,7 +162,7 @@ export function Footer() {
 
   return (
     <footer className="bg-[#F8FAFC] border-t border-[#E2E8F0] mt-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-24 sm:py-14">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-[#E2E8F0]">
           {/* Brand & Disclosure Summary */}
           <div className="lg:col-span-4 space-y-4">

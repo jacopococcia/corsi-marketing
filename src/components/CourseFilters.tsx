@@ -24,7 +24,7 @@ export function SortSelect({
         id="ordina-corsi"
         value={value}
         onChange={(e) => onChange(e.target.value as SortOption)}
-        className="min-h-[40px] px-3 py-1.5 text-sm bg-white border border-[#CBD5E1] rounded-lg text-[#0F172A] focus:border-[#0369A1]"
+        className="max-w-full min-w-0 min-h-[44px] sm:min-h-[40px] px-3 py-1.5 text-base sm:text-sm bg-white border border-[#CBD5E1] rounded-lg text-[#0F172A] focus:border-[#0369A1]"
       >
         <option value="relevance">Rilevanza</option>
         <option value="recommended">Consigliati</option>
@@ -85,7 +85,7 @@ export function CourseFilters({
               type="button"
               onClick={() => onChange({ contentType: opt.id })}
               aria-pressed={filters.contentType === opt.id}
-              className={`px-2 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
+              className={`px-2 py-2 min-h-[38px] text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
                 filters.contentType === opt.id
                   ? 'bg-[#0369A1] text-white'
                   : 'text-[#475569] hover:text-[#0F172A]'
@@ -106,7 +106,7 @@ export function CourseFilters({
           id="filtro-categoria"
           value={filters.categorySlug}
           onChange={(e) => onChange({ categorySlug: e.target.value, subcategorySlug: 'all' })}
-          className="w-full min-h-[40px] px-3 py-2 text-sm bg-white border border-[#CBD5E1] rounded-lg text-[#0F172A]"
+          className="w-full min-h-[44px] sm:min-h-[40px] px-3 py-2 text-base sm:text-sm bg-white border border-[#CBD5E1] rounded-lg text-[#0F172A]"
         >
           <option value="all">Tutte le categorie</option>
           {mainCategories.map((cat) => (
@@ -127,7 +127,7 @@ export function CourseFilters({
             id="filtro-sottocategoria"
             value={filters.subcategorySlug}
             onChange={(e) => onChange({ subcategorySlug: e.target.value })}
-            className="w-full min-h-[40px] px-3 py-2 text-sm bg-white border border-[#CBD5E1] rounded-lg text-[#0F172A]"
+            className="w-full min-h-[44px] sm:min-h-[40px] px-3 py-2 text-base sm:text-sm bg-white border border-[#CBD5E1] rounded-lg text-[#0F172A]"
           >
             <option value="all">Tutte le sottocategorie</option>
             {subcategories.map((sub) => (
@@ -148,7 +148,7 @@ export function CourseFilters({
           id="filtro-piattaforma"
           value={filters.source}
           onChange={(e) => onChange({ source: e.target.value as CourseFilterState['source'] })}
-          className="w-full min-h-[40px] px-3 py-2 text-sm bg-white border border-[#CBD5E1] rounded-lg text-[#0F172A]"
+          className="w-full min-h-[44px] sm:min-h-[40px] px-3 py-2 text-base sm:text-sm bg-white border border-[#CBD5E1] rounded-lg text-[#0F172A]"
         >
           <option value="all">Tutte le piattaforme</option>
           <option value="corsi-it">Corsi.it</option>
@@ -166,7 +166,7 @@ export function CourseFilters({
           id="filtro-livello"
           value={filters.level}
           onChange={(e) => onChange({ level: e.target.value as CourseFilterState['level'] })}
-          className="w-full min-h-[40px] px-3 py-2 text-sm bg-white border border-[#CBD5E1] rounded-lg text-[#0F172A]"
+          className="w-full min-h-[44px] sm:min-h-[40px] px-3 py-2 text-base sm:text-sm bg-white border border-[#CBD5E1] rounded-lg text-[#0F172A]"
         >
           <option value="all">Tutti i livelli</option>
           <option value="Base">Base</option>
@@ -185,7 +185,7 @@ export function CourseFilters({
           id="filtro-durata"
           value={filters.durationRange}
           onChange={(e) => onChange({ durationRange: e.target.value as CourseFilterState['durationRange'] })}
-          className="w-full min-h-[40px] px-3 py-2 text-sm bg-white border border-[#CBD5E1] rounded-lg text-[#0F172A]"
+          className="w-full min-h-[44px] sm:min-h-[40px] px-3 py-2 text-base sm:text-sm bg-white border border-[#CBD5E1] rounded-lg text-[#0F172A]"
         >
           <option value="all">Qualsiasi durata</option>
           <option value="short">Breve (fino a 5 ore)</option>
@@ -203,7 +203,7 @@ export function CourseFilters({
           id="filtro-formato"
           value={filters.format}
           onChange={(e) => onChange({ format: e.target.value as CourseFilterState['format'] })}
-          className="w-full min-h-[40px] px-3 py-2 text-sm bg-white border border-[#CBD5E1] rounded-lg text-[#0F172A]"
+          className="w-full min-h-[44px] sm:min-h-[40px] px-3 py-2 text-base sm:text-sm bg-white border border-[#CBD5E1] rounded-lg text-[#0F172A]"
         >
           <option value="all">Tutti i formati</option>
           <option value="Video on-demand">Video on-demand</option>
@@ -222,7 +222,7 @@ export function CourseFilters({
           id="filtro-prezzo"
           value={filters.priceRange}
           onChange={(e) => onChange({ priceRange: e.target.value as CourseFilterState['priceRange'] })}
-          className="w-full min-h-[40px] px-3 py-2 text-sm bg-white border border-[#CBD5E1] rounded-lg text-[#0F172A]"
+          className="w-full min-h-[44px] sm:min-h-[40px] px-3 py-2 text-base sm:text-sm bg-white border border-[#CBD5E1] rounded-lg text-[#0F172A]"
         >
           <option value="all">Qualsiasi prezzo</option>
           <option value="under_50">Sotto 50 €</option>
@@ -241,7 +241,7 @@ export function CourseFilters({
           id="filtro-lingua"
           value={filters.language}
           onChange={(e) => onChange({ language: e.target.value as CourseFilterState['language'] })}
-          className="w-full min-h-[40px] px-3 py-2 text-sm bg-white border border-[#CBD5E1] rounded-lg text-[#0F172A]"
+          className="w-full min-h-[44px] sm:min-h-[40px] px-3 py-2 text-base sm:text-sm bg-white border border-[#CBD5E1] rounded-lg text-[#0F172A]"
         >
           <option value="all">Tutte le lingue</option>
           <option value="Italiano">Italiano</option>

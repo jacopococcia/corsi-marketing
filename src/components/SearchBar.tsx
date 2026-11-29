@@ -59,7 +59,7 @@ export function SearchBar({
             value={localVal}
             onChange={(e) => setLocalVal(e.target.value)}
             placeholder={placeholder}
-            className="w-full min-h-[46px] pl-10 pr-10 py-2.5 text-sm bg-white border border-[#CBD5E1] rounded-lg text-[#0F172A] placeholder:text-[#64748B] focus:border-[#0369A1]"
+            className="w-full min-h-[46px] pl-10 pr-10 py-2.5 text-base sm:text-sm bg-white border border-[#CBD5E1] rounded-lg text-[#0F172A] placeholder:text-[#64748B] focus:border-[#0369A1]"
           />
           {localVal && (
             <button

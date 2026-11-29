@@ -126,7 +126,7 @@ export function EditorialPage() {
               value={glossaryQuery}
               onChange={(e) => setGlossaryQuery(e.target.value)}
               placeholder="Cerca un termine (es. SEO, CRO)..."
-              className="min-h-[40px] px-3.5 py-2 text-sm bg-white border border-[#CBD5E1] rounded-lg text-[#0F172A]"
+              className="w-full sm:w-auto max-w-full min-h-[44px] sm:min-h-[40px] px-3.5 py-2 text-base sm:text-sm bg-white border border-[#CBD5E1] rounded-lg text-[#0F172A]"
             />
             <label htmlFor="categoria-glossario" className="sr-only">
               Filtra glossario per area
@@ -135,7 +135,7 @@ export function EditorialPage() {
               id="categoria-glossario"
               value={glossaryCategory}
               onChange={(e) => setGlossaryCategory(e.target.value)}
-              className="min-h-[40px] px-3 py-2 text-sm bg-white border border-[#CBD5E1] rounded-lg text-[#0F172A]"
+              className="w-full sm:w-auto max-w-full min-h-[44px] sm:min-h-[40px] px-3 py-2 text-base sm:text-sm bg-white border border-[#CBD5E1] rounded-lg text-[#0F172A]"
             >
               {glossaryCategories.map((c) => (
                 <option key={c} value={c}>

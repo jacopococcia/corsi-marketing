@@ -25,11 +25,11 @@ export function Header() {
         Salta al contenuto principale
       </a>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3 sm:gap-6 lg:gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-6 lg:gap-8">
         {/* Zone 1: Single-element Brand Wordmark */}
         <Link
           to="/"
-          className="font-display text-[15px] sm:text-lg font-bold tracking-tight text-[#0F172A] hover:text-[#0369A1] transition-colors whitespace-nowrap shrink-0"
+          className="font-display text-[15px] sm:text-lg font-bold tracking-tight text-[#0F172A] hover:text-[#0369A1] transition-colors whitespace-nowrap min-w-0 truncate py-2"
         >
           {SITE_CONFIG.name}
         </Link>
@@ -58,10 +58,10 @@ export function Header() {
           <Link
             to="/preferiti"
             aria-label={`Preferiti (${favoriteIds.length} corsi salvati)`}
-            className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 text-sm font-medium text-[#0F172A] bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg hover:border-[#38BDF8] hover:text-[#0369A1] transition-colors whitespace-nowrap shrink-0 min-h-[40px]"
+            className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 text-sm font-medium text-[#0F172A] bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg hover:border-[#38BDF8] hover:text-[#0369A1] transition-colors whitespace-nowrap shrink-0 min-w-[44px] min-h-[44px] sm:min-h-[40px]"
           >
             <Bookmark className="w-4 h-4 text-[#0369A1]" aria-hidden="true" />
-            <span>Preferiti</span>
+            <span className="hidden sm:inline">Preferiti</span>
             {favoriteIds.length > 0 && (
               <span className="font-mono text-xs text-[#0369A1] tabular-nums">
                 ({favoriteIds.length})
@@ -75,7 +75,7 @@ export function Header() {
             aria-expanded={mobileOpen}
             aria-controls="menu-mobile"
             aria-label={mobileOpen ? 'Chiudi menu di navigazione' : 'Apri menu di navigazione'}
-            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-[#E2E8F0] text-[#0F172A] hover:bg-[#F8FAFC] transition-colors"
+            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-[#E2E8F0] text-[#0F172A] hover:bg-[#F8FAFC] transition-colors shrink-0"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -95,7 +95,7 @@ export function Header() {
               to={item.to}
               onClick={() => setMobileOpen(false)}
               className={({ isActive }) =>
-                `block px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                `block px-3 py-3 rounded-lg text-sm font-medium transition-colors ${
                   isActive
                     ? 'bg-[#E0F2FE] text-[#0369A1]'
                     : 'text-[#0F172A] hover:bg-[#F8FAFC]'
@@ -109,12 +109,23 @@ export function Header() {
             to="/confronta"
             onClick={() => setMobileOpen(false)}
             className={({ isActive }) =>
-              `block px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+              `block px-3 py-3 rounded-lg text-sm font-medium transition-colors ${
                 isActive ? 'bg-[#E0F2FE] text-[#0369A1]' : 'text-[#0F172A] hover:bg-[#F8FAFC]'
               }`
             }
           >
             Confronta corsi
+          </NavLink>
+          <NavLink
+            to="/preferiti"
+            onClick={() => setMobileOpen(false)}
+            className={({ isActive }) =>
+              `block px-3 py-3 rounded-lg text-sm font-medium transition-colors ${
+                isActive ? 'bg-[#E0F2FE] text-[#0369A1]' : 'text-[#0F172A] hover:bg-[#F8FAFC]'
+              }`
+            }
+          >
+            Preferiti{favoriteIds.length > 0 ? ` (${favoriteIds.length})` : ''}
           </NavLink>
         </nav>
       )}
