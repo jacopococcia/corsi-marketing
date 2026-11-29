@@ -2074,6 +2074,8 @@ async function startServer() {
   // --- Frontend Serving (Vite Middleware in dev, static dist in production) with SSR SEO Head ---
   const isProd = process.env.NODE_ENV === 'production';
   if (!isProd) {
+    const publicDir = path.resolve(process.cwd(), 'public');
+    app.use(express.static(publicDir, { index: false }));
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'custom',
