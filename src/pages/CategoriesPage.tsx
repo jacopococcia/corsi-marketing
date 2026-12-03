@@ -17,9 +17,9 @@ export function CategoriesPage() {
   );
 
   usePageMeta({
-    title: 'Categorie e sottocategorie del digital marketing',
+    title: 'Categorie e sottocategorie del digital marketing e cybersecurity',
     description:
-      'Esplora tutte le 18 categorie principali e le sottocategorie di digital marketing: SEO, social media, advertising, email marketing, e-commerce e analytics.',
+      'Esplora tutte le 19 categorie principali e le sottocategorie: SEO, social media, advertising, email marketing, e-commerce, analytics e Cybersecurity & OSINT.',
     canonicalPath: '/categorie',
     jsonLd,
   });

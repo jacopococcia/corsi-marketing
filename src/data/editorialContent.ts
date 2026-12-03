@@ -160,12 +160,12 @@ export const HOME_FAQS: FaqEntry[] = [
   {
     question: 'Cos’è Corsi Digital Marketing online e come funziona?',
     answer:
-      'Corsi Digital Marketing online è un portale editoriale e comparativo indipendente in lingua italiana dedicato alla formazione sul digital marketing. Ti permette di cercare, filtrare e confrontare corsi online (da Corsi.it, Lezione Online e Udemy) e manuali cartacei verificati su Amazon Italia in un unico catalogo organizzato in 18 categorie.',
+      'Corsi Digital Marketing online è un portale editoriale e comparativo indipendente in lingua italiana dedicato alla formazione sul digital marketing e sulle competenze digitali. Ti permette di cercare, filtrare e confrontare corsi online (da Corsi.it, Lezione Online e Udemy) e manuali cartacei verificati su Amazon Italia in un unico catalogo organizzato in 19 categorie.',
   },
   {
-    question: 'Quali ambiti del digital marketing sono coperti nel catalogo?',
+    question: 'Quali ambiti sono coperti nel catalogo?',
     answer:
-      'Il catalogo copre 18 discipline operative: digital marketing strategico, SEO, SEM e Google Ads, Meta Ads e advertising, social media marketing e management, copywriting, content marketing, email marketing, personal branding, e-commerce, analytics e misurazione, marketing automation, creazione siti web, grafica e video, intelligenza artificiale applicata al marketing e soft skill digitali.',
+      'Il catalogo copre 19 discipline operative: digital marketing strategico, SEO, SEM e Google Ads, Meta Ads e advertising, social media marketing e management, copywriting, content marketing, email marketing, personal branding, e-commerce, analytics e misurazione, marketing automation, creazione siti web, grafica e video, intelligenza artificiale applicata al marketing, soft skill digitali e Cybersecurity & OSINT.',
   },
   {
     question: 'Corsi Digital Marketing online vende direttamente i corsi o i libri?',

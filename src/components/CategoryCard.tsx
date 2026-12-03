@@ -14,6 +14,7 @@ import {
   PenTool,
   Search,
   Share2,
+  Shield,
   ShoppingBag,
   Target,
   UserCheck,
@@ -42,6 +43,7 @@ const ICON_MAP: Record<string, LucideIcon> = {
   Film,
   Cpu,
   Briefcase,
+  Shield,
 };
 
 interface CategoryCardProps {

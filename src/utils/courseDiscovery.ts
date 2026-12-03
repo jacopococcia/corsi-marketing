@@ -18,6 +18,7 @@ export const ALLOWED_DIGITAL_MARKETING_TOPICS = [
   'E-commerce e Conversione',
   'Web Analytics e GA4',
   'AI applicata al marketing',
+  'Cybersecurity & OSINT',
 ];
 
 interface TopicRule {
@@ -272,6 +273,32 @@ const TOPIC_RULES: TopicRule[] = [
       /\belementor\b/i,
     ],
   },
+  {
+    id: 'cybersecurity-osint',
+    label: 'Cybersecurity & OSINT',
+    categoryId: 'cat-cybersecurity-osint',
+    subcategoryIds: ['sub-cybersecurity-base', 'sub-osint-dark-web'],
+    tag: 'Cybersecurity',
+    weight: 3,
+    patterns: [
+      /\bcybersecurity\b/i,
+      /\bcyber security\b/i,
+      /\bsicurezza informatica\b/i,
+      /\bosint\b/i,
+      /\bopen source intelligence\b/i,
+      /\bdark web\b/i,
+      /\bdeep web\b/i,
+      /\bethical hacking\b/i,
+      /\bpenetration testing\b/i,
+      /\bpentest\b/i,
+      /\bcyber risk\b/i,
+      /\bnis ?2\b/i,
+      /\bsocial engineering\b/i,
+      /\bthreat intelligence\b/i,
+      /\bopsec\b/i,
+      /\bdata breach\b/i,
+    ],
+  },
 ];
 
 const EXCLUDED_NON_MARKETING_PATTERNS: { reason: string; pattern: RegExp }[] = [
@@ -378,7 +405,12 @@ export function evaluateDigitalMarketingRelevance(input: {
 
   // Require at least score >= 2 (strong domain match, never accidental single-word noise)
   const relevant = score >= 2 && categorySet.size > 0 && hasTitleDescMatch;
-  if (relevant && categorySet.size === 1 && !categorySet.has('cat-digital-marketing')) {
+  if (
+    relevant &&
+    categorySet.size === 1 &&
+    !categorySet.has('cat-digital-marketing') &&
+    !categorySet.has('cat-cybersecurity-osint')
+  ) {
     categorySet.add('cat-digital-marketing');
   }
 

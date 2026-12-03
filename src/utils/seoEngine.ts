@@ -161,6 +161,7 @@ export function buildOrganizationSchema(origin: string): Record<string, unknown>
       'Intelligenza Artificiale applicata al Marketing',
       'Affiliate Marketing',
       'Personal Branding',
+      'Cybersecurity e OSINT',
       'Formazione Digitale Online in Italia',
     ],
   };
@@ -520,9 +521,9 @@ export function buildCategoriesJsonLdGraph(origin: string, catalog: SeoCatalogSn
         '@type': 'CollectionPage',
         '@id': `${pageUrl}#webpage`,
         url: pageUrl,
-        name: 'Categorie e sottocategorie del digital marketing',
+        name: 'Categorie e sottocategorie del digital marketing e cybersecurity',
         description:
-          'Esplora tutte le 18 discipline del digital marketing: SEO, social media, Google Ads, Meta Ads, copywriting, email marketing, e-commerce e analytics.',
+          'Esplora tutte le 19 discipline del catalogo: SEO, social media, Google Ads, Meta Ads, copywriting, email marketing, e-commerce, analytics e Cybersecurity & OSINT.',
         inLanguage: 'it-IT',
         isPartOf: { '@id': `${base}/#website` },
         breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
@@ -537,7 +538,7 @@ export function buildCategoriesJsonLdGraph(origin: string, catalog: SeoCatalogSn
       {
         '@type': 'ItemList',
         '@id': `${pageUrl}#categories`,
-        name: '18 categorie di digital marketing',
+        name: `${mainCategories.length} categorie di digital marketing e cybersecurity`,
         numberOfItems: mainCategories.length,
         itemListElement: mainCategories.map((cat, idx) => ({
           '@type': 'ListItem',
@@ -935,7 +936,7 @@ export function resolveRouteSeo(
   if (pathname === '/categorie') {
     const title = `Categorie Corsi Marketing Digitale – ${SITE_CONFIG.name}`;
     const description = clampMetaDescription(
-      'Esplora tutte le 18 categorie di corsi di marketing digitale: SEO, social media, Google Ads, Meta Ads, AI, copywriting, email marketing, e-commerce e analytics.'
+      'Esplora tutte le 19 categorie del catalogo: SEO, social media, Google Ads, Meta Ads, AI, copywriting, email marketing, e-commerce, analytics e Cybersecurity & OSINT.'
     );
     const mainCats = catalog.categories.filter((c) => c.parentId === null && c.isActive);
     return {

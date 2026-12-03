@@ -144,6 +144,28 @@ function loadCatalog(): PersistedCatalog {
   const loaded = readJsonFile<PersistedCatalog>(CATALOG_FILE, fallback);
   let dirty = !fs.existsSync(CATALOG_FILE);
 
+  // Merge any newly added SEED_CATEGORIES (matched by ID or slug) into existing catalog.json
+  const existingCatIds = new Set(loaded.categories.map((c) => c.id));
+  const existingCatSlugs = new Set(loaded.categories.map((c) => c.slug.toLowerCase()));
+  const missingSeedCategories = SEED_CATEGORIES.filter(
+    (seedCat) => !existingCatIds.has(seedCat.id) && !existingCatSlugs.has(seedCat.slug.toLowerCase())
+  );
+  if (missingSeedCategories.length > 0) {
+    loaded.categories = [...loaded.categories, ...missingSeedCategories].sort((a, b) => a.order - b.order);
+    dirty = true;
+  }
+
+  // Merge any newly added SEED_TAGS (matched by ID or slug) into existing catalog.json
+  const existingTagIds = new Set(loaded.tags.map((t) => t.id));
+  const existingTagSlugs = new Set(loaded.tags.map((t) => t.slug.toLowerCase()));
+  const missingSeedTags = SEED_TAGS.filter(
+    (seedTag) => !existingTagIds.has(seedTag.id) && !existingTagSlugs.has(seedTag.slug.toLowerCase())
+  );
+  if (missingSeedTags.length > 0) {
+    loaded.tags = [...loaded.tags, ...missingSeedTags];
+    dirty = true;
+  }
+
   // Merge any newly curated SEED_BOOKS (matched by ASIN or ID) into existing catalog.json
   // without touching existing courses (including weekly-synced courses).
   const existingAsins = new Set(loaded.books.map((b) => b.asin.toUpperCase()));

@@ -222,3 +222,32 @@ test('weekly automated discovery strictly excludes Udemy and allows only Corsi.i
   assert.deepEqual(sanitizeWeeklySyncSources(['udemy', 'lezione-online', 'udemy']), ['lezione-online']);
   assert.deepEqual(sanitizeWeeklySyncSources([]), ['corsi-it', 'lezione-online']);
 });
+
+test('accepts Cybersecurity, Dark Web, NIS2 and OSINT courses under cat-cybersecurity-osint', () => {
+  const cases = [
+    {
+      url: 'https://www.corsi.it/corso/corso-di-cybersecurity-per-principianti',
+      title: 'Corso di Cybersecurity per principianti',
+    },
+    {
+      url: 'https://www.lezione-online.it/corso/il-dark-web-come-accedere-e-navigare-in-sicurezza/',
+      title: 'Il Dark Web: come accedere e navigare in sicurezza',
+    },
+    {
+      url: 'https://www.lezione-online.it/corso/corso-sulla-direttiva-nis-2-come-garantire-la-conformita-e-prevenire-problematiche/',
+      title: 'Corso sulla Direttiva NIS 2: come garantire la conformità e prevenire problematiche',
+    },
+    {
+      url: 'https://www.lezione-online.it/corso/tecniche-osint-investigazioni-digitali/',
+      title: 'Tecniche OSINT e Open Source Intelligence',
+    },
+  ];
+
+  for (const c of cases) {
+    const res = evaluateDigitalMarketingRelevance(c);
+    assert.equal(res.relevant, true, `Expected relevant for ${c.url}`);
+    assert.ok(res.categoryIds.includes('cat-cybersecurity-osint'));
+    assert.equal(res.excludedReason, null);
+  }
+});
+

@@ -54,10 +54,20 @@ function loadMergedCatalog(): StaticCatalogPayload {
     try {
       const persisted = JSON.parse(fs.readFileSync(catalogPath, 'utf-8')) as Partial<StaticCatalogPayload>;
       if (Array.isArray(persisted.categories) && persisted.categories.length > 0) {
-        categories = persisted.categories;
+        const catIds = new Set(persisted.categories.map((c) => c.id));
+        const catSlugs = new Set(persisted.categories.map((c) => c.slug.toLowerCase()));
+        const missingCats = SEED_CATEGORIES.filter(
+          (c) => !catIds.has(c.id) && !catSlugs.has(c.slug.toLowerCase())
+        );
+        categories = [...persisted.categories, ...missingCats].sort((a, b) => a.order - b.order);
       }
       if (Array.isArray(persisted.tags) && persisted.tags.length > 0) {
-        tags = persisted.tags;
+        const tagIds = new Set(persisted.tags.map((t) => t.id));
+        const tagSlugs = new Set(persisted.tags.map((t) => t.slug.toLowerCase()));
+        const missingTags = SEED_TAGS.filter(
+          (t) => !tagIds.has(t.id) && !tagSlugs.has(t.slug.toLowerCase())
+        );
+        tags = [...persisted.tags, ...missingTags];
       }
       if (Array.isArray(persisted.courses) && persisted.courses.length > 0) {
         const ids = new Set(persisted.courses.map((c) => c.id));

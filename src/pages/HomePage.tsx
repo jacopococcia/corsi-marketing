@@ -23,6 +23,7 @@ const QUICK_CATEGORIES = [
   { label: 'Meta Ads', slug: 'meta-ads-advertising' },
   { label: 'Email marketing', slug: 'email-marketing' },
   { label: 'Copywriting', slug: 'copywriting' },
+  { label: 'Cybersecurity & OSINT', slug: 'cybersecurity-osint' },
 ];
 
 const SELECTION_STEPS = [
@@ -206,7 +207,7 @@ export function HomePage() {
                   Categorie principali
                 </h2>
                 <p className="text-sm text-[#64748B] mt-1.5 max-w-2xl">
-                  Esplora le 18 aree del digital marketing per individuare subito i percorsi più coerenti con il tuo obiettivo professionale.
+                  Esplora le {mainCategories.length} aree del digital marketing e della cybersecurity per individuare subito i percorsi più coerenti con il tuo obiettivo professionale.
                 </p>
               </div>
               <Link
