@@ -99,6 +99,46 @@ export function buildCourseAffiliateUrl(
     };
   }
 
+  if (source === 'tryhackme') {
+    const thm = SITE_CONFIG.affiliate.tryhackme;
+    const origHost = parsed.hostname.toLowerCase();
+    if (!(thm.allowedHosts as readonly string[]).includes(origHost)) {
+      return {
+        valid: false,
+        originalUrl: rawOriginalUrl,
+        affiliateUrl: null,
+        error: `Il dominio ${origHost} non corrisponde alla fonte ${thm.name}.`,
+      };
+    }
+
+    const rawAffiliate = prebuiltAffiliateUrl?.trim() || rawOriginalUrl.trim();
+    const parsedAffiliate = isSafeHttpsUrl(rawAffiliate);
+    if (!parsedAffiliate) {
+      return {
+        valid: false,
+        originalUrl: rawOriginalUrl,
+        affiliateUrl: null,
+        error: 'URL affiliato TryHackMe non valido o protocollo HTTPS mancante.',
+      };
+    }
+    const affHost = parsedAffiliate.hostname.toLowerCase();
+    if (!(thm.allowedHosts as readonly string[]).includes(affHost) || !hasSpecificPath(parsedAffiliate.pathname)) {
+      return {
+        valid: false,
+        originalUrl: rawOriginalUrl,
+        affiliateUrl: null,
+        error: 'Il link affiliato TryHackMe deve includere un percorso tracciato valido su tryhackme.sjv.io o tryhackme.com.',
+      };
+    }
+
+    // Preserve pre-tagged TryHackMe affiliate link verbatim without modifying or appending tags
+    return {
+      valid: true,
+      originalUrl: rawOriginalUrl.trim(),
+      affiliateUrl: rawAffiliate,
+    };
+  }
+
   const partner =
     source === 'corsi-it'
       ? SITE_CONFIG.affiliate.corsiIt

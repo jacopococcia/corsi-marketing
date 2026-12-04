@@ -1093,9 +1093,10 @@ async function runWeeklyCourseSync(
   }
 }
 
-function sourceNameLabel(source: CourseSource): 'Corsi.it' | 'Lezione Online' | 'Udemy' {
+function sourceNameLabel(source: CourseSource): 'Corsi.it' | 'Lezione Online' | 'Udemy' | 'TryHackMe' {
   if (source === 'corsi-it') return 'Corsi.it';
   if (source === 'lezione-online') return 'Lezione Online';
+  if (source === 'tryhackme') return 'TryHackMe';
   return 'Udemy';
 }
 
@@ -1103,7 +1104,7 @@ function sourceNameLabel(source: CourseSource): 'Corsi.it' | 'Lezione Online' | 
 
 const courseInputSchema = z.object({
   title: z.string().trim().min(4).max(200),
-  source: z.enum(['corsi-it', 'lezione-online', 'udemy']),
+  source: z.enum(['corsi-it', 'lezione-online', 'udemy', 'tryhackme']),
   originalUrl: z.string().trim().url(),
   affiliateUrl: z.string().trim().url().optional(),
   imageUrl: z

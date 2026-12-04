@@ -57,6 +57,20 @@ test('Udemy preserves pre-tagged trk.udemy.com affiliate URL verbatim without ap
   assert.equal(res.affiliateUrl?.includes('?'), false);
 });
 
+test('TryHackMe preserves pre-tagged tryhackme.sjv.io affiliate URL verbatim without appending any tag', () => {
+  const res = buildCourseAffiliateUrl(
+    'https://tryhackme.com/',
+    'tryhackme',
+    'https://tryhackme.sjv.io/WOMVAX'
+  );
+  assert.equal(res.valid, true);
+  assert.equal(res.originalUrl, 'https://tryhackme.com/');
+  assert.equal(res.affiliateUrl, 'https://tryhackme.sjv.io/WOMVAX');
+
+  const bareTracker = buildCourseAffiliateUrl('https://tryhackme.com/', 'tryhackme', 'https://tryhackme.sjv.io/');
+  assert.equal(bareTracker.valid, false);
+});
+
 test('Rejects bare homepage URLs for all course providers', () => {
   const corsiHome = buildCourseAffiliateUrl('https://www.corsi.it/', 'corsi-it');
   const lezioneHome = buildCourseAffiliateUrl('https://www.lezione-online.it/', 'lezione-online');

@@ -60,6 +60,12 @@ export const SITE_CONFIG = {
       baseUrl: 'https://www.udemy.com/',
       allowedHosts: ['trk.udemy.com', 'www.udemy.com', 'udemy.com'],
     },
+    tryhackme: {
+      source: 'tryhackme' as const,
+      name: 'TryHackMe',
+      baseUrl: 'https://tryhackme.com/',
+      allowedHosts: ['tryhackme.sjv.io', 'www.tryhackme.com', 'tryhackme.com'],
+    },
     amazonIt: {
       name: 'Amazon Italia',
       baseUrl: 'https://www.amazon.it/',

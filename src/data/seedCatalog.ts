@@ -243,8 +243,9 @@ function makeImportedCourse(params: {
   id: string;
   title: string;
   slug: string;
-  source: 'corsi-it' | 'lezione-online';
+  source: 'corsi-it' | 'lezione-online' | 'tryhackme';
   originalUrl: string;
+  affiliateUrl?: string;
   imageUrl: string;
   videoUrl: string | null;
   originalDescription: string;
@@ -255,6 +256,7 @@ function makeImportedCourse(params: {
   durationHours: number | null;
   level: Course['level'];
   format: Course['format'];
+  language?: Course['language'];
   instructor: string | null;
   certificate: boolean | null;
   rating: number | null;
@@ -271,15 +273,21 @@ function makeImportedCourse(params: {
   createdAt?: string;
   updatedAt: string;
 }): Course {
-  const built = buildCourseAffiliateUrl(params.originalUrl, params.source);
+  const built = buildCourseAffiliateUrl(params.originalUrl, params.source, params.affiliateUrl);
+  const sourceName =
+    params.source === 'corsi-it'
+      ? 'Corsi.it'
+      : params.source === 'lezione-online'
+      ? 'Lezione Online'
+      : 'TryHackMe';
   return {
     id: params.id,
     title: params.title,
     slug: params.slug,
     source: params.source,
-    sourceName: params.source === 'corsi-it' ? 'Corsi.it' : 'Lezione Online',
+    sourceName,
     originalUrl: built.originalUrl,
-    affiliateUrl: built.affiliateUrl ?? params.originalUrl,
+    affiliateUrl: built.affiliateUrl ?? params.affiliateUrl ?? params.originalUrl,
     imageUrl: params.imageUrl,
     videoUrl: params.videoUrl,
     originalDescription: params.originalDescription,
@@ -293,7 +301,7 @@ function makeImportedCourse(params: {
     durationHours: params.durationHours,
     level: params.level,
     format: params.format,
-    language: 'Italiano',
+    language: params.language ?? 'Italiano',
     instructor: params.instructor,
     certificate: params.certificate,
     rating: params.rating,
@@ -1535,8 +1543,57 @@ export const SEED_COURSES: Course[] = [
   }),
 
   // ========================================================
-  // CYBERSECURITY & OSINT — CORSI.IT (?ap_id=123147) & LEZIONE ONLINE (?ref=2593497)
+  // CYBERSECURITY & OSINT — TRYHACKME, CORSI.IT (?ap_id=123147) & LEZIONE ONLINE (?ref=2593497)
   // ========================================================
+  makeImportedCourse({
+    id: 'tryhackme-cybersecurity-labs-pratici',
+    title: 'TryHackMe: Formazione Pratica in Cybersecurity, Ethical Hacking e OSINT con Laboratori nel Browser',
+    slug: 'tryhackme-formazione-pratica-cybersecurity-ethical-hacking-osint',
+    source: 'tryhackme',
+    originalUrl: 'https://tryhackme.com/',
+    affiliateUrl: 'https://tryhackme.sjv.io/WOMVAX',
+    imageUrl: '/src/assets/images/course_tryhackme_labs_1796368143767.jpg',
+    videoUrl: null,
+    originalDescription:
+      'TryHackMe is a free online platform to learn cyber security through hands-on labs and exercises, accessible entirely in your browser — perfect for all skill levels.',
+    rewrittenDescription:
+      'La cybersecurity non si impara davvero limitandosi a guardare slide: per diventare operativi serve mettere le mani su reti, sistemi e scenari reali. TryHackMe è la piattaforma internazionale di riferimento per allenarti nella sicurezza informatica, nell’ethical hacking e nell’OSINT attraverso laboratori guidati e macchine virtuali accessibili direttamente dal browser, senza installazioni complesse. Dalla preparazione di base per principianti assoluti ai percorsi Red Team, Blue Team, SOC Analyst e Penetration Testing, ogni sfida gamificata trasforma la teoria in abilità concrete e dimostrabili. I contenuti e gli esercizi sono in lingua inglese, con accesso gratuito iniziale e piani avanzati consultabili sulla piattaforma ufficiale.',
+    price: null,
+    duration: 'Percorsi guidati e laboratori pratici on-demand',
+    durationHours: null,
+    level: 'Tutti i livelli',
+    format: 'Testo e risorse',
+    language: 'Inglese',
+    instructor: 'TryHackMe Cyber Training',
+    certificate: true,
+    rating: null,
+    reviewCount: null,
+    syllabus: [
+      'Percorsi propedeutici da zero: basi di reti, Linux, Windows, web e sicurezza operativa',
+      'Laboratori pratici guidati direttamente nel browser con macchine virtuali reali pronte in un clic',
+      'Moduli dedicati a OSINT, ricognizione, analisi delle vulnerabilità, web exploitation e penetration testing',
+      'Simulazioni difensive e offensive per ruoli SOC Analyst (Blue Team), Junior Penetration Tester e Red Team',
+    ],
+    learningObjectives: [
+      'Passare subito dalla teoria alla pratica risolvendo esercizi reali in ambienti controllati direttamente dal browser',
+      'Sviluppare competenze operative su strumenti standard di settore usati in cybersecurity, OSINT e analisi delle minacce',
+      'Costruire un percorso progressivo e certificabile adatto sia a chi parte da zero sia a chi punta a ruoli tecnici IT/Security',
+    ],
+    targetAudience: [
+      'Principianti motivati che vogliono imparare la cybersecurity in modo pratico, guidato e coinvolgente',
+      'Studenti IT, sviluppatori e sistemisti che desiderano acquisire competenze di sicurezza offensiva, difensiva e OSINT',
+      'Aspiranti SOC Analyst e Penetration Tester che cercano laboratori realistici in lingua inglese per fare esperienza sul campo',
+    ],
+    categoryIds: ['cat-cybersecurity-osint'],
+    subcategoryIds: ['sub-cybersecurity-base', 'sub-osint-dark-web'],
+    tags: ['Cybersecurity', 'OSINT', 'Ethical Hacking', 'Laboratori Pratici', 'Inglese'],
+    badges: ['Consigliato', 'In evidenza', 'Nuovo'],
+    isFeatured: true,
+    isRecommended: true,
+    createdAt: '2026-12-03T15:00:00.000Z',
+    updatedAt: '2026-12-03T15:00:00.000Z',
+  }),
+
   makeImportedCourse({
     id: 'corsi-cybersecurity-principianti',
     title: 'Corso di Cybersecurity per principianti',
