@@ -118,6 +118,26 @@ function readJsonFile<T>(filePath: string, fallback: T): T {
   }
 }
 
+const PUBLIC_SITEMAP_FILE = path.resolve(process.cwd(), 'public/sitemap.xml');
+const CANONICAL_SITEMAP_ORIGIN = 'https://corsidigitalmarketing.com';
+
+function syncPublicSitemapFile(catalog: PersistedCatalog) {
+  try {
+    const xml = buildSitemapXml(CANONICAL_SITEMAP_ORIGIN, catalog);
+    const existing = fs.existsSync(PUBLIC_SITEMAP_FILE)
+      ? fs.readFileSync(PUBLIC_SITEMAP_FILE, 'utf-8')
+      : null;
+    if (existing !== xml) {
+      fs.mkdirSync(path.dirname(PUBLIC_SITEMAP_FILE), { recursive: true });
+      const tmpPath = `${PUBLIC_SITEMAP_FILE}.tmp`;
+      fs.writeFileSync(tmpPath, xml, 'utf-8');
+      fs.renameSync(tmpPath, PUBLIC_SITEMAP_FILE);
+    }
+  } catch {
+    // Non-blocking: live /sitemap.xml endpoint always serves dynamic XML directly
+  }
+}
+
 function writeJsonFile(filePath: string, payload: unknown, mode?: number) {
   ensureDataDir();
   const tmpPath = `${filePath}.tmp`;
@@ -130,6 +150,9 @@ function writeJsonFile(filePath: string, payload: unknown, mode?: number) {
     fs.chmodSync(tmpPath, mode);
   }
   fs.renameSync(tmpPath, filePath);
+  if (filePath === CATALOG_FILE && payload && typeof payload === 'object' && 'courses' in payload) {
+    syncPublicSitemapFile(payload as PersistedCatalog);
+  }
 }
 
 function loadCatalog(): PersistedCatalog {
@@ -220,6 +243,8 @@ function loadCatalog(): PersistedCatalog {
 
   if (dirty) {
     writeJsonFile(CATALOG_FILE, loaded);
+  } else {
+    syncPublicSitemapFile(loaded);
   }
   return loaded;
 }

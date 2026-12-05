@@ -186,10 +186,25 @@ function main() {
   fs.writeFileSync(path.join(distDir, 'catalog.json'), JSON.stringify(catalog), 'utf-8');
 
   // 4. Emit static SEO / GEO / AEO discovery files
+  const sitemapXml = buildSitemapXml(origin, catalog);
   fs.writeFileSync(path.join(distDir, 'robots.txt'), buildRobotsTxt(origin), 'utf-8');
-  fs.writeFileSync(path.join(distDir, 'sitemap.xml'), buildSitemapXml(origin, catalog), 'utf-8');
+  fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf-8');
   fs.writeFileSync(path.join(distDir, 'llms.txt'), buildLlmsTxt(origin, catalog), 'utf-8');
   fs.writeFileSync(path.join(distDir, 'llms-full.txt'), buildLlmsFullTxt(origin, catalog), 'utf-8');
+
+  // Keep public/sitemap.xml aligned with the production catalog so the repository file is never stale
+  if (origin === DEFAULT_PRODUCTION_ORIGIN) {
+    const publicSitemapPath = path.resolve(process.cwd(), 'public/sitemap.xml');
+    const currentPublic = fs.existsSync(publicSitemapPath)
+      ? fs.readFileSync(publicSitemapPath, 'utf-8')
+      : null;
+    if (currentPublic !== sitemapXml) {
+      fs.mkdirSync(path.dirname(publicSitemapPath), { recursive: true });
+      const tmpPath = `${publicSitemapPath}.tmp`;
+      fs.writeFileSync(tmpPath, sitemapXml, 'utf-8');
+      fs.renameSync(tmpPath, publicSitemapPath);
+    }
+  }
 
   console.log(
     `Static SEO/GEO/AEO artifacts generated in dist/ (${prerenderedCount} prerendered HTML routes, ${catalog.courses.length} courses, ${catalog.books.length} books, origin=${origin})`

@@ -12,6 +12,7 @@ import {
   extractCourseMetadataFromHtml,
   sanitizeWeeklySyncSources,
 } from '../src/utils/courseDiscovery';
+import { writePublicSitemap } from './update-sitemap';
 
 function normalizeUrlKey(rawUrl: string): string {
   try {
@@ -458,11 +459,21 @@ async function main() {
     };
     catalog.importLogs = [log, ...catalog.importLogs].slice(0, 50);
     saveCatalogAtomically(catalog);
-    console.log(`[sync] Catalogo aggiornato in ${CATALOG_FILE}`);
+    const sitemapResult = writePublicSitemap(catalog);
+    console.log(
+      `[sync] Catalogo aggiornato in ${CATALOG_FILE} e sitemap aggiornata in ${sitemapResult.filePath} (${sitemapResult.urlCount} URL)`
+    );
   } else if (dryRun) {
     console.log('[sync] Modalità --dry-run attiva: nessuna modifica salvata su disco.');
   } else {
-    console.log('[sync] Nessun nuovo corso da pubblicare: catalogo invariato.');
+    const sitemapResult = writePublicSitemap(catalog);
+    if (sitemapResult.updated) {
+      console.log(
+        `[sync] Nessun nuovo corso da pubblicare, ma sitemap riallineata in ${sitemapResult.filePath} (${sitemapResult.urlCount} URL).`
+      );
+    } else {
+      console.log('[sync] Nessun nuovo corso da pubblicare: catalogo e sitemap invariati.');
+    }
   }
 }
 

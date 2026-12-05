@@ -1358,6 +1358,18 @@ export function buildRobotsTxt(origin: string): string {
   ].join('\n');
 }
 
+function toSitemapDate(raw: string | null | undefined, fallback: string): string {
+  if (!raw) return fallback;
+  const trimmed = raw.trim();
+  const match = trimmed.match(/^(\d{4}-\d{2}-\d{2})/);
+  if (match) return match[1];
+  const parsed = new Date(trimmed);
+  if (!Number.isNaN(parsed.getTime())) {
+    return parsed.toISOString().slice(0, 10);
+  }
+  return fallback;
+}
+
 /**
  * Generates dynamic XML sitemap (with Google Image Sitemap extension) from live catalog state.
  */
@@ -1365,20 +1377,43 @@ export function buildSitemapXml(origin: string, catalog: SeoCatalogSnapshot): st
   const base = normalizeOrigin(origin);
   const activeCourses = catalog.courses.filter((c) => c.isActive);
   const activeBooks = catalog.books.filter((b) => b.isActive);
-  const mainCategories = catalog.categories.filter((c) => c.parentId === null && c.isActive);
+  const mainCategories = catalog.categories
+    .filter((c) => c.parentId === null && c.isActive)
+    .sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug));
 
+  const fallbackDate = '2026-11-27';
   const latestCourseDate =
     activeCourses
-      .map((c) => c.updatedAt)
+      .map((c) => toSitemapDate(c.updatedAt, fallbackDate))
       .sort()
-      .at(-1)
-      ?.slice(0, 10) ?? '2026-11-27';
+      .at(-1) ?? fallbackDate;
   const latestBookDate =
     activeBooks
-      .map((b) => b.updatedAt)
+      .map((b) => toSitemapDate(b.updatedAt, fallbackDate))
       .sort()
-      .at(-1)
-      ?.slice(0, 10) ?? '2026-11-27';
+      .at(-1) ?? fallbackDate;
+  const latestCatalogDate = [latestCourseDate, latestBookDate].sort().at(-1) ?? fallbackDate;
+
+  // Deterministic ordering (newest updated courses first, then slug) for clean diffs & crawler prioritization
+  const sortedCourses = [...activeCourses].sort((a, b) => {
+    const dateDiff = toSitemapDate(b.updatedAt, fallbackDate).localeCompare(
+      toSitemapDate(a.updatedAt, fallbackDate)
+    );
+    if (dateDiff !== 0) return dateDiff;
+    return a.slug.localeCompare(b.slug);
+  });
+
+  // Compute accurate per-category lastmod based on courses belonging to each category
+  const categoryLastMod = new Map<string, string>();
+  for (const course of sortedCourses) {
+    const courseDate = toSitemapDate(course.updatedAt, latestCourseDate);
+    for (const catId of course.categoryIds) {
+      const prev = categoryLastMod.get(catId);
+      if (!prev || courseDate > prev) {
+        categoryLastMod.set(catId, courseDate);
+      }
+    }
+  }
 
   interface SitemapEntry {
     loc: string;
@@ -1388,10 +1423,10 @@ export function buildSitemapXml(origin: string, catalog: SeoCatalogSnapshot): st
     image?: { loc: string; title: string };
   }
 
-  const entries: SitemapEntry[] = [
+  const rawEntries: SitemapEntry[] = [
     {
       loc: `${base}/`,
-      lastmod: latestCourseDate,
+      lastmod: latestCatalogDate,
       changefreq: 'weekly',
       priority: '1.0',
       image: { loc: toAbsoluteUrl(DEFAULT_OG_IMAGE_PATH, base), title: SITE_CONFIG.metaTitle },
@@ -1399,29 +1434,40 @@ export function buildSitemapXml(origin: string, catalog: SeoCatalogSnapshot): st
     { loc: `${base}/corsi`, lastmod: latestCourseDate, changefreq: 'weekly', priority: '0.9' },
     { loc: `${base}/categorie`, lastmod: latestCourseDate, changefreq: 'weekly', priority: '0.9' },
     { loc: `${base}/guide-e-manuali`, lastmod: latestBookDate, changefreq: 'weekly', priority: '0.9' },
-    { loc: `${base}/come-scegliere`, lastmod: '2026-11-27', changefreq: 'monthly', priority: '0.8' },
-    { loc: `${base}/editoriale`, lastmod: '2026-11-27', changefreq: 'monthly', priority: '0.8' },
+    { loc: `${base}/come-scegliere`, lastmod: fallbackDate, changefreq: 'monthly', priority: '0.8' },
+    { loc: `${base}/editoriale`, lastmod: fallbackDate, changefreq: 'monthly', priority: '0.8' },
     ...mainCategories.map((cat): SitemapEntry => ({
       loc: `${base}/categorie/${cat.slug}`,
-      lastmod: latestCourseDate,
+      lastmod: categoryLastMod.get(cat.id) ?? latestCourseDate,
       changefreq: 'weekly',
       priority: '0.85',
     })),
-    ...activeCourses.map((course): SitemapEntry => ({
-      loc: `${base}${getCourseCanonicalPath(course, catalog.categories)}`,
-      lastmod: (course.updatedAt || latestCourseDate).slice(0, 10),
-      changefreq: 'weekly',
-      priority: '0.8',
-      image: course.imageUrl
-        ? { loc: toAbsoluteUrl(course.imageUrl, base), title: course.title }
-        : undefined,
-    })),
-    { loc: `${base}/contatti`, lastmod: '2026-11-27', changefreq: 'monthly', priority: '0.3' },
-    { loc: `${base}/disclaimer-affiliazioni`, lastmod: '2026-11-27', changefreq: 'monthly', priority: '0.3' },
-    { loc: `${base}/privacy`, lastmod: '2026-11-27', changefreq: 'monthly', priority: '0.2' },
-    { loc: `${base}/cookie-policy`, lastmod: '2026-11-27', changefreq: 'monthly', priority: '0.2' },
-    { loc: `${base}/termini`, lastmod: '2026-11-27', changefreq: 'monthly', priority: '0.2' },
+    ...sortedCourses.map((course): SitemapEntry => {
+      const absImg = course.imageUrl ? toAbsoluteUrl(course.imageUrl, base) : '';
+      return {
+        loc: `${base}${getCourseCanonicalPath(course, catalog.categories)}`,
+        lastmod: toSitemapDate(course.updatedAt, latestCourseDate),
+        changefreq: 'weekly',
+        priority: '0.8',
+        image: /^https?:\/\//i.test(absImg)
+          ? { loc: absImg, title: course.title }
+          : undefined,
+      };
+    }),
+    { loc: `${base}/contatti`, lastmod: fallbackDate, changefreq: 'monthly', priority: '0.3' },
+    { loc: `${base}/disclaimer-affiliazioni`, lastmod: fallbackDate, changefreq: 'monthly', priority: '0.3' },
+    { loc: `${base}/privacy`, lastmod: fallbackDate, changefreq: 'monthly', priority: '0.2' },
+    { loc: `${base}/cookie-policy`, lastmod: fallbackDate, changefreq: 'monthly', priority: '0.2' },
+    { loc: `${base}/termini`, lastmod: fallbackDate, changefreq: 'monthly', priority: '0.2' },
   ];
+
+  // Deduplicate by <loc> so Google Search Console never receives duplicate URL entries
+  const seenLocs = new Set<string>();
+  const entries = rawEntries.filter((entry) => {
+    if (seenLocs.has(entry.loc)) return false;
+    seenLocs.add(entry.loc);
+    return true;
+  });
 
   const urlsXml = entries
     .map((entry) => {

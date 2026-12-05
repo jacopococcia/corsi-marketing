@@ -152,3 +152,44 @@ test('robots.txt, sitemap.xml, llms.txt, and llms-full.txt output valid SEO/GEO/
   assert.ok(llmsFull.includes('## Domande frequenti (AEO)'));
   assert.ok(llmsFull.includes('GEO (Generative Engine Optimization)'));
 });
+
+test('buildSitemapXml dynamically includes newly added courses, computes per-category lastmod, and deduplicates URLs', () => {
+  const newCourse = {
+    ...SEED_COURSES[0],
+    id: 'test-new-cyber-course',
+    title: 'Nuovo Corso OSINT Avanzato',
+    slug: 'nuovo-corso-osint-avanzato',
+    categoryIds: ['cat-cybersecurity-osint'],
+    isActive: true,
+    updatedAt: '2026-12-09T10:00:00.000Z',
+  };
+  const inactiveCourse = {
+    ...SEED_COURSES[0],
+    id: 'test-inactive-course',
+    title: 'Corso Archiviato',
+    slug: 'corso-archiviato-non-indicizzato',
+    categoryIds: ['cat-seo'],
+    isActive: false,
+    updatedAt: '2026-12-09T10:00:00.000Z',
+  };
+
+  const extendedCatalog: SeoCatalogSnapshot = {
+    categories: SEED_CATEGORIES,
+    courses: [newCourse, newCourse, inactiveCourse, ...SEED_COURSES],
+    books: SEED_BOOKS,
+  };
+
+  const xml = buildSitemapXml(ORIGIN, extendedCatalog);
+  const expectedCourseLoc = `<loc>${ORIGIN}/corsi/cybersecurity-osint/nuovo-corso-osint-avanzato</loc>`;
+  assert.equal(xml.split(expectedCourseLoc).length - 1, 1, 'Course URL must appear exactly once');
+  assert.ok(!xml.includes('corso-archiviato-non-indicizzato'), 'Inactive courses must be excluded');
+  assert.ok(
+    xml.includes(`<loc>${ORIGIN}/categorie/cybersecurity-osint</loc>\n    <lastmod>2026-12-09</lastmod>`),
+    'Category lastmod should reflect newest active course in that category'
+  );
+  const lastmods = [...xml.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((m) => m[1]);
+  assert.ok(lastmods.length > 20);
+  for (const lm of lastmods) {
+    assert.match(lm, /^\d{4}-\d{2}-\d{2}$/);
+  }
+});
