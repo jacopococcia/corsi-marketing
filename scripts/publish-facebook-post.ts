@@ -77,38 +77,43 @@ async function graphGetJson<T>(endpointPath: string, accessToken: string): Promi
 
 /**
  * Resolves the target Facebook Page ID and Page Access Token safely:
- * - If FB_PAGE_ACCESS_TOKEN is already a Page Access Token, /me?fields=id,name,category returns
- *   the Page's own ID (preventing accidental personal "global id" mismatches).
- * - If FB_PAGE_ACCESS_TOKEN is a User Access Token, /me/accounts resolves the matching Page's
- *   dedicated Page Access Token automatically.
+ * - Queries /me?fields=id,name (valid on both User and Page nodes).
+ * - Attempts /me/accounts?fields=id,name,access_token:
+ *   - If the edge does not exist on the node (Page node), the token is already a Page Access Token
+ *     and /me.id is the exact Facebook Page ID.
+ *   - If /me/accounts succeeds (User node), extracts the managed Page's ID and Page Access Token.
  */
 async function resolvePageCredentials(
   configuredPageId: string,
   configuredToken: string
 ): Promise<ResolvedPageCredentials> {
-  const me = await graphGetJson<{ id?: string; name?: string; category?: string }>(
-    'me?fields=id,name,category',
-    configuredToken
-  );
-
-  // A Facebook Page object exposes `category`; a personal User profile does not.
-  if (me.id && me.category && SAFE_PAGE_ID_REGEX.test(me.id)) {
-    if (configuredPageId && configuredPageId !== me.id) {
-      console.log(
-        `[facebook] Nota: il token fornito appartiene già alla Pagina "${me.name ?? me.id}" (ID ${me.id}). Uso automaticamente questo ID Pagina invece di FB_PAGE_ID.`
-      );
-    }
-    return {
-      pageId: me.id,
-      pageName: me.name ?? me.id,
-      pageAccessToken: configuredToken,
-    };
+  const me = await graphGetJson<{ id?: string; name?: string }>('me?fields=id,name', configuredToken);
+  if (!me.id || !SAFE_PAGE_ID_REGEX.test(me.id)) {
+    throw new Error('Impossibile verificare il token Facebook tramite /me.');
   }
 
-  // Otherwise it's a User Access Token: try resolving the managed Page(s) via /me/accounts.
-  const accounts = await graphGetJson<{
-    data?: Array<{ id?: string; name?: string; access_token?: string }>;
-  }>('me/accounts?fields=id,name,access_token', configuredToken);
+  let accounts: { data?: Array<{ id?: string; name?: string; access_token?: string }> };
+  try {
+    accounts = await graphGetJson<{
+      data?: Array<{ id?: string; name?: string; access_token?: string }>;
+    }>('me/accounts?fields=id,name,access_token', configuredToken);
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : '';
+    // On a Page node, Meta Graph API rejects the User-only "accounts" edge with code 100
+    if (/node type \(Page\)|nonexisting field \(accounts\)|codice 100/i.test(msg)) {
+      if (configuredPageId && configuredPageId !== me.id) {
+        console.log(
+          `[facebook] Nota: il token fornito appartiene già alla Pagina "${me.name ?? me.id}" (ID ${me.id}). Uso automaticamente questo ID Pagina.`
+        );
+      }
+      return {
+        pageId: me.id,
+        pageName: me.name ?? me.id,
+        pageAccessToken: configuredToken,
+      };
+    }
+    throw err;
+  }
 
   const pages = (accounts.data ?? []).filter(
     (p): p is { id: string; name?: string; access_token: string } =>
@@ -120,7 +125,7 @@ async function resolvePageCredentials(
 
   if (pages.length === 0) {
     throw new Error(
-      'Il segreto FB_PAGE_ACCESS_TOKEN è un Token Utente senza Pagine Facebook autorizzate. In Esplora API Graph seleziona la tua Pagina nel menu "Utente o Pagina" con i permessi pages_show_list, pages_read_engagement e pages_manage_posts, poi estendi il Token di Pagina nel Debugger e salvalo in FB_PAGE_ACCESS_TOKEN.'
+      'Il token in FB_PAGE_ACCESS_TOKEN è un Token Utente ma non ha alcuna Pagina Facebook autorizzata. In Esplora API Graph aggiungi i permessi pages_show_list, pages_read_engagement e pages_manage_posts, seleziona la tua Pagina quando autorizzi il popup di Facebook, poi scegli la Pagina dal menu "Utente o Pagina", estendi il token nel Debugger e aggiorna FB_PAGE_ACCESS_TOKEN.'
     );
   }
 
@@ -137,7 +142,7 @@ async function resolvePageCredentials(
 
   if (configuredPageId && configuredPageId !== matched.id) {
     console.log(
-      `[facebook] Nota: trovata automaticamente la Pagina "${matched.name ?? matched.id}" (ID ${matched.id}). Ti consiglio comunque di aggiornare FB_PAGE_ID con questo numero.`
+      `[facebook] Nota: trovata automaticamente la Pagina "${matched.name ?? matched.id}" (ID ${matched.id}) dal tuo token.`
     );
   }
 
