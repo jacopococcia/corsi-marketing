@@ -6,6 +6,7 @@ import {
   buildLlmsFullTxt,
   buildLlmsTxt,
   buildRobotsTxt,
+  buildRssFeedXml,
   buildSitemapXml,
   getCourseCanonicalPath,
   injectSeoIntoHtml,
@@ -185,24 +186,29 @@ function main() {
   // 3. Emit static catalog.json for zero-backend static hosting fallback
   fs.writeFileSync(path.join(distDir, 'catalog.json'), JSON.stringify(catalog), 'utf-8');
 
-  // 4. Emit static SEO / GEO / AEO discovery files
+  // 4. Emit static SEO / GEO / AEO discovery files + RSS 2.0 feed
   const sitemapXml = buildSitemapXml(origin, catalog);
+  const rssXml = buildRssFeedXml(origin, catalog);
   fs.writeFileSync(path.join(distDir, 'robots.txt'), buildRobotsTxt(origin), 'utf-8');
   fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf-8');
+  fs.writeFileSync(path.join(distDir, 'rss.xml'), rssXml, 'utf-8');
   fs.writeFileSync(path.join(distDir, 'llms.txt'), buildLlmsTxt(origin, catalog), 'utf-8');
   fs.writeFileSync(path.join(distDir, 'llms-full.txt'), buildLlmsFullTxt(origin, catalog), 'utf-8');
 
-  // Keep public/sitemap.xml aligned with the production catalog so the repository file is never stale
+  // Keep public/sitemap.xml and public/rss.xml aligned with the production catalog
   if (origin === DEFAULT_PRODUCTION_ORIGIN) {
-    const publicSitemapPath = path.resolve(process.cwd(), 'public/sitemap.xml');
-    const currentPublic = fs.existsSync(publicSitemapPath)
-      ? fs.readFileSync(publicSitemapPath, 'utf-8')
-      : null;
-    if (currentPublic !== sitemapXml) {
-      fs.mkdirSync(path.dirname(publicSitemapPath), { recursive: true });
-      const tmpPath = `${publicSitemapPath}.tmp`;
-      fs.writeFileSync(tmpPath, sitemapXml, 'utf-8');
-      fs.renameSync(tmpPath, publicSitemapPath);
+    for (const [relPath, xml] of [
+      ['public/sitemap.xml', sitemapXml],
+      ['public/rss.xml', rssXml],
+    ] as const) {
+      const targetPath = path.resolve(process.cwd(), relPath);
+      const current = fs.existsSync(targetPath) ? fs.readFileSync(targetPath, 'utf-8') : null;
+      if (current !== xml) {
+        fs.mkdirSync(path.dirname(targetPath), { recursive: true });
+        const tmpPath = `${targetPath}.tmp`;
+        fs.writeFileSync(tmpPath, xml, 'utf-8');
+        fs.renameSync(tmpPath, targetPath);
+      }
     }
   }
 

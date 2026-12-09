@@ -1487,6 +1487,121 @@ export function buildSitemapXml(origin: string, catalog: SeoCatalogSnapshot): st
   ].join('\n');
 }
 
+function toRfc2822Date(raw: string | null | undefined, fallbackIso: string): string {
+  const candidate = raw ? new Date(raw) : new Date(fallbackIso);
+  if (!Number.isNaN(candidate.getTime())) {
+    return candidate.toUTCString();
+  }
+  return new Date(fallbackIso).toUTCString();
+}
+
+function guessImageMimeType(url: string): string {
+  const clean = url.split('?')[0].toLowerCase();
+  if (clean.endsWith('.png')) return 'image/png';
+  if (clean.endsWith('.webp')) return 'image/webp';
+  if (clean.endsWith('.gif')) return 'image/gif';
+  return 'image/jpeg';
+}
+
+function buildConciseRssDescription(course: Course, categoryName: string): string {
+  const raw = (course.rewrittenDescription || course.originalDescription || '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const baseText =
+    raw.length > 0
+      ? clampMetaDescription(raw, 260)
+      : `Corso online di ${categoryName} su ${course.sourceName} per sviluppare competenze pratiche e aggiornate.`;
+
+  const metaParts: string[] = [];
+  if (course.level) metaParts.push(`Livello: ${course.level}`);
+  if (course.duration) metaParts.push(`Durata: ${course.duration}`);
+  if (course.certificate) metaParts.push('Attestato disponibile');
+
+  return metaParts.length > 0 ? `${baseText} (${metaParts.join(' · ')})` : baseText;
+}
+
+/**
+ * Generates an RSS 2.0 feed (/rss.xml) of all active courses with concise persuasive Italian
+ * titles, descriptions, categories, canonical links, and cover images (ready for Make.com,
+ * Buffer, Zapier, IFTTT, and standard feed readers).
+ */
+export function buildRssFeedXml(origin: string, catalog: SeoCatalogSnapshot): string {
+  const base = normalizeOrigin(origin);
+  const activeCourses = catalog.courses.filter((c) => c.isActive);
+  const categoryMap = new Map(catalog.categories.map((c) => [c.id, c]));
+  const fallbackIso = '2026-11-27T09:00:00.000Z';
+
+  const sortedCourses = [...activeCourses].sort((a, b) => {
+    const tB = new Date(b.updatedAt || b.createdAt || fallbackIso).getTime();
+    const tA = new Date(a.updatedAt || a.createdAt || fallbackIso).getTime();
+    if (Number.isFinite(tB) && Number.isFinite(tA) && tB !== tA) {
+      return tB - tA;
+    }
+    return a.slug.localeCompare(b.slug);
+  });
+
+  const lastBuildDate = toRfc2822Date(
+    sortedCourses[0]?.updatedAt || sortedCourses[0]?.createdAt,
+    fallbackIso
+  );
+  const feedSelfUrl = `${base}/rss.xml`;
+  const logoUrl = toAbsoluteUrl(DEFAULT_OG_IMAGE_PATH, base);
+
+  const seenLinks = new Set<string>();
+  const itemsXml = sortedCourses
+    .map((course) => {
+      const link = `${base}${getCourseCanonicalPath(course, catalog.categories)}`;
+      if (seenLinks.has(link)) return null;
+      seenLinks.add(link);
+
+      const primaryCat = categoryMap.get(course.categoryIds[0])?.name ?? 'Digital Marketing';
+      const title = `${course.title} – ${course.sourceName}`;
+      const description = buildConciseRssDescription(course, primaryCat);
+      const pubDate = toRfc2822Date(course.updatedAt || course.createdAt, fallbackIso);
+      const absImg = course.imageUrl ? toAbsoluteUrl(course.imageUrl, base) : '';
+      const validImg = /^https?:\/\//i.test(absImg) ? absImg : null;
+      const mimeType = validImg ? guessImageMimeType(validImg) : 'image/jpeg';
+
+      const mediaLines = validImg
+        ? `\n      <enclosure url="${escapeXml(validImg)}" length="0" type="${mimeType}" />\n      <media:content url="${escapeXml(validImg)}" medium="image" type="${mimeType}" />`
+        : '';
+
+      return [
+        '    <item>',
+        `      <title>${escapeXml(title)}</title>`,
+        `      <link>${escapeXml(link)}</link>`,
+        `      <guid isPermaLink="true">${escapeXml(link)}</guid>`,
+        `      <pubDate>${escapeXml(pubDate)}</pubDate>`,
+        `      <category>${escapeXml(primaryCat)}</category>`,
+        `      <description>${escapeXml(description)}</description>${mediaLines}`,
+        '    </item>',
+      ].join('\n');
+    })
+    .filter((block): block is string => block !== null)
+    .join('\n');
+
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">',
+    '  <channel>',
+    `    <title>${escapeXml(`${SITE_CONFIG.name} – Corsi Online`)}</title>`,
+    `    <link>${escapeXml(`${base}/`)}</link>`,
+    `    <description>${escapeXml(SITE_CONFIG.metaDescription)}</description>`,
+    '    <language>it-IT</language>',
+    `    <lastBuildDate>${escapeXml(lastBuildDate)}</lastBuildDate>`,
+    `    <atom:link href="${escapeXml(feedSelfUrl)}" rel="self" type="application/rss+xml" />`,
+    '    <image>',
+    `      <url>${escapeXml(logoUrl)}</url>`,
+    `      <title>${escapeXml(SITE_CONFIG.name)}</title>`,
+    `      <link>${escapeXml(`${base}/`)}</link>`,
+    '    </image>',
+    itemsXml,
+    '  </channel>',
+    '</rss>',
+    '',
+  ].join('\n');
+}
+
 /**
  * Generates /llms.txt following the llmstxt.org GEO/AEO standard.
  */

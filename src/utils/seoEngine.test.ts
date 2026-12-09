@@ -5,6 +5,7 @@ import {
   buildLlmsFullTxt,
   buildLlmsTxt,
   buildRobotsTxt,
+  buildRssFeedXml,
   buildSitemapXml,
   clampMetaDescription,
   extractIsbn10,
@@ -192,4 +193,18 @@ test('buildSitemapXml dynamically includes newly added courses, computes per-cat
   for (const lm of lastmods) {
     assert.match(lm, /^\d{4}-\d{2}-\d{2}$/);
   }
+});
+
+test('buildRssFeedXml emits valid RSS 2.0 feed with active courses, media enclosures, and deduplication', () => {
+  const rss = buildRssFeedXml(ORIGIN, CATALOG);
+  assert.ok(rss.startsWith('<?xml version="1.0" encoding="UTF-8"?>'));
+  assert.ok(rss.includes('<rss version="2.0"'));
+  assert.ok(rss.includes(`href="${ORIGIN}/rss.xml"`));
+  assert.ok(rss.includes('<language>it-IT</language>'));
+  assert.ok(rss.includes('<item>'));
+  assert.ok(rss.includes('<category>Cybersecurity &amp; OSINT</category>'));
+  assert.ok(rss.includes('<media:content url="https://'));
+  const itemCount = (rss.match(/<item>/g) ?? []).length;
+  const activeCount = CATALOG.courses.filter((c) => c.isActive).length;
+  assert.equal(itemCount, activeCount);
 });

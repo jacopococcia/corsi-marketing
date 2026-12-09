@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SEED_BOOKS, SEED_CATEGORIES, SEED_COURSES } from '../src/data/seedCatalog';
 import type { Book, Category, Course } from '../src/types/models';
-import { buildSitemapXml, type SeoCatalogSnapshot } from '../src/utils/seoEngine';
+import { buildRssFeedXml, buildSitemapXml, type SeoCatalogSnapshot } from '../src/utils/seoEngine';
 
 export const DEFAULT_PRODUCTION_ORIGIN = 'https://corsidigitalmarketing.com';
 
@@ -57,29 +57,42 @@ export function loadMergedSitemapCatalog(): SeoCatalogSnapshot {
   };
 }
 
+function writeAtomicIfChanged(targetPath: string, content: string): boolean {
+  const existing = fs.existsSync(targetPath) ? fs.readFileSync(targetPath, 'utf-8') : null;
+  if (existing === content) return false;
+  fs.mkdirSync(path.dirname(targetPath), { recursive: true });
+  const tmpPath = `${targetPath}.tmp`;
+  fs.writeFileSync(tmpPath, content, 'utf-8');
+  fs.renameSync(tmpPath, targetPath);
+  return true;
+}
+
 /**
  * Writes public/sitemap.xml atomically whenever the XML content changed or does not exist yet.
- * Returns whether the file was updated along with the total URL count.
  */
 export function writePublicSitemap(
   catalog: SeoCatalogSnapshot,
   origin: string = resolveSitemapOrigin()
 ): { updated: boolean; urlCount: number; filePath: string } {
-  const publicDir = path.resolve(process.cwd(), 'public');
-  const sitemapPath = path.join(publicDir, 'sitemap.xml');
+  const sitemapPath = path.resolve(process.cwd(), 'public/sitemap.xml');
   const xml = buildSitemapXml(origin, catalog);
   const urlCount = (xml.match(/<url>/g) ?? []).length;
+  const updated = writeAtomicIfChanged(sitemapPath, xml);
+  return { updated, urlCount, filePath: sitemapPath };
+}
 
-  const existing = fs.existsSync(sitemapPath) ? fs.readFileSync(sitemapPath, 'utf-8') : null;
-  if (existing === xml) {
-    return { updated: false, urlCount, filePath: sitemapPath };
-  }
-
-  fs.mkdirSync(publicDir, { recursive: true });
-  const tmpPath = `${sitemapPath}.tmp`;
-  fs.writeFileSync(tmpPath, xml, 'utf-8');
-  fs.renameSync(tmpPath, sitemapPath);
-  return { updated: true, urlCount, filePath: sitemapPath };
+/**
+ * Writes public/rss.xml atomically whenever the RSS 2.0 XML changed or does not exist yet.
+ */
+export function writePublicRssFeed(
+  catalog: SeoCatalogSnapshot,
+  origin: string = resolveSitemapOrigin()
+): { updated: boolean; itemCount: number; filePath: string } {
+  const rssPath = path.resolve(process.cwd(), 'public/rss.xml');
+  const xml = buildRssFeedXml(origin, catalog);
+  const itemCount = (xml.match(/<item>/g) ?? []).length;
+  const updated = writeAtomicIfChanged(rssPath, xml);
+  return { updated, itemCount, filePath: rssPath };
 }
 
 const isDirectExecution =
@@ -89,9 +102,13 @@ const isDirectExecution =
 if (isDirectExecution) {
   const origin = resolveSitemapOrigin();
   const catalog = loadMergedSitemapCatalog();
-  const result = writePublicSitemap(catalog, origin);
+  const sitemapRes = writePublicSitemap(catalog, origin);
+  const rssRes = writePublicRssFeed(catalog, origin);
   const activeCourseCount = catalog.courses.filter((c) => c.isActive).length;
   console.log(
-    `[sitemap] ${result.updated ? 'Aggiornata' : 'Già aggiornata'} ${result.filePath} (${result.urlCount} URL totali, ${activeCourseCount} corsi attivi, origin=${origin})`
+    `[sitemap] ${sitemapRes.updated ? 'Aggiornata' : 'Già aggiornata'} ${sitemapRes.filePath} (${sitemapRes.urlCount} URL, ${activeCourseCount} corsi attivi)`
+  );
+  console.log(
+    `[rss] ${rssRes.updated ? 'Aggiornato' : 'Già aggiornato'} ${rssRes.filePath} (${rssRes.itemCount} corsi nel feed, origin=${origin})`
   );
 }

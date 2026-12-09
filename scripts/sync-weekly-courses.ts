@@ -12,7 +12,7 @@ import {
   extractCourseMetadataFromHtml,
   sanitizeWeeklySyncSources,
 } from '../src/utils/courseDiscovery';
-import { writePublicSitemap } from './update-sitemap';
+import { writePublicRssFeed, writePublicSitemap } from './update-sitemap';
 
 function normalizeUrlKey(rawUrl: string): string {
   try {
@@ -460,19 +460,21 @@ async function main() {
     catalog.importLogs = [log, ...catalog.importLogs].slice(0, 50);
     saveCatalogAtomically(catalog);
     const sitemapResult = writePublicSitemap(catalog);
+    const rssResult = writePublicRssFeed(catalog);
     console.log(
-      `[sync] Catalogo aggiornato in ${CATALOG_FILE} e sitemap aggiornata in ${sitemapResult.filePath} (${sitemapResult.urlCount} URL)`
+      `[sync] Catalogo aggiornato in ${CATALOG_FILE}, sitemap (${sitemapResult.urlCount} URL) e feed RSS (${rssResult.itemCount} corsi) aggiornati.`
     );
   } else if (dryRun) {
     console.log('[sync] Modalità --dry-run attiva: nessuna modifica salvata su disco.');
   } else {
     const sitemapResult = writePublicSitemap(catalog);
-    if (sitemapResult.updated) {
+    const rssResult = writePublicRssFeed(catalog);
+    if (sitemapResult.updated || rssResult.updated) {
       console.log(
-        `[sync] Nessun nuovo corso da pubblicare, ma sitemap riallineata in ${sitemapResult.filePath} (${sitemapResult.urlCount} URL).`
+        `[sync] Nessun nuovo corso da pubblicare, ma sitemap/RSS riallineati (${sitemapResult.urlCount} URL, ${rssResult.itemCount} corsi RSS).`
       );
     } else {
-      console.log('[sync] Nessun nuovo corso da pubblicare: catalogo e sitemap invariati.');
+      console.log('[sync] Nessun nuovo corso da pubblicare: catalogo, sitemap e RSS invariati.');
     }
   }
 }

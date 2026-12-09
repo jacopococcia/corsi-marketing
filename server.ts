@@ -47,6 +47,7 @@ import {
   buildLlmsFullTxt,
   buildLlmsTxt,
   buildRobotsTxt,
+  buildRssFeedXml,
   buildSitemapXml,
   injectSeoIntoHtml,
   resolveRouteSeo,
@@ -119,22 +120,31 @@ function readJsonFile<T>(filePath: string, fallback: T): T {
 }
 
 const PUBLIC_SITEMAP_FILE = path.resolve(process.cwd(), 'public/sitemap.xml');
+const PUBLIC_RSS_FILE = path.resolve(process.cwd(), 'public/rss.xml');
 const CANONICAL_SITEMAP_ORIGIN = 'https://corsidigitalmarketing.com';
+
+function writePublicFileIfChanged(targetPath: string, content: string) {
+  const existing = fs.existsSync(targetPath) ? fs.readFileSync(targetPath, 'utf-8') : null;
+  if (existing !== content) {
+    fs.mkdirSync(path.dirname(targetPath), { recursive: true });
+    const tmpPath = `${targetPath}.tmp`;
+    fs.writeFileSync(tmpPath, content, 'utf-8');
+    fs.renameSync(tmpPath, targetPath);
+  }
+}
 
 function syncPublicSitemapFile(catalog: PersistedCatalog) {
   try {
-    const xml = buildSitemapXml(CANONICAL_SITEMAP_ORIGIN, catalog);
-    const existing = fs.existsSync(PUBLIC_SITEMAP_FILE)
-      ? fs.readFileSync(PUBLIC_SITEMAP_FILE, 'utf-8')
-      : null;
-    if (existing !== xml) {
-      fs.mkdirSync(path.dirname(PUBLIC_SITEMAP_FILE), { recursive: true });
-      const tmpPath = `${PUBLIC_SITEMAP_FILE}.tmp`;
-      fs.writeFileSync(tmpPath, xml, 'utf-8');
-      fs.renameSync(tmpPath, PUBLIC_SITEMAP_FILE);
-    }
+    writePublicFileIfChanged(
+      PUBLIC_SITEMAP_FILE,
+      buildSitemapXml(CANONICAL_SITEMAP_ORIGIN, catalog)
+    );
+    writePublicFileIfChanged(
+      PUBLIC_RSS_FILE,
+      buildRssFeedXml(CANONICAL_SITEMAP_ORIGIN, catalog)
+    );
   } catch {
-    // Non-blocking: live /sitemap.xml endpoint always serves dynamic XML directly
+    // Non-blocking: live /sitemap.xml and /rss.xml endpoints always serve dynamic XML directly
   }
 }
 
@@ -1268,6 +1278,15 @@ async function startServer() {
       .setHeader('Content-Type', 'application/xml; charset=utf-8')
       .setHeader('Cache-Control', 'public, max-age=1800')
       .send(buildSitemapXml(origin, catalogState));
+  });
+
+  app.get(['/rss.xml', '/feed.xml'], (req, res) => {
+    const origin = resolvePublicOrigin(req);
+    res
+      .status(200)
+      .setHeader('Content-Type', 'application/rss+xml; charset=utf-8')
+      .setHeader('Cache-Control', 'public, max-age=1800')
+      .send(buildRssFeedXml(origin, catalogState));
   });
 
   app.get('/llms.txt', (req, res) => {
