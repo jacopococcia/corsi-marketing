@@ -1,9 +1,17 @@
 {
   "recentCourseIds": [
+    "course-udemy-18",
     "lo-copywriting-persuasivo"
   ],
-  "lastCategoryId": "cat-copywriting",
+  "lastCategoryId": "cat-email-marketing",
   "posts": [
+    {
+      "courseId": "course-udemy-18",
+      "courseSlug": "email-marketing-con-aweber",
+      "categoryId": "cat-email-marketing",
+      "publishedAt": "2026-12-09T10:44:50.578Z",
+      "facebookPostId": "1567253293128550_122099630385577388"
+    },
     {
       "courseId": "lo-copywriting-persuasivo",
       "courseSlug": "corso-di-copywriting-persuasivo",
