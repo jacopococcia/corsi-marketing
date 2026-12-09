@@ -41,6 +41,113 @@ function saveHistoryAtomically(history: FacebookPostHistory): void {
   fs.renameSync(tmpFile, HISTORY_FILE);
 }
 
+interface ResolvedPageCredentials {
+  pageId: string;
+  pageName: string;
+  pageAccessToken: string;
+}
+
+async function graphGetJson<T>(endpointPath: string, accessToken: string): Promise<T> {
+  const url = `https://graph.facebook.com/${GRAPH_API_VERSION}/${endpointPath.replace(/^\/+/, '')}`;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15_000);
+  try {
+    const res = await fetch(url, {
+      method: 'GET',
+      signal: controller.signal,
+      headers: {
+        authorization: `Bearer ${accessToken}`,
+        accept: 'application/json',
+      },
+    });
+    const data = (await res.json().catch(() => ({}))) as T & {
+      error?: { message?: string; code?: number; type?: string };
+    };
+    if (!res.ok) {
+      const apiErr = data.error
+        ? `${data.error.type ?? 'GraphError'} (codice ${data.error.code ?? res.status}): ${data.error.message ?? 'errore sconosciuto'}`
+        : `HTTP ${res.status}`;
+      throw new Error(`Meta Graph API (${endpointPath.split('?')[0]}): ${apiErr}`);
+    }
+    return data;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+/**
+ * Resolves the target Facebook Page ID and Page Access Token safely:
+ * - If FB_PAGE_ACCESS_TOKEN is already a Page Access Token, /me?fields=id,name,category returns
+ *   the Page's own ID (preventing accidental personal "global id" mismatches).
+ * - If FB_PAGE_ACCESS_TOKEN is a User Access Token, /me/accounts resolves the matching Page's
+ *   dedicated Page Access Token automatically.
+ */
+async function resolvePageCredentials(
+  configuredPageId: string,
+  configuredToken: string
+): Promise<ResolvedPageCredentials> {
+  const me = await graphGetJson<{ id?: string; name?: string; category?: string }>(
+    'me?fields=id,name,category',
+    configuredToken
+  );
+
+  // A Facebook Page object exposes `category`; a personal User profile does not.
+  if (me.id && me.category && SAFE_PAGE_ID_REGEX.test(me.id)) {
+    if (configuredPageId && configuredPageId !== me.id) {
+      console.log(
+        `[facebook] Nota: il token fornito appartiene già alla Pagina "${me.name ?? me.id}" (ID ${me.id}). Uso automaticamente questo ID Pagina invece di FB_PAGE_ID.`
+      );
+    }
+    return {
+      pageId: me.id,
+      pageName: me.name ?? me.id,
+      pageAccessToken: configuredToken,
+    };
+  }
+
+  // Otherwise it's a User Access Token: try resolving the managed Page(s) via /me/accounts.
+  const accounts = await graphGetJson<{
+    data?: Array<{ id?: string; name?: string; access_token?: string }>;
+  }>('me/accounts?fields=id,name,access_token', configuredToken);
+
+  const pages = (accounts.data ?? []).filter(
+    (p): p is { id: string; name?: string; access_token: string } =>
+      typeof p.id === 'string' &&
+      SAFE_PAGE_ID_REGEX.test(p.id) &&
+      typeof p.access_token === 'string' &&
+      p.access_token.length > 0
+  );
+
+  if (pages.length === 0) {
+    throw new Error(
+      'Il segreto FB_PAGE_ACCESS_TOKEN è un Token Utente senza Pagine Facebook autorizzate. In Esplora API Graph seleziona la tua Pagina nel menu "Utente o Pagina" con i permessi pages_show_list, pages_read_engagement e pages_manage_posts, poi estendi il Token di Pagina nel Debugger e salvalo in FB_PAGE_ACCESS_TOKEN.'
+    );
+  }
+
+  const matched =
+    (configuredPageId ? pages.find((p) => p.id === configuredPageId) : undefined) ??
+    (pages.length === 1 ? pages[0] : undefined);
+
+  if (!matched) {
+    const availableList = pages.map((p) => `${p.name ?? 'Pagina'} (ID: ${p.id})`).join(', ');
+    throw new Error(
+      `FB_PAGE_ID non corrisponde a nessuna delle Pagine autorizzate dal token. Pagine disponibili: ${availableList}. Aggiorna il secret FB_PAGE_ID con uno di questi ID numerici.`
+    );
+  }
+
+  if (configuredPageId && configuredPageId !== matched.id) {
+    console.log(
+      `[facebook] Nota: trovata automaticamente la Pagina "${matched.name ?? matched.id}" (ID ${matched.id}). Ti consiglio comunque di aggiornare FB_PAGE_ID con questo numero.`
+    );
+  }
+
+  return {
+    pageId: matched.id,
+    pageName: matched.name ?? matched.id,
+    pageAccessToken: matched.access_token,
+  };
+}
+
 async function publishToFacebookPage(params: {
   pageId: string;
   accessToken: string;
@@ -112,23 +219,22 @@ async function main() {
     return;
   }
 
-  const pageId = process.env.FB_PAGE_ID?.trim() ?? '';
-  const accessToken = process.env.FB_PAGE_ACCESS_TOKEN?.trim() ?? '';
+  const configuredPageId = (process.env.FB_PAGE_ID ?? '').trim().replace(/^["']|["']$/g, '');
+  const configuredToken = (process.env.FB_PAGE_ACCESS_TOKEN ?? '').trim().replace(/^["']|["']$/g, '');
 
-  if (!pageId || !accessToken) {
+  if (!configuredToken) {
     console.log(
-      '[facebook] Credenziali FB_PAGE_ID / FB_PAGE_ACCESS_TOKEN non ancora configurate nei GitHub Secrets: pubblicazione saltata senza errori.'
+      '[facebook] Credenziale FB_PAGE_ACCESS_TOKEN non ancora configurata nei GitHub Secrets: pubblicazione saltata senza errori.'
     );
     return;
   }
 
-  if (!SAFE_PAGE_ID_REGEX.test(pageId)) {
-    throw new Error('FB_PAGE_ID non valido: deve contenere solo l’ID numerico della Pagina Facebook.');
-  }
+  const resolved = await resolvePageCredentials(configuredPageId, configuredToken);
+  console.log(`[facebook] Pubblicazione su Pagina Facebook: "${resolved.pageName}" (ID ${resolved.pageId})`);
 
   const result = await publishToFacebookPage({
-    pageId,
-    accessToken,
+    pageId: resolved.pageId,
+    accessToken: resolved.pageAccessToken,
     message: post.message,
     link: post.link,
   });
