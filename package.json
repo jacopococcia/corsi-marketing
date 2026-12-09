@@ -12,7 +12,8 @@
     "lint": "tsc --noEmit",
     "test": "tsx --test src/utils/*.test.ts",
     "sync:courses": "tsx scripts/sync-weekly-courses.ts",
-    "sync:sitemap": "tsx scripts/update-sitemap.ts"
+    "sync:sitemap": "tsx scripts/update-sitemap.ts",
+    "post:facebook": "tsx scripts/publish-facebook-post.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
