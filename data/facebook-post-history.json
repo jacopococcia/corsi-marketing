@@ -1,10 +1,18 @@
 {
   "recentCourseIds": [
+    "corsi-shopify-guida",
     "course-udemy-18",
     "lo-copywriting-persuasivo"
   ],
-  "lastCategoryId": "cat-email-marketing",
+  "lastCategoryId": "cat-ecommerce",
   "posts": [
+    {
+      "courseId": "corsi-shopify-guida",
+      "courseSlug": "shopify-guida-definitiva-negozio-online-2-ore",
+      "categoryId": "cat-ecommerce",
+      "publishedAt": "2026-12-12T01:58:58.732Z",
+      "facebookPostId": "1567253293128550_122101873767577388"
+    },
     {
       "courseId": "course-udemy-18",
       "courseSlug": "email-marketing-con-aweber",
