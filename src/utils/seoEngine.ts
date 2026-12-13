@@ -9,7 +9,7 @@ import {
 } from '../data/editorialContent';
 import type { Book, Category, Course } from '../types/models';
 
-export const DEFAULT_OG_IMAGE_PATH = '/src/assets/images/hero_digital_academy_1795772183193.jpg';
+export const DEFAULT_OG_IMAGE_PATH = '/src/assets/images/hero_digital_academy_1795772183193.webp';
 export const DEFAULT_OG_IMAGE_ALT =
   'Corsi Digital Marketing online – Portale editoriale italiano di corsi online e manuali di digital marketing';
 
@@ -127,6 +127,7 @@ export function buildOrganizationSchema(origin: string): Record<string, unknown>
     name: SITE_CONFIG.name,
     alternateName: ['Corsi di Marketing Digitale Online', 'Corsidigitalmarketing.com'],
     url: `${base}/`,
+    sameAs: [SITE_CONFIG.social.facebookUrl, SITE_CONFIG.social.telegramUrl],
     logo: {
       '@type': 'ImageObject',
       url: toAbsoluteUrl(DEFAULT_OG_IMAGE_PATH, base),

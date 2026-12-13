@@ -243,10 +243,14 @@ function loadCatalog(): PersistedCatalog {
     dirty = true;
   }
 
-  // Normalize any legacy brand references in persisted course editorial notes
+  // Normalize any legacy brand references or local .jpg asset paths in persisted courses
   for (const course of loaded.courses) {
     if (course.editorialNote && course.editorialNote.includes('Digital Academy Hub')) {
       course.editorialNote = course.editorialNote.replace(/Digital Academy Hub/g, SITE_CONFIG.name);
+      dirty = true;
+    }
+    if (course.imageUrl && /^\/src\/assets\/images\/.+\.jpg$/i.test(course.imageUrl)) {
+      course.imageUrl = course.imageUrl.replace(/\.jpg$/i, '.webp');
       dirty = true;
     }
   }
@@ -1820,7 +1824,7 @@ async function startServer() {
       sourceName: sourceNameLabel(data.source),
       originalUrl: affiliate.originalUrl,
       affiliateUrl: affiliate.affiliateUrl,
-      imageUrl: data.imageUrl || '/src/assets/images/course_seo_analytics_1795772185334.jpg',
+      imageUrl: data.imageUrl || '/src/assets/images/course_seo_analytics_1795772185334.webp',
       videoUrl: data.videoUrl || null,
       originalDescription: sanitizePlainText(data.originalDescription),
       rewrittenDescription: sanitizePlainText(data.rewrittenDescription),
@@ -1948,7 +1952,7 @@ async function startServer() {
       slug: slugify(data.title),
       author: sanitizePlainText(data.author),
       publisher: data.publisher ? sanitizePlainText(data.publisher) : null,
-      imageUrl: data.imageUrl || '/src/assets/images/book_digital_marketing_1795772181544.jpg',
+      imageUrl: data.imageUrl || '/src/assets/images/book_digital_marketing_1795772181544.webp',
       originalUrl: built.originalUrl,
       affiliateUrl: built.affiliateUrl,
       description: sanitizePlainText(data.description),

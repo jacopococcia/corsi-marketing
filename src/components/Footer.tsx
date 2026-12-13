@@ -175,6 +175,40 @@ export function Footer() {
             <p className="text-xs text-[#64748B] leading-relaxed">
               {SITE_CONFIG.disclosures.general}
             </p>
+            <div className="flex items-center gap-2.5 pt-1" aria-label="Canali social">
+              <a
+                href={SITE_CONFIG.social.facebookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Seguici sulla Pagina Facebook"
+                title="Pagina Facebook"
+                className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#E0F2FE] text-[#0369A1] border border-[#BAE6FD] hover:bg-[#0369A1] hover:text-white hover:border-[#0369A1] transition-colors"
+              >
+                <svg
+                  className="w-4 h-4 fill-current"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path d="M13.5 21v-7.6h2.55l.38-2.96H13.5V8.55c0-.86.24-1.44 1.47-1.44h1.57V4.46c-.27-.04-1.2-.12-2.28-.12-2.26 0-3.8 1.38-3.8 3.91v2.19H7.9v2.96h2.56V21h3.04Z" />
+                </svg>
+              </a>
+              <a
+                href={SITE_CONFIG.social.telegramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Unisciti al Canale Telegram"
+                title="Canale Telegram"
+                className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#E0F2FE] text-[#0369A1] border border-[#BAE6FD] hover:bg-[#0369A1] hover:text-white hover:border-[#0369A1] transition-colors"
+              >
+                <svg
+                  className="w-4 h-4 fill-current"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path d="M21.42 4.35a1.1 1.1 0 0 0-1.15-.16L2.9 11.17a.97.97 0 0 0 .06 1.82l4.38 1.42 1.7 5.2a.88.88 0 0 0 1.46.36l2.42-2.3 4.35 3.19a1.1 1.1 0 0 0 1.72-.66l2.8-14.66a1.1 1.1 0 0 0-.37-1.19Zm-3.65 3.43-8.06 7.22a.5.5 0 0 0-.16.3l-.3 2.55-1.14-3.54 9.25-6.77c.28-.2.62.08.41.24Z" />
+                </svg>
+              </a>
+            </div>
           </div>
 
           {/* Menu principale */}

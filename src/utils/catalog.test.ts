@@ -42,7 +42,7 @@ const makeCourse = (overrides: Partial<Course>): Course => ({
   sourceName: 'Corsi.it',
   originalUrl: 'https://www.corsi.it/corso/seo-base/',
   affiliateUrl: 'https://www.corsi.it/corso/seo-base/?ap_id=123147',
-  imageUrl: '/src/assets/images/course_seo_analytics_1795772185334.jpg',
+  imageUrl: '/src/assets/images/course_seo_analytics_1795772185334.webp',
   originalDescription: 'Descrizione originale.',
   rewrittenDescription: 'Impara keyword research e ottimizzazione on-page.',
   price: 49,

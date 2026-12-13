@@ -57,6 +57,7 @@ export function SafeImage({
         alt={alt}
         loading={eager ? 'eager' : 'lazy'}
         decoding="async"
+        fetchPriority={eager ? 'high' : 'auto'}
         referrerPolicy="no-referrer"
         onError={() => setFailedSrc(resolvedSrc)}
         className={`w-full h-full ${fit === 'contain' ? 'object-contain' : 'object-cover'} transition-transform duration-200 ease-out ${imgClassName}`}

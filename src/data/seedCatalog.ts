@@ -1552,7 +1552,7 @@ export const SEED_COURSES: Course[] = [
     source: 'tryhackme',
     originalUrl: 'https://tryhackme.com/',
     affiliateUrl: 'https://tryhackme.sjv.io/WOMVAX',
-    imageUrl: '/src/assets/images/course_tryhackme_labs_1796368143767.jpg',
+    imageUrl: '/src/assets/images/course_tryhackme_labs_1796368143767.webp',
     videoUrl: null,
     originalDescription:
       'TryHackMe is a free online platform to learn cyber security through hands-on labs and exercises, accessible entirely in your browser — perfect for all skill levels.',

@@ -37,6 +37,10 @@ export const SITE_CONFIG = {
     phone: '573159530496',
     defaultMessage: 'Ciao, vorrei maggiori informazioni su Corsi Digital Marketing online.',
   },
+  social: {
+    facebookUrl: 'https://www.facebook.com/corsidigitalmarketingonline',
+    telegramUrl: 'https://t.me/corsidigitalmarketingonline',
+  },
   affiliate: {
     corsiIt: {
       source: 'corsi-it' as const,

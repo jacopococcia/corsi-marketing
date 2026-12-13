@@ -170,7 +170,7 @@ export function HomePage() {
             <div className="lg:col-span-5 flex flex-col">
               <div className="flex-1 rounded-2xl overflow-hidden border border-[#E2E8F0] bg-[#F8FAFC]">
                 <SafeImage
-                  src="/src/assets/images/hero_digital_academy_1795772183193.jpg"
+                  src="/src/assets/images/hero_digital_academy_1795772183193.webp"
                   alt="Spazio di studio moderno per la formazione in digital marketing"
                   aspectClass="aspect-[16/10] lg:aspect-auto lg:h-full"
                   eager
