@@ -495,6 +495,238 @@
   ],
   "courses": [
     {
+      "id": "lo-sync-c1150b6d",
+      "title": "Corso di Marketing Culturale",
+      "slug": "corso-di-marketing-culturale",
+      "source": "lezione-online",
+      "sourceName": "Lezione Online",
+      "originalUrl": "https://www.lezione-online.it/corso/corso-di-marketing-culturale/",
+      "affiliateUrl": "https://www.lezione-online.it/corso/corso-di-marketing-culturale/?ref=2593497",
+      "imageUrl": "https://www.lezione-online.it/wp-content/uploads/2021/08/imgpsh_fullsize_anim-1.jpg",
+      "videoUrl": null,
+      "originalDescription": "Il corso di marketing culturale insegna a costruire eventi, definire il target e usare leve di suggestione per valorizzare beni e prodotti culturali.",
+      "rewrittenDescription": "Disponibile on-demand su Lezione Online, questo percorso dedicato a Digital marketing trasforma la teoria in metodo operativo concreto. Il corso di marketing culturale insegna a costruire eventi, definire il target e usare leve di suggestione per valorizzare beni e prodotti culturali. Ideale per chi vuole applicare subito strategie chiare, misurabili e aggiornate ai propri progetti digitali.",
+      "editorialNote": "Scheda editoriale redatta da Corsi Digital Marketing online a partire dai dati pubblici della piattaforma. Verifica prezzo aggiornato, promozioni attive, programma integrale e condizioni dell’attestato direttamente sulla pagina ufficiale.",
+      "price": null,
+      "previousPrice": null,
+      "currency": "EUR",
+      "duration": null,
+      "durationHours": null,
+      "level": "Tutti i livelli",
+      "format": "Video on-demand",
+      "language": "Italiano",
+      "instructor": null,
+      "certificate": true,
+      "rating": null,
+      "reviewCount": null,
+      "syllabus": [
+        "DESCRIZIONE DEL CORSO",
+        "CONTENUTI DEL CORSO",
+        "OBIETTIVI DEL CORSO",
+        "DESTINATARI DEL CORSO"
+      ],
+      "learningObjectives": [
+        "Applicare un metodo pratico e replicabile nell’ambito Digital marketing",
+        "Trasformare concetti operativi in attività misurabili sui propri canali digitali"
+      ],
+      "targetAudience": [
+        "Professionisti, freelance e marketer che vogliono aggiornare le proprie competenze digitali",
+        "Imprenditori e team interessati a migliorare competenze e sicurezza online"
+      ],
+      "categoryIds": [
+        "cat-digital-marketing"
+      ],
+      "subcategoryIds": [
+        "sub-strategie-digitali"
+      ],
+      "tags": [
+        "Digital Marketing"
+      ],
+      "badges": [
+        "Nuovo"
+      ],
+      "isFeatured": false,
+      "isRecommended": false,
+      "isActive": true,
+      "isDemo": false,
+      "clickCount": 0,
+      "lastCheckedAt": "2026-12-15T03:28:19.862Z",
+      "createdAt": "2026-12-15T03:28:19.862Z",
+      "updatedAt": "2026-12-15T03:28:19.862Z"
+    },
+    {
+      "id": "lo-sync-21fa23ad",
+      "title": "Corso di Content Marketing per le aziende della moda",
+      "slug": "corso-di-content-marketing-per-le-aziende-della-moda",
+      "source": "lezione-online",
+      "sourceName": "Lezione Online",
+      "originalUrl": "https://www.lezione-online.it/corso/corso-di-content-marketing-per-le-aziende-della-moda/",
+      "affiliateUrl": "https://www.lezione-online.it/corso/corso-di-content-marketing-per-le-aziende-della-moda/?ref=2593497",
+      "imageUrl": "https://www.lezione-online.it/wp-content/uploads/2021/08/corso-CONTENT-MARKETING-MODA.jpg",
+      "videoUrl": null,
+      "originalDescription": "Corso di Content Marketing per la moda: crea strategie, piani editoriali e visual per promuovere accessori e scarpe. Trova nuovi clienti per la tua azienda.",
+      "rewrittenDescription": "Disponibile on-demand su Lezione Online, questo percorso dedicato a Content marketing trasforma la teoria in metodo operativo concreto. Corso di Content Marketing per la moda: crea strategie, piani editoriali e visual per promuovere accessori e scarpe. Trova nuovi clienti per la tua azienda. Ideale per chi vuole applicare subito strategie chiare, misurabili e aggiornate ai propri progetti digitali.",
+      "editorialNote": "Scheda editoriale redatta da Corsi Digital Marketing online a partire dai dati pubblici della piattaforma. Verifica prezzo aggiornato, promozioni attive, programma integrale e condizioni dell’attestato direttamente sulla pagina ufficiale.",
+      "price": null,
+      "previousPrice": null,
+      "currency": "EUR",
+      "duration": null,
+      "durationHours": null,
+      "level": "Tutti i livelli",
+      "format": "Video on-demand",
+      "language": "Italiano",
+      "instructor": null,
+      "certificate": true,
+      "rating": null,
+      "reviewCount": null,
+      "syllabus": [
+        "DESCRIZIONE DEL CORSO",
+        "CONTENUTI DEL CORSO",
+        "OBIETTIVI DEL CORSO",
+        "DESTINATARI DEL CORSO"
+      ],
+      "learningObjectives": [
+        "Applicare un metodo pratico e replicabile nell’ambito Content marketing",
+        "Trasformare concetti operativi in attività misurabili sui propri canali digitali"
+      ],
+      "targetAudience": [
+        "Professionisti, freelance e marketer che vogliono aggiornare le proprie competenze digitali",
+        "Imprenditori e team interessati a migliorare competenze e sicurezza online"
+      ],
+      "categoryIds": [
+        "cat-content-marketing",
+        "cat-digital-marketing"
+      ],
+      "subcategoryIds": [],
+      "tags": [
+        "Content Marketing"
+      ],
+      "badges": [
+        "Nuovo"
+      ],
+      "isFeatured": false,
+      "isRecommended": false,
+      "isActive": true,
+      "isDemo": false,
+      "clickCount": 0,
+      "lastCheckedAt": "2026-12-15T03:28:17.769Z",
+      "createdAt": "2026-12-15T03:28:17.769Z",
+      "updatedAt": "2026-12-15T03:28:17.769Z"
+    },
+    {
+      "id": "corsi-sync-23278d20",
+      "title": "Corso completo di Web Marketing Turistico",
+      "slug": "corso-completo-di-web-marketing-turistico-corsi",
+      "source": "corsi-it",
+      "sourceName": "Corsi.it",
+      "originalUrl": "https://www.corsi.it/corso/corso-completo-di-web-marketing-turistico",
+      "affiliateUrl": "https://www.corsi.it/corso/corso-completo-di-web-marketing-turistico?ap_id=123147",
+      "imageUrl": "https://storage.googleapis.com/corsi-video-cdn/lorenzoventuri/webmarketingturistico/splash.png",
+      "videoUrl": "https://corsi-video-cdn.592055d08201278ad274a171e2886dee.r2.cloudflarestorage.com/corsi/lorenzo-venturi_corso-completo-di-web-marketing-turistico/00_hd.mp4?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=4fb037356c9c9e3759b374df4bed2f82%2F20261215%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261215T032809Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=18000&amp;X-Amz-Signature=b75618e10df57b63f539672c5d5a2e93ad8fa3a2e30f487a86ad476f5211f5be",
+      "originalDescription": "Tutto quello che ti serve sapere per promuovere la tua struttura ricettiva sul web, anche se non sei un esperto e hai piccoli budget.",
+      "rewrittenDescription": "Curato da Lorenzo Venturi su Corsi.it (01h 32m), questo percorso dedicato a Digital marketing trasforma la teoria in metodo operativo concreto. Tutto quello che ti serve sapere per promuovere la tua struttura ricettiva sul web, anche se non sei un esperto e hai piccoli budget. Ideale per chi vuole applicare subito strategie chiare, misurabili e aggiornate ai propri progetti digitali.",
+      "editorialNote": "Scheda editoriale redatta da Corsi Digital Marketing online a partire dai dati pubblici della piattaforma. Verifica prezzo aggiornato, promozioni attive, programma integrale e condizioni dell’attestato direttamente sulla pagina ufficiale.",
+      "price": 45.95,
+      "previousPrice": null,
+      "currency": "EUR",
+      "duration": "01h 32m",
+      "durationHours": 1.5,
+      "level": "Tutti i livelli",
+      "format": "Video on-demand",
+      "language": "Italiano",
+      "instructor": "Lorenzo Venturi",
+      "certificate": true,
+      "rating": 5,
+      "reviewCount": 2,
+      "syllabus": [
+        "Cosa imparerai"
+      ],
+      "learningObjectives": [
+        "Applicare un metodo pratico e replicabile nell’ambito Digital marketing",
+        "Trasformare concetti operativi in attività misurabili sui propri canali digitali"
+      ],
+      "targetAudience": [
+        "Professionisti, freelance e marketer che vogliono aggiornare le proprie competenze digitali",
+        "Imprenditori e team interessati a migliorare competenze e sicurezza online"
+      ],
+      "categoryIds": [
+        "cat-digital-marketing"
+      ],
+      "subcategoryIds": [
+        "sub-strategie-digitali"
+      ],
+      "tags": [
+        "Digital Marketing"
+      ],
+      "badges": [
+        "Nuovo"
+      ],
+      "isFeatured": false,
+      "isRecommended": false,
+      "isActive": true,
+      "isDemo": false,
+      "clickCount": 0,
+      "lastCheckedAt": "2026-12-15T03:28:09.886Z",
+      "createdAt": "2026-12-15T03:28:09.886Z",
+      "updatedAt": "2026-12-15T03:28:09.886Z"
+    },
+    {
+      "id": "corsi-sync-200ee9fc",
+      "title": "Copywriting persuasivo per principianti",
+      "slug": "copywriting-persuasivo-per-principianti",
+      "source": "corsi-it",
+      "sourceName": "Corsi.it",
+      "originalUrl": "https://www.corsi.it/corso/corso-base-copywriting",
+      "affiliateUrl": "https://www.corsi.it/corso/corso-base-copywriting?ap_id=123147",
+      "imageUrl": "https://storage.googleapis.com/corsi-splash-cdn/marikalopa/copy/rectangular.jpg",
+      "videoUrl": "https://corsi-video-cdn.592055d08201278ad274a171e2886dee.r2.cloudflarestorage.com/corsi/marika-lopa_corso-base-copywriting/00_hd.mp4?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=4fb037356c9c9e3759b374df4bed2f82%2F20261215%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261215T032808Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=18000&amp;X-Amz-Signature=47d41c0df99df6b282fc4c5330433934a6b34fd58f4408b986a930551ffbe303",
+      "originalDescription": "In questo corso online impari il copywriting persuasivo: per chi è all'inizio e vuole imparare, per le piccole attività e per i liberi professionisti.",
+      "rewrittenDescription": "Curato da Marika Lopa su Corsi.it (01h 01m), questo percorso dedicato a Copywriting trasforma la teoria in metodo operativo concreto. In questo corso online impari il copywriting persuasivo: per chi è all'inizio e vuole imparare, per le piccole attività e per i liberi professionisti. Ideale per chi vuole applicare subito strategie chiare, misurabili e aggiornate ai propri progetti digitali.",
+      "editorialNote": "Scheda editoriale redatta da Corsi Digital Marketing online a partire dai dati pubblici della piattaforma. Verifica prezzo aggiornato, promozioni attive, programma integrale e condizioni dell’attestato direttamente sulla pagina ufficiale.",
+      "price": 29.95,
+      "previousPrice": null,
+      "currency": "EUR",
+      "duration": "01h 01m",
+      "durationHours": 1,
+      "level": "Base",
+      "format": "Video on-demand",
+      "language": "Italiano",
+      "instructor": "Marika Lopa",
+      "certificate": true,
+      "rating": 4.9,
+      "reviewCount": 24,
+      "syllabus": [
+        "Cosa imparerai"
+      ],
+      "learningObjectives": [
+        "Applicare un metodo pratico e replicabile nell’ambito Copywriting",
+        "Trasformare concetti operativi in attività misurabili sui propri canali digitali"
+      ],
+      "targetAudience": [
+        "Professionisti, freelance e marketer che vogliono aggiornare le proprie competenze digitali",
+        "Imprenditori e team interessati a migliorare competenze e sicurezza online"
+      ],
+      "categoryIds": [
+        "cat-copywriting",
+        "cat-digital-marketing"
+      ],
+      "subcategoryIds": [],
+      "tags": [
+        "Copywriting"
+      ],
+      "badges": [
+        "Nuovo"
+      ],
+      "isFeatured": false,
+      "isRecommended": false,
+      "isActive": true,
+      "isDemo": false,
+      "clickCount": 0,
+      "lastCheckedAt": "2026-12-15T03:28:08.844Z",
+      "createdAt": "2026-12-15T03:28:08.844Z",
+      "updatedAt": "2026-12-15T03:28:08.844Z"
+    },
+    {
       "id": "lo-sync-6f6722eb",
       "title": "Cos’è la SEO?",
       "slug": "cos-e-la-seo-lo",
@@ -8364,6 +8596,18 @@
     }
   ],
   "importLogs": [
+    {
+      "id": "log-gh-weekly-982ee7cb",
+      "source": "corsi-it",
+      "mode": "weekly-sync",
+      "startedAt": "2026-12-15T03:28:05.100Z",
+      "completedAt": "2026-12-15T03:28:20.212Z",
+      "importedItems": 4,
+      "updatedItems": 0,
+      "skippedItems": 1588,
+      "failedItems": 5,
+      "errors": []
+    },
     {
       "id": "log-weekly-30a37593",
       "source": "corsi-it",
