@@ -1,11 +1,19 @@
 {
   "recentCourseIds": [
+    "course-udemy-08",
     "corsi-shopify-guida",
     "course-udemy-18",
     "lo-copywriting-persuasivo"
   ],
-  "lastCategoryId": "cat-ecommerce",
+  "lastCategoryId": "cat-seo",
   "posts": [
+    {
+      "courseId": "course-udemy-08",
+      "courseSlug": "seo-ia-italiano",
+      "categoryId": "cat-seo",
+      "publishedAt": "2026-12-15T05:48:53.572Z",
+      "facebookPostId": "1567253293128550_122104773183577388"
+    },
     {
       "courseId": "corsi-shopify-guida",
       "courseSlug": "shopify-guida-definitiva-negozio-online-2-ore",
