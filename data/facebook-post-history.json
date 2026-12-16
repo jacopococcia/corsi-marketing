@@ -1,12 +1,20 @@
 {
   "recentCourseIds": [
+    "corsi-digital-analytics-fondamentale",
     "course-udemy-08",
     "corsi-shopify-guida",
     "course-udemy-18",
     "lo-copywriting-persuasivo"
   ],
-  "lastCategoryId": "cat-seo",
+  "lastCategoryId": "cat-analytics",
   "posts": [
+    {
+      "courseId": "corsi-digital-analytics-fondamentale",
+      "courseSlug": "digital-analytics-il-corso-fondamentale",
+      "categoryId": "cat-analytics",
+      "publishedAt": "2026-12-16T19:13:06.697Z",
+      "facebookPostId": "1567253293128550_122106424401577388"
+    },
     {
       "courseId": "course-udemy-08",
       "courseSlug": "seo-ia-italiano",
