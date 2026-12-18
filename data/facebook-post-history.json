@@ -1,13 +1,21 @@
 {
   "recentCourseIds": [
+    "lo-sync-d2b797a1",
     "corsi-digital-analytics-fondamentale",
     "course-udemy-08",
     "corsi-shopify-guida",
     "course-udemy-18",
     "lo-copywriting-persuasivo"
   ],
-  "lastCategoryId": "cat-analytics",
+  "lastCategoryId": "cat-social-media-marketing",
   "posts": [
+    {
+      "courseId": "lo-sync-d2b797a1",
+      "courseSlug": "master-in-social-media-marketing",
+      "categoryId": "cat-social-media-marketing",
+      "publishedAt": "2026-12-18T15:28:20.161Z",
+      "facebookPostId": "1567253293128550_122107946763577388"
+    },
     {
       "courseId": "corsi-digital-analytics-fondamentale",
       "courseSlug": "digital-analytics-il-corso-fondamentale",
