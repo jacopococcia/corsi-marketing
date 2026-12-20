@@ -21,9 +21,11 @@ test('normalizeSubscriberEmail trims, lowercases, and rejects malformed or heade
 
 test('selectRecentNewsletterItems selects ONLY courses/books added in the last 14 days and skips when empty', () => {
   const now = Date.parse('2026-12-20T12:00:00.000Z');
+  const staleCourses = SEED_COURSES.map((c) => ({ ...c, createdAt: '2026-11-27T10:00:00.000Z' }));
+  const staleBooks = SEED_BOOKS.map((b) => ({ ...b, createdAt: '2026-11-27T10:00:00.000Z' }));
 
-  // All seed items are from 2026-11-27 (> 14 days before 2026-12-20) -> MUST NOT SEND
-  const noneRecent = selectRecentNewsletterItems(SEED_COURSES, SEED_BOOKS, SEED_CATEGORIES, ORIGIN, {
+  // All baseline items are from 2026-11-27 (> 14 days before 2026-12-20) -> MUST NOT SEND
+  const noneRecent = selectRecentNewsletterItems(staleCourses, staleBooks, SEED_CATEGORIES, ORIGIN, {
     nowMs: now,
     windowDays: 14,
   });
@@ -32,7 +34,7 @@ test('selectRecentNewsletterItems selects ONLY courses/books added in the last 1
 
   // Add 1 fresh course from 5 days ago and 1 fresh book from 10 days ago -> MUST SEND ONLY THOSE 2
   const freshCourse = {
-    ...SEED_COURSES[0],
+    ...staleCourses[0],
     id: 'fresh-course-1',
     title: 'Nuovo Corso GA4 Operativo',
     slug: 'nuovo-corso-ga4-operativo',
@@ -41,7 +43,7 @@ test('selectRecentNewsletterItems selects ONLY courses/books added in the last 1
     isDemo: false,
   };
   const freshBook = {
-    ...SEED_BOOKS[0],
+    ...staleBooks[0],
     id: 'fresh-book-1',
     title: 'Nuovo Manuale GEO 2027',
     slug: 'nuovo-manuale-geo-2027',
@@ -51,8 +53,8 @@ test('selectRecentNewsletterItems selects ONLY courses/books added in the last 1
   };
 
   const withFresh = selectRecentNewsletterItems(
-    [...SEED_COURSES, freshCourse],
-    [...SEED_BOOKS, freshBook],
+    [...staleCourses, freshCourse],
+    [...staleBooks, freshBook],
     SEED_CATEGORIES,
     ORIGIN,
     { nowMs: now, windowDays: 14 }

@@ -301,7 +301,11 @@ export function buildRichCourseSchema(
           ? 'https://www.corsi.it/'
           : course.source === 'lezione-online'
             ? 'https://www.lezione-online.it/'
-            : 'https://www.udemy.com/',
+            : course.source === 'tryhackme'
+              ? 'https://tryhackme.com/'
+              : course.source === 'digistore24'
+                ? 'https://www.digistore24.com/'
+                : 'https://www.udemy.com/',
     },
     publisher: { '@id': `${base}/#organization` },
     hasCourseInstance: {

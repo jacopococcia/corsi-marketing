@@ -243,7 +243,7 @@ function makeImportedCourse(params: {
   id: string;
   title: string;
   slug: string;
-  source: 'corsi-it' | 'lezione-online' | 'tryhackme';
+  source: 'corsi-it' | 'lezione-online' | 'tryhackme' | 'digistore24';
   originalUrl: string;
   affiliateUrl?: string;
   imageUrl: string;
@@ -279,7 +279,9 @@ function makeImportedCourse(params: {
       ? 'Corsi.it'
       : params.source === 'lezione-online'
       ? 'Lezione Online'
-      : 'TryHackMe';
+      : params.source === 'tryhackme'
+      ? 'TryHackMe'
+      : 'Digistore24';
   return {
     id: params.id,
     title: params.title,
@@ -885,6 +887,56 @@ export const SEED_COURSES: Course[] = [
     isFeatured: true,
     isRecommended: true,
     updatedAt: '2026-11-27T09:08:00.000Z',
+  }),
+
+  makeImportedCourse({
+    id: 'digistore24-ecommerce-da-zero-con-ai',
+    title: "Ecommerce da zero, con l'AI",
+    slug: 'ecommerce-da-zero-con-ai',
+    source: 'digistore24',
+    originalUrl: 'https://princelorenzi.co/ecommerce-ai',
+    affiliateUrl: 'https://www.checkout-ds24.com/redir/784235/close2me/',
+    imageUrl: '/src/assets/images/course_ecommerce_ai_1797763129733.webp',
+    videoUrl: null,
+    originalDescription:
+      "Il metodo che uso nei miei store, in ordine: trovare un prodotto che la gente cerca davvero, spedirlo senza magazzino, costruire la pagina, fare i conti e lanciare il primo test. Con l'AI a fare il lavoro pesante. 8 moduli video (~2 ore), compiti pratici per ogni modulo, caso studio completo e pack template.",
+    rewrittenDescription:
+      "Aprire un e-commerce senza metodo significa bruciare tempo e budget tra prodotti sbagliati, fornitori lenti e campagne improvvisate. «Ecommerce da zero, con l'AI» di Prince Lorenzi comprime in circa 2 ore e 8 moduli operativi l’intera sequenza di lancio di uno store: dalla ricerca del prodotto tramite analisi delle recensioni e intelligenza artificiale fino alla logistica con fornitori locali senza magazzino, dalla pagina prodotto progettata per convertire al calcolo del margine lordo prima di spendere un euro in advertising. Ogni modulo si chiude con un compito pratico sul tuo progetto, accompagnato da un caso studio reale (sbloccabile dopo il modulo 4) e da un pack di template pronti all’uso con prompt AI, modello di pagina prodotto e checklist di lancio. Un percorso essenziale e diretto per chi parte da zero o vuole rifondare il proprio e-commerce sfruttando gli strumenti AI (anche in versione gratuita), coperto da garanzia soddisfatti o rimborsati di 60 giorni gestita da Digistore24.",
+    price: 197,
+    duration: 'Circa 2 ore (8 moduli)',
+    durationHours: 2,
+    level: 'Base',
+    format: 'Video on-demand',
+    language: 'Italiano',
+    instructor: 'Prince Lorenzi',
+    certificate: null,
+    rating: null,
+    reviewCount: null,
+    syllabus: [
+      'Moduli 1–2 · Ricerca del prodotto: analisi delle recensioni dei competitor e uso dell’AI per individuare bisogni scoperti',
+      'Modulo 3 · Logistica senza magazzino: selezione di fornitori locali e spedizioni rapide in alternativa al dropshipping classico',
+      'Moduli 4–5 · Brand e numeri: costruzione della pagina prodotto ad alta conversione e calcolo del margine lordo pre-lancio',
+      'Moduli 6–8 · Creatività AI, prima campagna di test, gestione di recensioni e resi post-ordine',
+      'Risorse incluse: compiti pratici per ogni modulo, caso studio completo (sbloccato dopo il modulo 4) e pack template (pagina prodotto, prompt AI, checklist di lancio)',
+    ],
+    learningObjectives: [
+      'Individuare prodotti realmente richiesti dal mercato analizzando recensioni e gap dei competitor con supporto AI',
+      'Impostare una logistica snella basata su fornitori locali e zero magazzino, con controllo preventivo del margine lordo',
+      'Realizzare una pagina prodotto persuasiva, creare creatività con l’AI e lanciare la prima campagna di test in autonomia',
+    ],
+    targetAudience: [
+      'Principianti assoluti che vogliono avviare un e-commerce seguendo una sequenza operativa chiara e ordinata',
+      'Chi ha già provato a vendere online senza risultati per mancanza di metodo o di controllo sui numeri',
+      'Imprenditori digitali che preferiscono fornitori locali al dropshipping lento e vogliono velocizzare ricerca e creatività con l’AI',
+    ],
+    categoryIds: ['cat-ai-marketing', 'cat-ecommerce'],
+    subcategoryIds: [],
+    tags: ['AI Marketing', 'E-commerce', 'Prompt AI', 'Dropshipping Locale', 'Creatività AI'],
+    badges: ['Nuovo', 'Consigliato'],
+    isFeatured: false,
+    isRecommended: true,
+    createdAt: '2026-12-20T10:30:00.000Z',
+    updatedAt: '2026-12-20T10:30:00.000Z',
   }),
 
   makeImportedCourse({

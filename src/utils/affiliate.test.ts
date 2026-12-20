@@ -71,6 +71,31 @@ test('TryHackMe preserves pre-tagged tryhackme.sjv.io affiliate URL verbatim wit
   assert.equal(bareTracker.valid, false);
 });
 
+test('Digistore24 preserves pre-tagged checkout-ds24.com affiliate URL verbatim without appending any tag', () => {
+  const res = buildCourseAffiliateUrl(
+    'https://princelorenzi.co/ecommerce-ai',
+    'digistore24',
+    'https://www.checkout-ds24.com/redir/784235/close2me/'
+  );
+  assert.equal(res.valid, true);
+  assert.equal(res.originalUrl, 'https://princelorenzi.co/ecommerce-ai');
+  assert.equal(res.affiliateUrl, 'https://www.checkout-ds24.com/redir/784235/close2me/');
+
+  const bareTracker = buildCourseAffiliateUrl(
+    'https://princelorenzi.co/ecommerce-ai',
+    'digistore24',
+    'https://www.checkout-ds24.com/'
+  );
+  assert.equal(bareTracker.valid, false);
+
+  const wrongHost = buildCourseAffiliateUrl(
+    'https://example.com/course',
+    'digistore24',
+    'https://www.checkout-ds24.com/redir/784235/close2me/'
+  );
+  assert.equal(wrongHost.valid, false);
+});
+
 test('Rejects bare homepage URLs for all course providers', () => {
   const corsiHome = buildCourseAffiliateUrl('https://www.corsi.it/', 'corsi-it');
   const lezioneHome = buildCourseAffiliateUrl('https://www.lezione-online.it/', 'lezione-online');

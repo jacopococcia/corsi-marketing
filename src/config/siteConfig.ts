@@ -70,6 +70,12 @@ export const SITE_CONFIG = {
       baseUrl: 'https://tryhackme.com/',
       allowedHosts: ['tryhackme.sjv.io', 'www.tryhackme.com', 'tryhackme.com'],
     },
+    digistore24: {
+      source: 'digistore24' as const,
+      name: 'Digistore24',
+      baseUrl: 'https://www.checkout-ds24.com/',
+      allowedHosts: ['www.checkout-ds24.com', 'checkout-ds24.com', 'princelorenzi.co', 'www.princelorenzi.co'],
+    },
     amazonIt: {
       name: 'Amazon Italia',
       baseUrl: 'https://www.amazon.it/',

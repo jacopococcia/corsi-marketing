@@ -139,6 +139,46 @@ export function buildCourseAffiliateUrl(
     };
   }
 
+  if (source === 'digistore24') {
+    const ds24 = SITE_CONFIG.affiliate.digistore24;
+    const origHost = parsed.hostname.toLowerCase();
+    if (!(ds24.allowedHosts as readonly string[]).includes(origHost)) {
+      return {
+        valid: false,
+        originalUrl: rawOriginalUrl,
+        affiliateUrl: null,
+        error: `Il dominio ${origHost} non corrisponde alla fonte ${ds24.name}.`,
+      };
+    }
+
+    const rawAffiliate = prebuiltAffiliateUrl?.trim() || rawOriginalUrl.trim();
+    const parsedAffiliate = isSafeHttpsUrl(rawAffiliate);
+    if (!parsedAffiliate) {
+      return {
+        valid: false,
+        originalUrl: rawOriginalUrl,
+        affiliateUrl: null,
+        error: 'URL affiliato Digistore24 non valido o protocollo HTTPS mancante.',
+      };
+    }
+    const affHost = parsedAffiliate.hostname.toLowerCase();
+    if (!(ds24.allowedHosts as readonly string[]).includes(affHost) || !hasSpecificPath(parsedAffiliate.pathname)) {
+      return {
+        valid: false,
+        originalUrl: rawOriginalUrl,
+        affiliateUrl: null,
+        error: 'Il link affiliato Digistore24 deve includere un percorso tracciato valido su checkout-ds24.com.',
+      };
+    }
+
+    // Preserve pre-tagged Digistore24 affiliate link verbatim without modifying or appending tags
+    return {
+      valid: true,
+      originalUrl: rawOriginalUrl.trim(),
+      affiliateUrl: rawAffiliate,
+    };
+  }
+
   const partner =
     source === 'corsi-it'
       ? SITE_CONFIG.affiliate.corsiIt

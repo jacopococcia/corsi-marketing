@@ -177,7 +177,11 @@ export function CatalogPage() {
           ? 'Corsi.it'
           : filters.source === 'lezione-online'
             ? 'Lezione Online'
-            : 'Udemy';
+            : filters.source === 'tryhackme'
+              ? 'TryHackMe'
+              : filters.source === 'digistore24'
+                ? 'Digistore24'
+                : 'Udemy';
       items.push({
         label: `Piattaforma: ${sourceLabel}`,
         clear: () => updateFilters({ source: 'all' }),

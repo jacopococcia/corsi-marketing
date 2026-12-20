@@ -1,4 +1,4 @@
-export type CourseSource = 'corsi-it' | 'lezione-online' | 'udemy' | 'tryhackme';
+export type CourseSource = 'corsi-it' | 'lezione-online' | 'udemy' | 'tryhackme' | 'digistore24';
 
 export type CourseLevel = 'Base' | 'Intermedio' | 'Avanzato' | 'Tutti i livelli';
 
@@ -29,7 +29,7 @@ export interface Course {
   title: string; // Titolo originale esatto, mai alterato
   slug: string;
   source: CourseSource;
-  sourceName: 'Corsi.it' | 'Lezione Online' | 'Udemy' | 'TryHackMe';
+  sourceName: 'Corsi.it' | 'Lezione Online' | 'Udemy' | 'TryHackMe' | 'Digistore24';
   originalUrl: string;
   affiliateUrl: string;
   imageUrl: string;

@@ -155,6 +155,7 @@ export function CourseFilters({
           <option value="lezione-online">Lezione Online</option>
           <option value="udemy">Udemy</option>
           <option value="tryhackme">TryHackMe</option>
+          <option value="digistore24">Digistore24</option>
         </select>
       </div>
 
