@@ -1,5 +1,6 @@
 {
   "recentCourseIds": [
+    "lo-wordpress-completo",
     "lo-sync-d2b797a1",
     "corsi-digital-analytics-fondamentale",
     "course-udemy-08",
@@ -7,8 +8,15 @@
     "course-udemy-18",
     "lo-copywriting-persuasivo"
   ],
-  "lastCategoryId": "cat-social-media-marketing",
+  "lastCategoryId": "cat-web-creation",
   "posts": [
+    {
+      "courseId": "lo-wordpress-completo",
+      "courseSlug": "come-creare-un-sito-web-con-wordpress-corso-completo",
+      "categoryId": "cat-web-creation",
+      "publishedAt": "2026-12-21T18:20:32.917Z",
+      "facebookPostId": "1567253293128550_122109235821577388"
+    },
     {
       "courseId": "lo-sync-d2b797a1",
       "courseSlug": "master-in-social-media-marketing",
