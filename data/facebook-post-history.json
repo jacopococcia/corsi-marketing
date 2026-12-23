@@ -1,5 +1,6 @@
 {
   "recentCourseIds": [
+    "lo-privacy-gdpr-normativa",
     "lo-wordpress-completo",
     "lo-sync-d2b797a1",
     "corsi-digital-analytics-fondamentale",
@@ -8,8 +9,15 @@
     "course-udemy-18",
     "lo-copywriting-persuasivo"
   ],
-  "lastCategoryId": "cat-web-creation",
+  "lastCategoryId": "cat-cybersecurity-osint",
   "posts": [
+    {
+      "courseId": "lo-privacy-gdpr-normativa",
+      "courseSlug": "privacy-e-gdpr-la-normativa",
+      "categoryId": "cat-cybersecurity-osint",
+      "publishedAt": "2026-12-23T16:05:01.704Z",
+      "facebookPostId": "1567253293128550_122109835911577388"
+    },
     {
       "courseId": "lo-wordpress-completo",
       "courseSlug": "come-creare-un-sito-web-con-wordpress-corso-completo",
