@@ -1,5 +1,6 @@
 {
   "recentCourseIds": [
+    "corsi-sync-6063240e",
     "lo-privacy-gdpr-normativa",
     "lo-wordpress-completo",
     "lo-sync-d2b797a1",
@@ -9,8 +10,15 @@
     "course-udemy-18",
     "lo-copywriting-persuasivo"
   ],
-  "lastCategoryId": "cat-cybersecurity-osint",
+  "lastCategoryId": "cat-personal-branding",
   "posts": [
+    {
+      "courseId": "corsi-sync-6063240e",
+      "courseSlug": "brand-positioning-come-distinguerti-dai-concorrenti-corso-pratico",
+      "categoryId": "cat-personal-branding",
+      "publishedAt": "2026-12-25T16:04:00.285Z",
+      "facebookPostId": "1567253293128550_122110410135577388"
+    },
     {
       "courseId": "lo-privacy-gdpr-normativa",
       "courseSlug": "privacy-e-gdpr-la-normativa",
