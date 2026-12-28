@@ -1,5 +1,6 @@
 {
   "recentCourseIds": [
+    "course-udemy-38",
     "corsi-sync-6063240e",
     "lo-privacy-gdpr-normativa",
     "lo-wordpress-completo",
@@ -10,8 +11,15 @@
     "course-udemy-18",
     "lo-copywriting-persuasivo"
   ],
-  "lastCategoryId": "cat-personal-branding",
+  "lastCategoryId": "cat-ai-marketing",
   "posts": [
+    {
+      "courseId": "course-udemy-38",
+      "courseSlug": "marketing-strategico-con-intelligenza-artificiale-e-coaching",
+      "categoryId": "cat-ai-marketing",
+      "publishedAt": "2026-12-28T19:32:50.663Z",
+      "facebookPostId": "1567253293128550_122111308539577388"
+    },
     {
       "courseId": "corsi-sync-6063240e",
       "courseSlug": "brand-positioning-come-distinguerti-dai-concorrenti-corso-pratico",
