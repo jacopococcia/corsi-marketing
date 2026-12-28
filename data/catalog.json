@@ -495,6 +495,124 @@
   ],
   "courses": [
     {
+      "id": "corsi-sync-665e362d",
+      "title": "Lead generation: il corso fondamentale",
+      "slug": "lead-generation-il-corso-fondamentale",
+      "source": "corsi-it",
+      "sourceName": "Corsi.it",
+      "originalUrl": "https://www.corsi.it/corso/lead-generation-il-corso-fondamentale",
+      "affiliateUrl": "https://www.corsi.it/corso/lead-generation-il-corso-fondamentale?ap_id=123147",
+      "imageUrl": "https://storage.googleapis.com/corsi-splash-cdn/valerioapolloni/leadgeneration/rectangular.jpg",
+      "videoUrl": "https://corsi-video-cdn.592055d08201278ad274a171e2886dee.r2.cloudflarestorage.com/corsi/valerio-apolloni_lead-generation-il-corso-fondamentale/00_hd.mp4?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=4fb037356c9c9e3759b374df4bed2f82%2F20261228%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261228T173937Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=18000&amp;X-Amz-Signature=7c94a6ddcba8cde92c5bc99f45187b9fbae8e7eb0a5b9f8885c7e1007d44c790",
+      "originalDescription": "Come acquisire contatti di potenziali clienti interessati ai tuoi prodotti e servizi? Comincia da questo corso verticale sulla lead gen.",
+      "rewrittenDescription": "Curato da Valerio Apolloni su Corsi.it (01h 10m), questo percorso dedicato a Growth hacking e Funnel trasforma la teoria in metodo operativo concreto. Come acquisire contatti di potenziali clienti interessati ai tuoi prodotti e servizi? Comincia da questo corso verticale sulla lead gen. Ideale per chi vuole applicare subito strategie chiare, misurabili e aggiornate ai propri progetti digitali.",
+      "editorialNote": "Scheda editoriale redatta da Corsi Digital Marketing online a partire dai dati pubblici della piattaforma. Verifica prezzo aggiornato, promozioni attive, programma integrale e condizioni dell’attestato direttamente sulla pagina ufficiale.",
+      "price": 47,
+      "previousPrice": null,
+      "currency": "EUR",
+      "duration": "01h 10m",
+      "durationHours": 1.2,
+      "level": "Base",
+      "format": "Video on-demand",
+      "language": "Italiano",
+      "instructor": "Valerio Apolloni",
+      "certificate": true,
+      "rating": 4.8,
+      "reviewCount": 4,
+      "syllabus": [
+        "Come acquisire contatti di potenziali clienti interessati ai tuoi prodotti e servizi.",
+        "Cosa imparerai",
+        "In più, se vuoi, una consulenza a tu per tu con il tuo tutor"
+      ],
+      "learningObjectives": [
+        "Applicare un metodo pratico e replicabile nell’ambito Growth hacking e Funnel",
+        "Trasformare concetti operativi in attività misurabili sui propri canali digitali"
+      ],
+      "targetAudience": [
+        "Professionisti, freelance e marketer che vogliono aggiornare le proprie competenze digitali",
+        "Imprenditori e team interessati a migliorare competenze e sicurezza online"
+      ],
+      "categoryIds": [
+        "cat-marketing-automation",
+        "cat-digital-marketing"
+      ],
+      "subcategoryIds": [
+        "sub-funnel-marketing",
+        "sub-lead-generation"
+      ],
+      "tags": [
+        "Growth & Funnel"
+      ],
+      "badges": [
+        "Nuovo"
+      ],
+      "isFeatured": false,
+      "isRecommended": false,
+      "isActive": true,
+      "isDemo": false,
+      "clickCount": 0,
+      "lastCheckedAt": "2026-12-28T17:39:37.667Z",
+      "createdAt": "2026-12-28T17:39:37.667Z",
+      "updatedAt": "2026-12-28T17:39:37.667Z"
+    },
+    {
+      "id": "corsi-sync-9e912435",
+      "title": "Corso fondamentale di Copywriting per la pubblicità",
+      "slug": "corso-fondamentale-di-copywriting-per-la-pubblicita",
+      "source": "corsi-it",
+      "sourceName": "Corsi.it",
+      "originalUrl": "https://www.corsi.it/corso/corso-fondamentale-di-copywriting-per-la-pubblicita",
+      "affiliateUrl": "https://www.corsi.it/corso/corso-fondamentale-di-copywriting-per-la-pubblicita?ap_id=123147",
+      "imageUrl": "https://storage.googleapis.com/corsi-splash-cdn/diegofontana/copypubblicita/rectangular.jpg",
+      "videoUrl": "https://corsi-video-cdn.592055d08201278ad274a171e2886dee.r2.cloudflarestorage.com/corsi/diego-fontana_corso-fondamentale-di-copywriting-per-la-pubblicita/00_hd.mp4?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=4fb037356c9c9e3759b374df4bed2f82%2F20261228%2Fauto%2Fs3%2Faws4_request&amp;X-Amz-Date=20261228T173935Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=18000&amp;X-Amz-Signature=7ef1bae0f025a9c057316c94ac48369aab5a26fd0ed1d3367a1956d4b64d0f1e",
+      "originalDescription": "Insegnato dal creatore di campagne pubblicitarie Carlsberg, Aprilia, Maserati, Coop, La Repubblica, Radio 101 e molti altri…",
+      "rewrittenDescription": "Curato da Diego Fontana su Corsi.it (04h 01m), questo percorso dedicato a Copywriting trasforma la teoria in metodo operativo concreto. Insegnato dal creatore di campagne pubblicitarie Carlsberg, Aprilia, Maserati, Coop, La Repubblica, Radio 101 e molti altri…. Ideale per chi vuole applicare subito strategie chiare, misurabili e aggiornate ai propri progetti digitali.",
+      "editorialNote": "Scheda editoriale redatta da Corsi Digital Marketing online a partire dai dati pubblici della piattaforma. Verifica prezzo aggiornato, promozioni attive, programma integrale e condizioni dell’attestato direttamente sulla pagina ufficiale.",
+      "price": 97,
+      "previousPrice": null,
+      "currency": "EUR",
+      "duration": "04h 01m",
+      "durationHours": 4,
+      "level": "Base",
+      "format": "Video on-demand",
+      "language": "Italiano",
+      "instructor": "Diego Fontana",
+      "certificate": true,
+      "rating": 4.9,
+      "reviewCount": 71,
+      "syllabus": [
+        "Cosa imparerai",
+        "In più, se vuoi, una consulenza a tu per tu con il tuo tutor"
+      ],
+      "learningObjectives": [
+        "Applicare un metodo pratico e replicabile nell’ambito Copywriting",
+        "Trasformare concetti operativi in attività misurabili sui propri canali digitali"
+      ],
+      "targetAudience": [
+        "Professionisti, freelance e marketer che vogliono aggiornare le proprie competenze digitali",
+        "Imprenditori e team interessati a migliorare competenze e sicurezza online"
+      ],
+      "categoryIds": [
+        "cat-copywriting",
+        "cat-digital-marketing"
+      ],
+      "subcategoryIds": [],
+      "tags": [
+        "Copywriting"
+      ],
+      "badges": [
+        "Nuovo"
+      ],
+      "isFeatured": false,
+      "isRecommended": false,
+      "isActive": true,
+      "isDemo": false,
+      "clickCount": 0,
+      "lastCheckedAt": "2026-12-28T17:39:36.536Z",
+      "createdAt": "2026-12-28T17:39:36.536Z",
+      "updatedAt": "2026-12-28T17:39:36.536Z"
+    },
+    {
       "id": "lo-sync-0b7242ba",
       "title": "Corso di Social Media Marketing",
       "slug": "corso-di-social-media-marketing",
@@ -8915,6 +9033,18 @@
     }
   ],
   "importLogs": [
+    {
+      "id": "log-gh-weekly-24eb952c",
+      "source": "corsi-it",
+      "mode": "weekly-sync",
+      "startedAt": "2026-12-28T17:39:32.312Z",
+      "completedAt": "2026-12-28T17:39:43.240Z",
+      "importedItems": 2,
+      "updatedItems": 0,
+      "skippedItems": 1597,
+      "failedItems": 7,
+      "errors": []
+    },
     {
       "id": "log-gh-weekly-7fd0a6d3",
       "source": "corsi-it",
