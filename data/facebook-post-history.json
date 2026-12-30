@@ -1,5 +1,6 @@
 {
   "recentCourseIds": [
+    "course-udemy-16",
     "course-udemy-38",
     "corsi-sync-6063240e",
     "lo-privacy-gdpr-normativa",
@@ -11,8 +12,15 @@
     "course-udemy-18",
     "lo-copywriting-persuasivo"
   ],
-  "lastCategoryId": "cat-ai-marketing",
+  "lastCategoryId": "cat-meta-ads",
   "posts": [
+    {
+      "courseId": "course-udemy-16",
+      "courseSlug": "corso-pratico-meta-ads-in-2-settimane-facebook-e-instagram",
+      "categoryId": "cat-meta-ads",
+      "publishedAt": "2026-12-30T19:35:35.013Z",
+      "facebookPostId": "1567253293128550_122111875923577388"
+    },
     {
       "courseId": "course-udemy-38",
       "courseSlug": "marketing-strategico-con-intelligenza-artificiale-e-coaching",
