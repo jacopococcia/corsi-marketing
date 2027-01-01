@@ -1,5 +1,6 @@
 {
   "recentCourseIds": [
+    "course-udemy-01",
     "course-udemy-16",
     "course-udemy-38",
     "corsi-sync-6063240e",
@@ -12,8 +13,15 @@
     "course-udemy-18",
     "lo-copywriting-persuasivo"
   ],
-  "lastCategoryId": "cat-meta-ads",
+  "lastCategoryId": "cat-digital-marketing",
   "posts": [
+    {
+      "courseId": "course-udemy-01",
+      "courseSlug": "web-marketing-40-il-corso-completo-di-digital-marketing",
+      "categoryId": "cat-digital-marketing",
+      "publishedAt": "2027-01-01T16:59:09.131Z",
+      "facebookPostId": "1567253293128550_122112350865577388"
+    },
     {
       "courseId": "course-udemy-16",
       "courseSlug": "corso-pratico-meta-ads-in-2-settimane-facebook-e-instagram",
